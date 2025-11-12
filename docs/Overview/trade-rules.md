@@ -34,109 +34,19 @@ metadata:
 
 **Stocks, ETFs**
 
-| Order Type          | Duration            | During Market | Pre/After Market | Overnight Trading | 24 Hour Trading | Pre-placed Orders |
-| ------------------- | ------------------- | ------------- | ---------------- | ----------------- | --------------- | ----------------- |
-| Limit Order         | DAY/GTC             | ✓             | ✓                | ✓                 | ✓               | ✓                 |
-| Market Order        | DAY/GTC             | ✓             | ×                | ×                 | ×               | ×                 |
-| Stop Limit Order    | DAY/GTC             | ✓             | ✓                | ×                 | ×               | ✓                 |
-| Stop Order          | DAY/GTC             | ✓             | ×                | ×                 | ×               | ✓                 |
-| Conditional Order   | DAY/GTC             | ✓             | ×                | ×                 | ×               | ×                 |
-| Attached Order      | DAY/GTC             | ✓             | ×                | ✓                 | ✓               | ×                 |
-| Bracket Order       | DAY/GTC             | ✓             | ✓                | ×                 | ×               | ✓                 |
-| Trailing Stop Order | DAY/GTC             | ✓             | ×                | ×                 | ×               | ×                 |
-| TWAP/VWAP Orders    | Based on order type | ✓             | ×                | ×                 | ×               | ×                 |
+| Order Type       | Time-in-Force | Market Hours | Extended Hours | Overnight Hours |
+| ---------------- | ------------- | ------------ | -------------- | --------------- |
+| Market Order     | DAY           | ✓            | ×              | ×               |
+| Limit Order      | DAY/GTC       | ✓            | ✓              | ✓               |
+| Stop Order       | DAY/GTC       | ✓            | ×              | ×               |
+| Stop Limit Order | DAY/GTC       | ✓            | ✓              | ×               |
 
 **Options**
 
-| Order Type       | Duration            | During Market | Pre-placed Orders |
-| ---------------- | ------------------- | ------------- | ----------------- |
-| Limit Order      | DAY/GTC             | ✓             | ✓                 |
-| Market Order     | DAY                 | ✓             | ×                 |
-| Stop Limit Order | DAY/GTC             | ✓             | ✓                 |
-| Bracket Order    | DAY/GTC             | ✓             | ✓                 |
-| Attached Order   | Based on order type | ✓             | ×                 |
-| Bracket Order    | Based on order type | ✓             | ×                 |
+| Order Type       | Time-in-Force | Market Hours |
+| ---------------- | ------------- | ------------ |
+| Market Order     | DAY           | ✓            |
+| Limit Order      | DAY           | ✓            |
+| Stop Limit Order | DAY           | ✓            |
 
-**Futures**
-
-| Order Type        | Duration | During Market | Pre-placed Orders |
-| ----------------- | -------- | ------------- | ----------------- |
-| Limit Order       | DAY/GTC  | ✓             | ✓                 |
-| Market Order      | DAY/GTC  | ✓             | ×                 |
-| Stop Limit Order  | DAY/GTC  | ✓             | ✓                 |
-| Stop Order        | DAY/GTC  | ✓             | ✓                 |
-| Conditional Order | DAY/GTC  | ✓             | ×                 |
-| Attached Order    | DAY/GTC  | ✓             | ×                 |
-| Bracket Order     | DAY/GTC  | ✓             | ×                 |
-
-#### Hong Kong
-
-_There is a safety period after market close, pre-placed orders are not allowed during safety period_
-
-**Stocks, ETFs**
-
-| Order Type               | Duration            | During Market | Pre-placed Orders |
-| ------------------------ | ------------------- | ------------- | ----------------- |
-| Limit Order              | DAY/GTC             | ✓             | ✓                 |
-| Market Order             | DAY/GTC             | ✓             | ×                 |
-| Stop Limit Order         | DAY/GTC             | ✓             | ✓                 |
-| Stop Order               | DAY/GTC             | ✓             | ✓                 |
-| Conditional Order        | DAY/GTC             | ✓             | ×                 |
-| Attached Order           | DAY/GTC             | ✓             | ✓                 |
-| Bracket Order            | DAY/GTC             | ✓             | ✓                 |
-| Pre-market Auction Order | DAY/GTC             | ✓             | ×                 |
-| Trailing Stop Order      | Based on order type | ✓             | ×                 |
-| TWAP/VWAP Orders         | Based on order type | ✓             | ×                 |
-
-**Options**
-
-| Order Type       | Duration | During Market | Pre-placed Orders |
-| ---------------- | -------- | ------------- | ----------------- |
-| Limit Order      | DAY/GTC  | ✓             | ✓                 |
-| Market Order     | DAY      | ✓             | ×                 |
-| Stop Limit Order | DAY/GTC  | ✓             | ✓                 |
-| Stop Order       | DAY/GTC  | ✓             | ✓                 |
-
-**Warrants, CBBCs**
-
-| Order Type        | Duration            | During Market | Pre-placed Orders |
-| ----------------- | ------------------- | ------------- | ----------------- |
-| Limit Order       | DAY/GTC             | ✓             | ✓                 |
-| Stop Limit Order  | DAY/GTC             | ✓             | ×                 |
-| Conditional Order | DAY/GTC             | ✓             | ×                 |
-| Attached Order    | Based on order type | ✓             | ×                 |
-| Bracket Order     | Based on order type | ✓             | ×                 |
-
-#### Singapore
-
-_There is a safety period after market close, pre-placed orders are not allowed during safety period_
-
-**Stocks, ETFs**
-
-| Order Type          | Duration | During Market |
-| ------------------- | -------- | ------------- |
-| Limit Order         | DAY/GTC  | ✓             |
-| Market Order        | DAY/GTC  | ✓             |
-| Stop Limit Order    | DAY/GTC  | ✓             |
-| Stop Order          | DAY/GTC  | ✓             |
-| Conditional Order   | DAY/GTC  | ✓             |
-| Attached Order      | DAY/GTC  | ✓             |
-| Bracket Order       | DAY/GTC  | ✓             |
-| Trailing Stop Order | DAY/GTC  | ✓             |
-
-#### Australia
-
-_There is a safety period after market close, pre-placed orders are not allowed during safety period_
-
-**Stocks, ETFs**
-
-| Order Type          | Duration | During Market |
-| ------------------- | -------- | ------------- |
-| Limit Order         | DAY/GTC  | ✓             |
-| Market Order        | DAY/GTC  | ✓             |
-| Stop Limit Order    | DAY/GTC  | ✓             |
-| Stop Order          | DAY/GTC  | ✓             |
-| Conditional Order   | DAY/GTC  | ✓             |
-| Attached Order      | DAY/GTC  | ✓             |
-| Bracket Order       | DAY/GTC  | ✓             |
-| Trailing Stop Order | DAY/GTC  | ✓             |
+<br />
