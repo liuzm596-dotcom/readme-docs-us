@@ -9,7 +9,7 @@ metadata:
 ---
 # Introduction
 
-Tiger Brokers Open Platform provides API services for individual developers and institutional clients. To facilitate user access, we have developed the Open API SDK. The Open API SDK encapsulates Tiger Brokers' underlying interfaces, allowing trading programs written in a user-selected programming language (currently supporting Java/Python/C++/C#) to conveniently call Open API interfaces to use Tiger Brokers' market data, trading, and push services. Currently, the Tiger Brokers API supports operations on all account types under the user ID, including prime accounts, global accounts, and paper trading accounts.
+TradeUP OpenAPI Platform provides API services for individual developers and institutional clients. To facilitate user access, we have developed the OpenAPI SDK. The OpenAPI SDK encapsulates TradeUP's underlying interfaces, allowing trading programs written in a user-selected programming language (currently supporting Java/Python/C++/C#) to conveniently call OpenAPI interfaces to use TradeUP's market data, trading, and push services. Currently, the TradeUP API supports operations on all account types, including individual accounts, institutional accounts, and paper trading accounts.
 
 <Callout icon="📘" theme="info">
   This document is for the upgraded Python / Java API documentation. The interface content remains consistent with the old version. The new version focuses on improving the reading experience, adds **AI Assistant**, and will be continuously updated and iterated for a long time. It is recommended to **prioritize its use**.
