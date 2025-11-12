@@ -9,7 +9,7 @@ metadata:
 ---
 ## Trading Hours
 
-**US Stocks**
+**US**
 
 | Pre-market (Mon-Fri) | Market Hours (Mon-Fri) | After-market (Mon-Fri) | Overnight Trading (Sun-Fri) |
 | -------------------- | ---------------------- | ---------------------- | --------------------------- |
