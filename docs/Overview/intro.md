@@ -9,10 +9,10 @@ metadata:
 ---
 # Introduction
 
-TradeUP OpenAPI Platform provides API services for individual developers and institutional clients. To facilitate user access, we have developed the OpenAPI SDK. The OpenAPI SDK encapsulates TradeUP's underlying interfaces, allowing trading programs written in a user-selected programming language (currently supporting Java/Python/C++/C#) to conveniently call OpenAPI interfaces to use TradeUP's market data, trading, and push services. Currently, the TradeUP API supports operations on all account types, including individual accounts, institutional accounts, and paper trading accounts.
+TradeUP OpenAPI Platform provides API services for individual developers and institutional clients. To facilitate user access, we have developed the OpenAPI SDK. The OpenAPI SDK encapsulates TradeUP's underlying interfaces, allowing trading programs written in a user-selected programming language (currently supporting Java/Python/C++/C#) to conveniently call OpenAPI interfaces to use TradeUP's market data, trading, and push services. Currently, the TradeUP API supports operations on all account types, including Live and Paper Trading accounts.
 
 <Callout icon="📘" theme="info">
-  This document contains the upgraded Python / Java API documentation. The interface content remains consistent with the old version. The new version focuses on improving the reading experience, adds an **AI Assistant**, and will be continuously updated and iterated for a long time. 
+  This document contains the upgraded Python / Java API documentation. The interface content remains consistent with the old version. The new version focuses on improving the reading experience, adds an **AI Assistant**, and will be continuously updated and iterated for a long time.
 
   **Python** ([New Version](https://docs-en.itigerup.com/docs/prepare#/)/[Old Version](https://quant.itigerup.com/openapi/en/python/overview/introduction.html)) **｜** **Java** ([New Version](https://docs-en.itigerup.com/docs/prepare-java#/)/[Old Version](https://quant.itigerup.com/openapi/en/java/overview/introduction.html))**｜** **C++** [Documentation](https://quant.itigerup.com/openapi/en/cpp/overview/introduction.html)**｜** **C#** [Documentation](https://quant.itigerup.com/openapi/en/csharp/overview/introduction.html)
 </Callout>
@@ -35,7 +35,7 @@ Mainly suitable for **retail** or **institutional** investors with certain devel
     <tr>
       <th>Market</th>
       <th>Product</th>
-      <th>Prime</th>
+      <th>Live</th>
       <th>Paper Trading</th>
     </tr>
   </thead>
@@ -43,71 +43,13 @@ Mainly suitable for **retail** or **institutional** investors with certain devel
   <tbody>
     <tr>
       <td rowspan="3">US</td>
-      <td>Stocks, ETFs (fractional shares, prime only)</td>
+      <td>Stocks, ETFs (fractional shares, Live only)</td>
       <td>✓</td>
       <td>✓</td>
     </tr>
 
     <tr>
       <td>Options</td>
-      <td>✓</td>
-      <td>✓</td>
-    </tr>
-
-    <tr>
-      <td>Futures</td>
-      <td>✓</td>
-      <td>✓</td>
-    </tr>
-
-    <tr>
-      <td rowspan="5">Hong Kong</td>
-      <td>Stocks, ETFs</td>
-      <td>✓</td>
-      <td>✓</td>
-    </tr>
-
-    <tr>
-      <td>Options</td>
-      <td>✓</td>
-      <td>✓</td>
-    </tr>
-
-    <tr>
-      <td>Futures</td>
-      <td>✓</td>
-      <td>✓</td>
-    </tr>
-
-    <tr>
-      <td>Warrants</td>
-      <td>✓</td>
-      <td>✓</td>
-    </tr>
-
-    <tr>
-      <td>CBBCs</td>
-      <td>✓</td>
-
-      <td />
-    </tr>
-
-    <tr>
-      <td rowspan="2">Singapore</td>
-      <td>Stocks, ETFs</td>
-      <td>✓</td>
-      <td>✓</td>
-    </tr>
-
-    <tr>
-      <td>Futures</td>
-      <td>✓</td>
-      <td>✓</td>
-    </tr>
-
-    <tr>
-      <td rowspan="2">Australia</td>
-      <td>Stocks, ETFs</td>
       <td>✓</td>
       <td>✓</td>
     </tr>
