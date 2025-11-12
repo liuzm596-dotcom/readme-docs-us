@@ -67,8 +67,7 @@ Mainly suitable for **retail** or **institutional** investors with certain devel
 
 Supports various order types to meet different trading strategies and risk control needs:
 
-* Basic orders: Market, Limit, Stop, Stop Limit
-* Algorithmic orders: TWAP, VWAP, Fan, Covert, Oasis, POV
+* Market, Limit, Stop, Stop Limit
 
 ## Market Data Access
 
@@ -81,12 +80,12 @@ Supports various order types to meet different trading strategies and risk contr
 
 After completing account opening and funding, you can activate and use OpenAPI. The fees are as follows:
 
-**Transaction Fees**: Trades placed through OpenAPI will incur the same commissions and fees as on the TradeUP app. Please refer to our <Anchor label="Pricing page" target="_blank" href="https://www.tradeup.com/pricing">Pricing page</Anchor> for details. 
+**Transaction Fees**: Trades placed through OpenAPI will incur the same commissions and fees as on the TradeUP app. Please refer to our <Anchor label="Pricing page" target="_blank" href="https://www.tradeup.com/pricing">Pricing page</Anchor> for details.
 
 <Callout icon="⚠️" theme="warn">
   **CAUTION**
 
-  **Market Data Fees** API market data access is independent of the app and needs to be purchased separately. For details, please contact service@tradeup.com 
+  **Market Data Fees** API market data access is independent of the app and needs to be purchased separately. For details, please contact [service@tradeup.com](mailto:service@tradeup.com)
 </Callout>
 
 ## How to Activate
