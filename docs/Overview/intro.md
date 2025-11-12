@@ -59,44 +59,56 @@ Mainly suitable for **retail** or **institutional** investors with certain devel
 <Callout icon="⚠️" theme="warn">
   **CAUTION**
 
-  1. Prime accounts support pre-market and after-market orders for US stocks; paper trading accounts may have order time restrictions.
-  2. Margin trading is only supported for selected stocks.
+  1. Live accounts support extended hours and overnight orders for US stocks; Paper Trading accounts may have order time restrictions.
+  2. Margin trading is only supported for select stocks.
 </Callout>
 
 ## Trade Order Types
 
 Supports various order types to meet different trading strategies and risk control needs:
 
-* Market order, Limit order, Stop order, Stop Limit order, Trailing Stop order, Bracket order
-* Algorithmic orders: TWAP, VWAP
+* Basic orders: Market, Limit, Stop, Stop Limit
+* Algorithmic orders: TWAP, VWAP, Fan, Covert, Oasis, POV
 
-## Market Data Permissions
+## Market Data Access
 
-| Market    | Underlying Category | Permission                               |
-| --------- | ------------------- | ---------------------------------------- |
-| US        | Stocks, ETFs        | Level 1, Level 2 Deep Market Data        |
-| US        | Futures             | CBOE and other exchange permissions      |
-| US        | Options             | Level 1                                  |
-| Hong Kong | Stocks, ETFs        | Level 1 (Free), Level 2 Deep Market Data |
-| Hong Kong | Futures, Options    | Level 1, Level 2 Deep Market Data        |
+| Market | Product      | Market Data                         |
+| ------ | ------------ | ----------------------------------- |
+| US     | Stocks, ETFs | Level 1, Level 2 (Nasdaq TotalView) |
+| US     | Options      | Level 1                             |
 
 ## Free to Use
 
-After completing account opening and funding, you can activate and use Open API. The fee rules are as follows:
+After completing account opening and funding, you can activate and use OpenAPI. The fees are as follows:
 
-**Transaction Fees**: Trading through Open API is consistent with the APP, with **no additional fees**. For details on trading commissions and other charges, please refer to the Tiger Brokers official website. [fee description](https://docs.itigerup.com/docs/contact#commission_link).
+**Transaction Fees**: Trades placed through OpenAPI will incur the same commissions and fees as on the TradeUP app. Please refer to our <Anchor label="Pricing page" target="_blank" href="https://www.tradeup.com/pricing">Pricing page</Anchor> for details. 
 
 <Callout icon="⚠️" theme="warn">
   **CAUTION**
 
-  **Market Data Fees** API market data permissions are independent of the APP and need to be purchased separately. For details, please see [Fees and Permissions](https://docs-en.itigerup.com/docs/fee#/)
+  **Market Data Fees** API market data access is independent of the app and needs to be purchased separately. For details, please contact service@tradeup.com 
 </Callout>
 
 ## How to Activate
 
-* **Retail Investors**: Complete online account opening and funding → Visit [OpenAPI Activation Page](https://developer.itigerup.com/profile) → Authenticate and use.
-* **Institutional Investors**: Register developer information through the institutional backend → Complete activation → For details, see [Institutional Account Center](https://docs-en.itigerup.com/update/docs/contact#institution_link).
+* **Retail Investors**: Once your account has been opened and funded, you can log in to your TradeUP account on the <Anchor label="Developer Platform" target="_blank" href="https://www.tradeup.com/login?next=https%3A%2F%2Fdeveloper.tradeup.com%2Fprofile&lang=en_US">Developer Platform</Anchor> to complete the onboarding process. Please note your OpenAPI Account ID circled below, which differs from your TradeUP Account ID.
 
-If you encounter any problems during the activation process, please [**contact us**](/docs/contact#/).
+<Image border={false} src="https://files.readme.io/dcc028bf5dbbb77aa53ab98f192fcfa19d8b5254619b58ece2f199aafb5063c4-image.png" />
+
+<br />
+
+* **Institutional Investors**: Once your account has been opened and funded, you can log in to your TradeUP account on the <Anchor label="Institutional Hub" target="_blank" href="https://www.tradeup.com/acct/settings/trade/openapi">Institutional Hub</Anchor>. Head to Trade Setting>OpenAPI Authority to complete the onboarding process.
+
+<Image border={false} src="https://files.readme.io/cd85e8ca68b8b22bf44ac527725fb2b2c2bce64dba8f47ca97ca89e490a4c8de-image.png" />
+
+Please find your OpenAPI Account ID on the User Data tab by clicking the edit button. Note that this is different from your TradeUP Account ID.
+
+<Image border={false} src="https://files.readme.io/5c86c04ee9ff6035a55b099f9fc17be309e7a81882d8111775140f25f810cd54-image.png" />
+
+Institutional users will be required to enter a secret_key on the properties configuration file, which you can find circled below.
+
+<Image border={false} src="https://files.readme.io/029202fcdb679d6291566337453cf9679d806fdb0e18092edea8c628d64f15ea-image.png" />
+
+If you encounter any issues during the setup process, feel free to contact us at [service@tradeup.com](mailto:service@tradeup.com)
 
 <br />
