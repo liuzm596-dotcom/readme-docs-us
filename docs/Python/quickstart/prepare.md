@@ -70,7 +70,7 @@ To install:
   <Column />
 </Columns>
 
-## Installing IDE
+## Install IDE
 
 We recommend using <Anchor label="PyCharm" target="_blank" href="https://www.jetbrains.com/pycharm/download/">PyCharm</Anchor> as your integrated development environment (IDE).
 
@@ -100,7 +100,7 @@ During the OpenAPI registration process, you will be asked to sign an API author
       </td>
 
       <td>
-        Auto-generated. The RSA public key ensures the security of your account. 
+        Auto-generated. The RSA public key ensures the security of your account.
       </td>
     </tr>
 
@@ -110,8 +110,8 @@ During the OpenAPI registration process, you will be asked to sign an API author
       </td>
 
       <td>
-        Optional. If populated, only IP addresses in the whitelist will be able to access OpenAPI. Use   
-        “;" to separate multiple IP addresses. 
+        Optional. If populated, only IP addresses in the whitelist will be able to access OpenAPI. Use  
+        “;" to separate multiple IP addresses.
       </td>
     </tr>
 
@@ -127,9 +127,9 @@ During the OpenAPI registration process, you will be asked to sign an API author
   </tbody>
 </Table>
 
-Upon successful registration, you will obtain the following information: 
+Upon successful registration, you will obtain the following information:
 
-**TigerID:** A unique Developer ID assigned by the OpenAPI platform. Used to identify each developer; you must input your TigerID when implementing OpenAPI in order to access OpenAPI services. 
+**TigerID:** A unique Developer ID assigned by the OpenAPI platform. Used to identify each developer; you must input your TigerID when implementing OpenAPI in order to access OpenAPI services.
 
 **Account:** Account number, you must pass in your account number when calling trade-related APIs. There are 2 types of accounts: Prime Account and Paper Account.
 
