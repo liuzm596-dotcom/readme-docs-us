@@ -1,10 +1,10 @@
 ---
 title: Applying for API Service ✓
 excerpt: >-
-  To use OpenAPI, you need to first open a trading account and complete a
-  deposit. Users can use OpenAPI for free as long as they have an active and
-  funded TradeUP account. OpenAPI is a free service—there are no additional fees
-  for orders placed via OpenAPI.
+  To use OpenAPI, you must first open a TradeUP account and complete a deposit.
+  Users can use OpenAPI for free as long as they have an active and funded
+  TradeUP account. OpenAPI is a free service—there are no additional fees for
+  orders placed via OpenAPI.
 deprecated: false
 hidden: false
 link:
