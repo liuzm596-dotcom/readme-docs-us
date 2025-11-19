@@ -95,7 +95,7 @@ metadata:
   </tbody>
 </Table>
 
-<br />
+### Stock Quote
 
 The following is a sample implementation that calls TradeUP OpenAPI to actively query stock market data. The subsequent examples demonstrate how to call OpenAPI for trading and subscribing to market data.
 
