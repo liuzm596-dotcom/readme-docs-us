@@ -7,13 +7,11 @@ link:
 metadata:
   robots: index
 ---
-Tiger Brokers Open API SDK provides rich interfaces for calling Tiger Brokers' services. This chapter will demonstrate Tiger API's core functionalities one by one: including querying market data, subscribing to market data, and calling APIs for trading.
-
-## Querying Market Data
+## Quote APIs
 
 The following is the simplest example of calling Tiger Brokers API, demonstrating how to call Open API to actively query stock market data. The subsequent examples demonstrate how to call Open API for trading and subscribing to market data.
 
-In addition to the basic functionalities mentioned above, Open API also supports querying and trading different instruments across multiple markets, as well as other complex requests. For other interfaces and requests supported by Open API, please read the main documentation after the quick start guide to get the list and usage methods, and refer to the quick start guide and examples in the documentation for making calls.
+In addition to the basic functionalities mentioned above, Open API also supports querying and trading different instruments across multiple markets, as well as other complex requests. For other interfaces and requests supported by OpenAPI, please read the main documentation after the quick start guide to get the list and usage methods, and refer to the quick start guide and examples in the documentation for making calls.
 
 For the convenience of direct copy and run, the following instructions are in the form of comments:
 
