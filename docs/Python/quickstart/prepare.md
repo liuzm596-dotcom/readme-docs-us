@@ -1,5 +1,5 @@
 ---
-title: Preparation
+title: Preparation [WIP - IY]
 deprecated: false
 hidden: false
 link:
@@ -9,66 +9,54 @@ metadata:
 ---
 ## Environment Requirements
 
-* Operating System Requirements:
-  * Windows
-  * MacOS
-  * Linux
-  * Solaris
-* Programming Language Version Requirements: Python 3.8 and above
+* Supported OS: Windows / macOS / Linux
+* Programming Language: Python 3.4 or later
 
-## Installing Python
+## Install Python
 
-For the best support and to reduce compatibility issues, we recommend installing the latest version of Python. Versions earlier than Python 3.8 may not run properly. You can check the version or verify installation by entering `python3 -V` in the console.
+For the best support and to reduce compatibility issues, we recommend installing the latest version of Python. Versions earlier than Python 3.4 may not run properly. You may check your Python version or verify your installation by typing `python3 -V` in your terminal or command prompt.
 
 **Installing the Latest Version of Python**
 
-1. Visit the Python official website download page: [https://www.python.org/downloads/](https://www.python.org/downloads/)
+1. Visit the official Download page on the <Anchor label="Python" target="_blank" href="https://www.python.org/downloads/">Python</Anchor> website
 
-2. Select the corresponding operating system, download the installation package and follow the prompts to install
+2. Select your operating system, download the installation package, and install as prompted
 
-**Or**
+## Install TradeUP OpenAPI Python SDK
 
-You can also choose to use Python distributions like Anaconda. You can directly visit the Anaconda official website individual edition download page:
+**Method 1: Using pip (Recommended)**
 
-[https://www.anaconda.com/products/individual](https://www.anaconda.com/products/individual)
-
-Download it, and after downloading, please run the installation package and follow the prompts to complete the installation
-
-## Installing Tiger Brokers Open API Python SDK
-
-**Method 1: Install using pip (Recommended)**
-
-Enter the following command in Terminal or Command Prompt (cmd):
+In Terminal or cmd, enter the following command to install the OpenAPI Python SDK:
 
 `pip3 install tigeropen`
 
-For subsequent version upgrades, you can use the following command:
+For subsequent version upgrades, you can use:
 
-```shell
-pip3 install tigeropen --upgrade
-```
-
-This completes the installation.
-
-Note:
-If installation through the default pip official source is slow, you can choose to specify other faster mirror sources, for example:
-
-```shell
-pip install tigeropen -i http://mirrors.aliyun.com/pypi/simple/ --trusted-host mirrors.aliyun.com
-pip install tigeropen -i https://pypi.tuna.tsinghua.edu.cn/ --trusted-host pypi.tuna.tsinghua.edu.cn
-```
+`pip3 install tigeropen --upgrade`
 
 **Method 2: Github**
 
-The SDK project's source code is also published on GitHub. The project's GitHub address is:
+The source code of the OpenAPI SDK project is also available on <Anchor label="Github" target="_blank" href="https://github.com/tigerfintech/openapi-python-sdk">Github</Anchor>.
 
-[https://github.com/tigerfintech/openapi-python-sdk](https://github.com/tigerfintech/openapi-python-sdk)
+To install:
 
-Installation method:
+1. Clone the project into your local directory
 
-1. Clone the project to local
+2. Run setup.py in your directory directory using the following command: 
 
-2. Run setup.py in the directory: `python3 setup.py install`
+<Columns layout="auto">
+  <Column>
+  </Column>
+
+  <Column>
+    `python3 setup.py install`
+  </Column>
+  
+  <Column>
+  </Column>
+</Columns>
+
+`python3 setup.py install`
 
 **Method 3: Anaconda**
 
