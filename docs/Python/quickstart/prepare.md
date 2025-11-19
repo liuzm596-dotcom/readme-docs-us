@@ -28,9 +28,29 @@ For the best support and to reduce compatibility issues, we recommend installing
 
 In Terminal or cmd, enter the following command to install the OpenAPI Python SDK:
 
+<Columns layout="auto">
+  <Column />
+
+  <Column>
+    `pip3 install tigeropen`
+  </Column>
+
+  <Column />
+</Columns>
+
 `pip3 install tigeropen`
 
 For subsequent version upgrades, you can use:
+
+<Columns layout="auto">
+  <Column />
+
+  <Column>
+    `pip3 install tigeropen --upgrade`
+  </Column>
+
+  <Column />
+</Columns>
 
 `pip3 install tigeropen --upgrade`
 
@@ -42,27 +62,17 @@ To install:
 
 1. Clone the project into your local directory
 
-2. Run setup.py in your directory directory using the following command: 
+2. Run setup.py in your directory directory using the following command:
 
 <Columns layout="auto">
-  <Column>
-  </Column>
+  <Column />
 
   <Column>
     `python3 setup.py install`
   </Column>
-  
-  <Column>
-  </Column>
+
+  <Column />
 </Columns>
-
-`python3 setup.py install`
-
-**Method 3: Anaconda**
-
-```
-conda install tigeropen
-```
 
 ## Installing IDE
 
