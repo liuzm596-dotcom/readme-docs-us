@@ -71,4 +71,5 @@ You may also download this [demo project](https://github.com/tigerfintech/openap
 
 ### Common ClientConfig Configuration Options
 
-<br />
+After initiating `client_config = TigerOpenClientConfig()`, you can set configuration properties using `client_config.<property>`. 
+
