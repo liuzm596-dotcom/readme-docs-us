@@ -7,6 +7,8 @@ link:
 metadata:
   robots: index
 ---
+TradeUP OpenAPI provides a rich set of interfaces to call TradeUP's services. This section will demonstrate the core functions of TradeUP OpenAPI, including querying quotes, subscribing to quotes, and executing trades.
+
 ## Quote APIs
 
 ### General
