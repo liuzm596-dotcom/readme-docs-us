@@ -71,5 +71,29 @@ You may also download this [demo project](https://github.com/tigerfintech/openap
 
 ### Common ClientConfig Configuration Options
 
-After initiating `client_config = TigerOpenClientConfig()`, you can set configuration properties using `client_config.<property>`. 
-
+After initiating `client_config = TigerOpenClientConfig()`, you may set different configuration properties using `client_config.<property>`. 
+
+
+Some sample configuration options are as follows: 
+
+```python Sample ClientConfig Options
+# Logging level and path
+client_config.log_level = logging.DEBUG  # Requires `import logging`
+client_config.log_path = '/tmp/tigerapi.log'
+
+# Language
+client_config.language = 'en_US'
+# Timezone (If a timezone is set, time-related string parameters will be processed as this timezone. By default, SDK does not set a timezone, and the server assumes US/Eastern time.)
+client_config.timezone = 'US/Eastern'
+
+# API timeout
+client_config.timeout = 15
+# Retry settings
+# Maximum retry duration in seconds
+client_config.retry_max_time = 60
+# Maximum number of retry attempts
+client_config.retry_max_tries = 5
+
+# 2FA token refresh interval in seconds. Set to 0 to disable automatic refresh
+client_config.token_refresh_duration = 24 * 60 * 60
+```
