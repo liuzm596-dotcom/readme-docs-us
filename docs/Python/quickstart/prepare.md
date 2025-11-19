@@ -134,7 +134,11 @@ Only active accounts with a balance will be displayed in your Developer Platform
 
 OpenAPI uses RSA encryption for authentication. The RSA bidirectional signature authentication mechanism is used to prevent interface requests from being maliciously tampered with. Users must save their private keys locally.
 
-<br />
+<Callout icon="⚠️" theme="warn">
+  **Attention:**
+
+  The Python SDK private key format is different from that used by the Java SDK. The Python private key uses PKCS#1. Please ensure your private key is in the correct format.
+</Callout>
 
 # IN PROGRESS
 
