@@ -1,5 +1,5 @@
 ---
-title: Basic Functionality Examples [WIP - IY]
+title: Basic Functionality [WIP - IY]
 deprecated: false
 hidden: false
 link:
@@ -8,6 +8,92 @@ metadata:
   robots: index
 ---
 ## Quote APIs
+
+### General
+
+<Table align={["left","left","left","left"]}>
+  <thead>
+    <tr>
+      <th style={{ textAlign: "left" }}>
+        Method
+      </th>
+
+      <th style={{ textAlign: "left" }}>
+        Description
+      </th>
+
+      <th style={{ textAlign: "left" }}>
+        Parameters
+      </th>
+
+      <th style={{ textAlign: "left" }}>
+        Response
+      </th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr>
+      <td style={{ textAlign: "left" }}>
+        grab_quote_permission
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Set the current device as the primary to receive quote data when using the same ID across multiple devices. Required only when switching devices.
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        market (enum: Market.ALL)
+        lang (enum, optional)
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        list: name (string)
+        expire_at (long)
+      </td>
+    </tr>
+
+    <tr>
+      <td style={{ textAlign: "left" }}>
+        get_quote_permission
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Retrieve the current quote permissions. Return a list of permission maps. If empty, the permission may have been taken by another device.
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        None
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        list: name (string)
+        expire_at (long)
+      </td>
+    </tr>
+
+    <tr>
+      <td style={{ textAlign: "left" }}>
+        get_kline_quota
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Query the used and remaining symbol historical K-line quota by user level, covering stocks, and stock-related options.
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        with_details (boolean, optional)
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        used (integer)
+        remain (integer)
+        method (string)
+        details (array)
+      </td>
+    </tr>
+  </tbody>
+</Table>
 
 The following is the simplest example of calling Tiger Brokers API, demonstrating how to call Open API to actively query stock market data. The subsequent examples demonstrate how to call Open API for trading and subscribing to market data.
 
