@@ -55,4 +55,161 @@ print(stock_price)
 0  1547516984730   2593802  325.00  326.80  323.20  NORMAL 
 ```
 
-##
+## Quote APIs
+
+### General
+
+<Table align={["left","left","left","left"]}>
+  <thead>
+    <tr>
+      <th>
+        Method
+      </th>
+
+      <th>
+        Description
+      </th>
+
+      <th>
+        Parameters
+      </th>
+
+      <th>
+        Response
+      </th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr>
+      <td>
+        grab_quote_permission
+      </td>
+
+      <td>
+        Set the current device as the primary to receive quote data when using the same ID across multiple devices. Required only when switching devices.
+      </td>
+
+      <td>
+        market (enum: Market.ALL)
+        lang (enum, optional)
+      </td>
+
+      <td>
+        list: name (string)
+        expire_at (long)
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        get_quote_permission
+      </td>
+
+      <td>
+        Retrieve the current quote permissions. Return a list of permission maps. If empty, the permission may have been taken by another device.
+      </td>
+
+      <td>
+        None
+      </td>
+
+      <td>
+        list: name (string)
+        expire_at (long)
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        get_kline_quota
+      </td>
+
+      <td>
+        Query the used and remaining symbol historical K-line quota by user level, covering stocks, and stock-related options.
+      </td>
+
+      <td>
+        with_details (boolean, optional)
+      </td>
+
+      <td>
+        used (integer)
+        remain (integer)
+        method (string)
+        details (array)
+      </td>
+    </tr>
+  </tbody>
+</Table>
+
+### Stock Quote
+
+<Table align={["left","left","left","left"]}>
+  <thead>
+    <tr>
+      <th>
+        Method
+      </th>
+
+      <th>
+        Description
+      </th>
+
+      <th>
+        Parameters
+      </th>
+
+      <th>
+        Response
+      </th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr>
+      <td>
+        get_market_status
+      </td>
+
+      <td>
+        Retrieve the current trading status of specified markets, including whether they are open or closed, trading hours, and any special market conditions, or holidays that may affect trading activities.
+      </td>
+
+      <td>
+        market (enum: Market.ALL)
+        lang (enum, optional)
+      </td>
+
+      <td>
+        market (string)
+        trading_status (string)
+        status (string)
+        open_time (datetime)
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        get_trading_calendar
+      </td>
+
+      <td>
+        Provide the trading calendar for specified exchanges, including market open/close dates, holidays, and special trading sessions, helping traders plan their activities around market schedules.
+      </td>
+
+      <td>
+        market (enum)
+        begin_date (string, optional)
+        end_date (string, optional)
+      </td>
+
+      <td>
+        date (string)
+        type (string: TRADING/EARLY_CLOSE)
+      </td>
+    </tr>
+  </tbody>
+</Table>
+
+<br />
