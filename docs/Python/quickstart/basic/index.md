@@ -61,13 +61,13 @@ print(stock_price)
 0  1547516984730   2593802  325.00  326.80  323.20  NORMAL 
 ```
 
-## Subscribing to Market Data
+## Subscribe to Market Data
 
-In addition to choosing the active query method, Open API also supports the subscription-push method to receive market data and other information. Please see the example below. This example implements subscribing to Apple and AMD stock market data, outputting market snapshots to the console, canceling subscription after 30 seconds, and disconnecting from the server.
+OpenAPI also supports a subscription-push method to receive market data and other information. Below is a sample implementation for subscribing to Apple and AMD stock market data, outputting market snapshots to the console, canceling subscription after 30 seconds, and then disconnecting from the server.
 
-Note that subscription push-related requests are all processed asynchronously, so users need to define custom callback functions and bind them to intermediate functions. When an event occurs or when the latest information update is pushed by the server, the program will automatically call the user-defined callback function and pass in the data returned by the interface, and the user-defined callback function will process the data.
+Note that subscription push-related requests are all processed asynchronously, so users must define custom callback functions and bind them to intermediate functions. When an event occurs, or when the latest information update is pushed by the server, the program will automatically call the user-defined callback function and pass in the data returned by the interface, and the user-defined callback function will process the data.
 
-```python
+```python Subscription API Sample
 import time
 from tigeropen.push.push_client import PushClient
 from tigeropen.push.pb.QuoteBasicData_pb2 import QuoteBasicData
@@ -170,11 +170,11 @@ if __name__ == "__main__":
     push_client.disconnect()
 ```
 
-## Trading Orders
+## Execute Trades
 
-Trading is another main functionality of Open API. This example shows how to use Open API to place a market order for US stock Tiger Brokers (stock code: TIGR):
+Trading is another core functionality of OpenAPI. This sample implementation demonstrates how to place a market order for US stock Tiger Brokers (TIGR).
 
-```python
+```python Trade API Sample
 from tigeropen.common.consts import (Language,        # Language
                                     Market,           # Market
                                     BarPeriod,        # K-line period
@@ -220,12 +220,6 @@ trade_client.place_order(stock_order)
 print(stock_order)
 ```
 
-**Return Example**
-
-```
+```Text Trade API Sample Return
 Order({'account': '164644', 'id': 14275856193552384, 'order_id': None, 'parent_id': None, 'order_time': None, 'reason': None, 'trade_time': None, 'action': 'BUY', 'quantity': 100, 'filled': 0, 'avg_fill_price': 0, 'commission': None, 'realized_pnl': None, 'trail_stop_price': None, 'limit_price': 100, 'aux_price': None, 'trailing_percent': None, 'percent_offset': None, 'order_type': 'LMT', 'time_in_force': None, 'outside_rth': None, 'contract': SPY/STK/USD, 'status': 'NEW', 'remaining': 100})
 ```
-
-**Additional Notes**
-
-For other types of orders supported, please refer to the documentation [Objects - Order Object](/docs/appendix-object-detail#order) for explanation
