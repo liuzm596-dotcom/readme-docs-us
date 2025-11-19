@@ -1,5 +1,5 @@
 ---
-title: Order and Trading Rules ✓
+title: Order and Trading Rules ✔
 deprecated: false
 hidden: false
 link:
