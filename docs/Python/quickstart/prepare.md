@@ -127,7 +127,7 @@ During the OpenAPI registration process, you will be asked to sign an API author
   </tbody>
 </Table>
 
-Upon successful registration, you will obtain the following information:
+**Upon successful registration, you will obtain the following:**
 
 **TigerID:** A unique Developer ID assigned by the OpenAPI platform. Used to identify each developer; you must input your TigerID when implementing OpenAPI in order to access OpenAPI services.
 
@@ -135,6 +135,18 @@ Upon successful registration, you will obtain the following information:
 
 * **Prime Account:** 5 - 10 digit number (e.g. 51230321)
 * **Paper Account:** 17 digit number (e.g. 20191106192858300)
+
+Only active accounts with a balance will be displayed in your Developer Platform or Institutional Hub OpenAPI Authority. If a user has both an active Prime Account and a Paper Account, they will both be shown on the OpenAPI Dashboard.
+
+## RSA Keys
+
+OpenAPI uses RSA encryption for authentication. The RSA bidirectional signature authentication mechanism is used to prevent interface requests from being maliciously tampered with. Users must save their private keys locally.
+
+<Cards columns={4}>
+  <Card title="First Card" href="https://readme.com" icon="fa-home" target="_blank">
+    Neque porro quisquam est qui dolorem ipsum quia
+  </Card>
+</Cards>
 
 # IN PROGRESS
 
