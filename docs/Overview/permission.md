@@ -1,5 +1,5 @@
 ---
-title: Data Permissions and Limitations
+title: Market Data Permissions
 deprecated: false
 hidden: false
 link:
@@ -7,43 +7,12 @@ link:
 metadata:
   robots: index
 ---
-## Market Data Permissions
+### Stocks & ETFs
 
-### Stocks (including ETFs)
-
-| Market Data Name | Permission Description                                                                                                                  |
-| ---------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| US Stock L1      | Nasdaq Basic data, provides real-time quotes, bid/ask quotes, and tick-by-tick transaction data from Nasdaq exchanges                   |
-| US Stock L2      | Nasdaq Totalviews data, provides 40-level depth market data from Nasdaq exchanges                                                       |
-| HK Stock BMP     | Manual refresh for market data, real-time quotes only, no order book data, tick-by-tick transactions, or broker queue                   |
-| HK Stock L2      | Automatic market data updates, provides real-time quotes, 10-level bid/ask order book data, tick-by-tick transactions, and broker queue |
-
-### Options
-
-| Market Data Name | Permission Description                                                                                                      |
-| ---------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| US Options L1    | Provides real-time quotes, best bid/ask quotes from 16 exchanges, and tick-by-tick transaction data                         |
-| HK Options L2    | Not sold separately, purchase Hong Kong Futures Exchange L2 market data to access both HK Futures L2 and HK Options L2 data |
-
-### Futures
-
-Futures market data L1 is not sold separately. Purchasing L2 market data automatically includes L1 data.
-
-L2 market data provides real-time quotes, 10-level bid/ask depth quotes, and tick-by-tick transaction details.
-
-| Market Data Name                  | Permission Description                                                                      |
-| --------------------------------- | ------------------------------------------------------------------------------------------- |
-| Chicago Board Options Exchange L2 | CBOE primarily includes volatility index futures (VIX Futures)                              |
-| Hong Kong Futures Exchange L2     | HKFE primarily includes Hang Seng Index futures, MSCI China A50 Connect Index futures, etc. |
-| Singapore Exchange L2             | SGX primarily includes SGP Singapore Free Index futures, CN A50 Index futures, etc.         |
-| Osaka Exchange L2                 | OSE primarily includes Nikkei 225 Index futures, TOPIX Index futures, etc.                  |
-
-> Query market data permissions via API
-> [Query Market Data Permissions get_quote_permission](/docs/quote-common#get_quote_permission)
-
-<br />
-
-<a id="history_quote_permission" />
+| Market Data Level                     | Description                                                                                                                                 |
+| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| US Stock Level 1 Basic Market Data    | Level 1 data allows you to view the latest stock prices, detailed trade-by-trade data, and the best bid and ask data.                       |
+| US Stock Level 2 Advanced Market Data | Level 2 data provides deep market information, including 40 levels of depth data, volume-price distribution charts, and large order alerts. |
 
 ## Historical Market Data Limitations & Subscription Limits
 
