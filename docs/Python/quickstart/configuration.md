@@ -1,5 +1,5 @@
 ---
-title: Configuration [WIP - IY]
+title: Configuration ✓
 excerpt: Using a .properties configuration file
 deprecated: false
 hidden: false
