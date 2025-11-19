@@ -11,6 +11,14 @@ link:
 metadata:
   robots: index
 ---
+# Quote APIs
+
+## Executable Sample
+
+The following is a sample implementation that calls TradeUP OpenAPI to actively query stock market data. The subsequent examples demonstrate how to call OpenAPI for trading and subscribing to market data.
+
+In addition to the basic functionalities mentioned above, OpenAPI also supports querying and trading different instruments in the US market, as well as other complex requests. For other interfaces and requests supported by OpenAPI, please read the documentation after this Quick Start guide.
+
 <br />
 
 ## Subscribing to Market Data
