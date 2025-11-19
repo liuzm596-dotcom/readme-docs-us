@@ -16,6 +16,6 @@ metadata:
 
 ## Subscribing to Market Data
 
-To get market data via OpenAPI, you must have an active API market data subscription. This subscription is independent from the market subscription for our APP.
+To retrieve market data via OpenAPI, you must have an active API market data subscription. This subscription is independent from the market subscription for our APP.
 
 Currently, we offer free market data subscriptions for OpenAPI users.
