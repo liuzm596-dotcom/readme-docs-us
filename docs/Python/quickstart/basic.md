@@ -95,11 +95,11 @@ metadata:
   </tbody>
 </Table>
 
-The following is the simplest example of calling Tiger Brokers API, demonstrating how to call Open API to actively query stock market data. The subsequent examples demonstrate how to call Open API for trading and subscribing to market data.
+<br />
 
-In addition to the basic functionalities mentioned above, Open API also supports querying and trading different instruments across multiple markets, as well as other complex requests. For other interfaces and requests supported by OpenAPI, please read the main documentation after the quick start guide to get the list and usage methods, and refer to the quick start guide and examples in the documentation for making calls.
+The following is a sample implementation that calls TradeUP OpenAPI to actively query stock market data. The subsequent examples demonstrate how to call OpenAPI for trading and subscribing to market data.
 
-For the convenience of direct copy and run, the following instructions are in the form of comments:
+In addition to the basic functionalities mentioned above, OpenAPI also supports querying and trading different instruments in the US market, as well as other complex requests. For other interfaces and requests supported by OpenAPI, please read the documentation after this Quick Start guide.
 
 ```python
 from tigeropen.common.consts import (Language,        # Language
