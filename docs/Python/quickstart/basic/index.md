@@ -11,9 +11,7 @@ link:
 metadata:
   robots: index
 ---
-# Quote APIs
-
-## Executable Sample
+# Retrieve Quotes
 
 The following is a sample implementation that calls TradeUP OpenAPI to actively query stock market data. The subsequent examples demonstrate how to call OpenAPI for trading and subscribing to market data.
 
@@ -53,6 +51,14 @@ stock_price = quote_client.get_stock_briefs(['00700'])
 
 # The market data query function will return a pandas.DataFrame object containing the current market snapshot, see return example. For specific field meanings, refer to the get_stock_briefs method description
 print(stock_price)
+```
+
+```Text Quote API Sample Return
+  symbol  ask_price  ask_size  bid_price  bid_size  pre_close  latest_price  \
+0  00700      326.4     15300      326.2     26100     321.80         326.4   
+
+     latest_time    volume    open    high     low  status  
+0  1547516984730   2593802  325.00  326.80  323.20  NORMAL 
 ```
 
 ## Subscribing to Market Data
