@@ -47,8 +47,6 @@ stock_price = quote_client.get_stock_briefs(['00700'])
 print(stock_price)
 ```
 
-**Return Example**
-
 ```Text Quote API Sample Return
   symbol  ask_price  ask_size  bid_price  bid_size  pre_close  latest_price  \
 0  00700      326.4     15300      326.2     26100     321.80         326.4   
