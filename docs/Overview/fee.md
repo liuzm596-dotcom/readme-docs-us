@@ -1,5 +1,5 @@
 ---
-title: Market Data [IY WIP]
+title: Market Data ✓
 deprecated: false
 hidden: false
 link:
