@@ -38,8 +38,6 @@ In Terminal or cmd, enter the following command to install the OpenAPI Python SD
   <Column />
 </Columns>
 
-`pip3 install tigeropen`
-
 For subsequent version upgrades, you can use:
 
 <Columns layout="auto">
@@ -51,8 +49,6 @@ For subsequent version upgrades, you can use:
 
   <Column />
 </Columns>
-
-`pip3 install tigeropen --upgrade`
 
 **Method 2: Github**
 
@@ -76,77 +72,22 @@ To install:
 
 ## Installing IDE
 
-We recommend using PyCharm as the integrated development environment
+We recommend using <Anchor label="PyCharm" target="_blank" href="https://www.jetbrains.com/pycharm/download/">PyCharm</Anchor> as your integrated development environment (IDE).
 
-Official download address:
+## Developer Registration Information
 
-[https://www.jetbrains.com/pycharm/download/](https://www.jetbrains.com/pycharm/download/)
+In order to access OpenAPI, you will need to open and fund your TradeUP account, and then [apply for OpenAPI]() permissions.
 
-## For Retail Users, Register through Personal Center
+During the OpenAPI registration process, you will be asked to sign an API authorization agreement. After that, you need to fill in your preferred account configuration and click “update”. You will be prompted to fill in the following information:
 
-Before using the API, please first activate permissions. Individual users should visit the API official website to [register developer identity](https://developer.itigerup.com/profile)
-**We recommend using Chrome browser to open**
-
-**Note: Opening Open API requires opening an account with Tiger Brokers and depositing funds. Developers and clients will be required to sign an API authorization agreement**
-
-You would then need to complete the registration of developer information on this page. Please fill in and submit your information.
-
-**After successful registration, you can obtain the following information on this page:**
-
-* **tiger_id:** A unique ID assigned by the open platform to each developer, used to identify a developer. All API interface calls will use tiger_id.
-* **account:** The user's funding account, which is needed when requesting trading-related interfaces. Specifically divided into Global accounts, Prime accounts, and Paper Trading accounts:
-  * **Global Account**: Starts with uppercase letter U, such as: U12300123
-  * **Prime Account**: A string of shorter numbers (5 to 10 digits), such as: 51230321
-  * **Paper Trading Account**: 17 digits, such as: 20191106192858300
-
-After successfully registering developer information, only funding accounts and paper accounts that have successfully deposited funds will be returned. If both the user's Global account and Prime account have successfully deposited funds, both will be returned.
-
-**Developer Registration Page:** Registration can be completed with mobile phone number and verification code
-
-<Image border={false} src="https://files.readme.io/0ef9972508e88942399dd46b82a3dfb5bcec04f1e394664b0b09f5f899d3a742-image.png" />
-
-**Developer Information Page:** The Tiger ID, live account, paper trading account, license and other information need to be used in OpenAPI.
-
-<Image border={false} src="https://files.readme.io/8166a8bad849e2f00579a5dd4760ad9b693118038af2a8d61182e439783cdeff-image.png" />
-
-**Note: You need to save the private key part shown in the figure below locally and keep it properly to prevent leakage. If leakage is discovered, please update it promptly. The private key will not be saved on the Tiger Brokers server side, and users need to save it before refreshing the page. After the page is refreshed, the private key will automatically disappear. If the private key is not saved properly, you can replace it through the `Regenerate` button.**
-
-**Users can save the corresponding type of private key according to the calling needs of different SDKs. The private key formats used by Java and Python SDKs are different. Java uses PKCS#8 format private keys, while Python uses PKCS#1 format. If you encounter problems when using the SDK, please first check whether the private key format is correct.**
-
-<Image border={false} src="https://files.readme.io/e7dd7cf983d22ece535f5141025c3dbc8b820c96da3492b389fd20914bb30eeb-image.png" />
-
-The generated configuration file tiger_openapi_config.properties file content format is as follows. Account is the default account and can be switched between live funding account and paper trading account. If it is an institutional account, you also need to configure `secret_key` (needs to be obtained from the institutional center).
-
-```
-private_key_pk1=MIICXgIBAAKBgQCodM4fM5cz+tj8SUuxxSbSMFxNHM23hftjAuXr9THweyFtTmA/mxwo9HYEhYjxCgYAJt78xbzw7aiKu+pI45O8il8ns6UL3mT59QlCKu0+FZmF2g54teyqoiol71xcM096D3ss0oJzKGt+btvlBzdcrXM6+pZqbK14ASWGE4uBEQIDAQABAoGAX5iBjFVTngzhbDIQAZ73C9qj1qLc3yPqZ+KyJbgskeLeMlCC8DWOwnMQMjqxXtAoXZexfVKdiT/lIG3JY3m6URzfYwJt5VUD9LeIcyPxuj7Eg2vxlZwJ6slT7DQ6LJCbUe1PUDlKKXYe/wEUNJ3dEJ/eFEhR8vNyFlW8DJj+az0CQQDhQwYUZIcq+9WDcSen5Sm5oS765aMAyWcOdkpokau+fZ/H9NwT0U+jaEHyswZMJBTDJ42iS8HV0MuGdtLJ7JzHAkEAv3Fq1AHHJ1Tyxtf/VWHBRfx304NFlDX87Ji7uyv1t+05ZYVT0U8Q5CUPdBA3QexMBKd1i6BXUH/xOY5aX+UrZwJBAKR7ej79wK0kQh2+TESOUs9W4KUXdNSoO3YV7fM5Gvz3Yepx4xkdZ1dcU3tSObDzT63IfeUaCCmGUnaW4QfMnBUCQQCMOsK6mrbLe7D9sBgK7bkJz73iA+UChG1IzTOuDaxGVpDVaU0VI2pHA1KHfJ1NP44LVrKGXSO4Bo+mzjwqxA3/AkEApA8roUKXtKTqC2rb8hs5AscMpHFUl7ZbVeKX14gAg9QPWxkh8BcB1dljAsrp7irEtq4VezD2Cf40b52Fcx+pvA==
-private_key_pk8=MIICeAIBADANBgkqhkiG9w0BAQEFAASCAmIwggJeAgEAAoGBAKh0zh8zlzP62PxJS7HFJtIwXE0czbeF+2MC5ev1MfB7IW1OYD+bHCj0dgSFiPEKBgAm3vzFvPDtqIq76kjjk7yKXyezpQveZPn1CUIq7T4VmYXaDni17KqiKiXvXFwzT3oPeyzSgnMoa35u2+UHN1ytczr6lmpsrXgBJYYTi4ERAgMBAAECgYBfmIGMVVOeDOFsMhABnvcL2qPWotzfI+pn4rIluCyR4t4yUILwNY7CcxAyOrFe0Chdl7F9Up2JP+UgbcljebpRHN9jAm3lVQP0t4hzI/G6PsSDa/GVnAnqyVPsNDoskJtR7U9QOUopdh7/ARQ0nd0Qn94USFHy83IWVbwMmP5rPQJBAOFDBhRkhyr71YNxJ6flKbmhLvrlowDJZw52SmiRq759n8f03BPRT6NoQfKzBkwkFMMnjaJLwdXQy4Z20snsnMcCQQC/cWrUAccnVPLG1/9VYcFF/HfTg0WUNfzsmLu7K/W37TllhVPRTxDkJQ90EDdB7EwEp3WLoFdQf/E5jlpf5StnAkEApHt6Pv3ArSRCHb5MRI5Sz1bgpRd01Kg7dhXt8zka/Pdh6nHjGR1nV1xTe1I5sPNPrch95RoIKYZSdpbhB8ycFQJBAIw6wrqatst7sP2wGArtuQnPveID5QKEbUjNM64NrEZWkNVpTRUjakcDUod8nU0/jgtWsoZdI7gGj6bOPCrEDf8CQQCkDyuhQpe0pOoLatvyGzkCxwykcVSXtltV4pfXiACD1A9bGSHwFwHV2WMCyunuKsS2rhV7MPYJ/jRvnYVzH6m8
-tiger_id=20150001
-account=12345678
-license=TBHK
-env=PROD
-```
+| Name           | Required | Description                                                                                                                                                                                          |
+| :------------- | :------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| RSA public key | Yes      | Auto generated by the API website. The RSA public key ensures the security of your account using the RSA two-way signature mechanism. The keys protect the API request from being illegally changed. |
+|                |          |                                                                                                                                                                                                      |
 
 <br />
 
-#### Token (Optional)
-
-<Image border={false} src="https://files.readme.io/b6367adc6a363ca3a9689f6312119a9a81bf8a354590f7646fba5c08c8c6914e-image.png" />
-
-**TBHK License (users with other licenses can ignore this)**: You need to generate a token. When the token expires, you need to regenerate it and download the tiger_openapi_token.properties file to your local machine. Copy the tiger_openapi_token.properties file to the directory configured in ClientConfig props_path.**
-![](../../../.vuepress/public/zhToken.jpg)
-
-The token is valid for 30 days. If it expires, you need to go to the developer information page to regenerate and export a new token file. Before expiration, you can extend the validity period through the token refresh API interface. The SDK does not automatically refresh by default.
-After successful refresh, the local tiger_openapi_token.properties file will also be updated.
-If you need automatic token refresh, please configure client_config.token_refresh_duration to a value greater than 0, with time unit in seconds.
-
-**Additional configuration, not required:**
-
-| Information  | Required | Description                                                                                                                                                                                                                |
-| ------------ | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| IP Whitelist | No       | Only IPs in the whitelist can access API interfaces, multiple IPs separated by ";", not required                                                                                                                           |
-| Callback URL | No       | Callback address for user applications, used to receive order, position, and asset change messages. Not required, users can also receive callback messages directly through the subscription interface provided by the SDK |
-
-<br />
+# IN PROGRESS 
 
 ## For Institutional Users, Register through Institution Center
 
