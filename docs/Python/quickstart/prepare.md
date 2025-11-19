@@ -130,7 +130,13 @@ Only active accounts with a balance will be displayed in your Developer Platform
 
 ## RSA Keys
 
-OpenAPI uses RSA encryption for authentication. The RSA bidirectional signature authentication mechanism is used to prevent interface requests from being maliciously tampered with. Users must save their private keys locally.
+OpenAPI uses RSA encryption for authentication. The RSA bidirectional signature authentication mechanism is used to prevent interface requests from being maliciously tampered with. _Users must save their private keys locally._
+
+<Callout icon="❗️">
+  **Please​ store your private key in a local and secure place in order prevent unauthorized exposure or loss of personal information. **
+
+  Your private key will not be stored on TradeUP’s server and will disappear automatically when the page is refreshed. If you fail to save your private key, it may be replaced by clicking the ​​re-generate​ button.​
+</Callout>
 
 <Callout icon="⚠️" theme="warn">
   **Attention:**
