@@ -1,5 +1,5 @@
 ---
-title: Market Data Permissions
+title: Market Data Overview ✓
 deprecated: false
 hidden: false
 link:
