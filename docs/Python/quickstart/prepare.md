@@ -134,11 +134,7 @@ Only active accounts with a balance will be displayed in your Developer Platform
 
 OpenAPI uses RSA encryption for authentication. The RSA bidirectional signature authentication mechanism is used to prevent interface requests from being maliciously tampered with. Users must save their private keys locally.
 
-<Cards columns={4}>
-  <Card title="First Card" href="https://readme.com" icon="fa-home" target="_blank">
-    Neque porro quisquam est qui dolorem ipsum quia
-  </Card>
-</Cards>
+<br />
 
 # IN PROGRESS
 
