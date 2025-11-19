@@ -1,5 +1,5 @@
 ---
-title: Quote APIs
+title: Quote APIs [TO DELETE]
 deprecated: false
 hidden: false
 metadata:
