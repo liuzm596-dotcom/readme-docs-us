@@ -1,5 +1,5 @@
 ---
-title: Rate Limits [Delete?]
+title: Rate Limits ✓
 deprecated: false
 hidden: false
 link:
@@ -7,7 +7,7 @@ link:
 metadata:
   robots: index
 ---
-To protect the server and prevent malicious attacks, all interfaces that need to send requests to the Tiger Brokers OpenAPI server have frequency limitations.
+To protect the server and prevent malicious attacks, all interfaces that need to send requests to the TradeUP OpenAPI server have frequency limitations.
 
 The interfaces in the API are divided into low-frequency interfaces, medium-frequency interfaces, and high-frequency interfaces. Low-frequency interfaces are limited to 10 times/minute, medium-frequency interfaces are limited to 60 times/minute, and high-frequency interfaces are limited to 120 times/minute. Requests that exceed the frequency limit will be rejected by the server. The counting cycle is a continuous 60-second rolling window.
 
@@ -43,33 +43,29 @@ code=4 msg=rate limit error(current limiting interface:<interface_name>, up to 6
 | Get Trade Ticks (get_trade_ticks)               |
 | Get Option Briefs (get_option_briefs)           |
 | Get Option Trade Ticks (get_option_trade_ticks) |
-| Get Future Real-time Quotes (get_future_briefs) |
 
 <br />
 
 ## Medium-Frequency Interface List (60 times/minute)
 
-| Interface Method                                          |
-| --------------------------------------------------------- |
-| Get Option Chain (get_option_chain)                       |
-| Get Option Expirations (get_option_expirations)           |
-| Get Depth Quotes (get_depth_quote)                        |
-| Get Single Contract (get_contract)                        |
-| Get Batch Contracts (get_contracts)                       |
-| Get Derivative Contracts (get_derivative_contracts)       |
-| Get Shortable Stocks List (quote_shortable_stocks)        |
-| Get Stock Trading Information (get_trade_metas)           |
-| Get Future Trading Times (get_future_trading_times)       |
-| Get Current Future Contract (get_current_future_contract) |
-| Get Managed Accounts (get_managed_accounts)               |
-| Get Global Account Assets (get_assets)                    |
-| Get Prime/Paper Trading Account Assets (get_prime_assets) |
-| Get Positions (get_positions)                             |
-| Get Transaction Reports (get_transactions)                |
-| Get Historical Timeline Data (get_timeline_history)       |
-| Get Stock K-Line (get_bars)                               |
-| Get Option K-Line (get_option_bars)                       |
-| Get Future K-Line (get_future_bars)                       |
+| Interface Method                                         |
+| -------------------------------------------------------- |
+| Get Option Chain (get_option_chain)                      |
+| Get Option Expirations (get_option_expirations)          |
+| Get Depth Quotes (get_depth_quote)                       |
+| Get Single Contract (get_contract)                       |
+| Get Batch Contracts (get_contracts)                      |
+| Get Derivative Contracts (get_derivative_contracts)      |
+| Get Shortable Stocks List (quote_shortable_stocks)       |
+| Get Stock Trading Information (get_trade_metas)          |
+| Get Future Trading Times (get_future_trading_times)      |
+| Get Managed Accounts (get_managed_accounts)              |
+| Get Live/Paper Trading Account Assets (get_prime_assets) |
+| Get Positions (get_positions)                            |
+| Get Transaction Reports (get_transactions)               |
+| Get Historical Timeline Data (get_timeline_history)      |
+| Get Stock K-Line (get_bars)                              |
+| Get Option K-Line (get_option_bars)                      |
 
 <br />
 
@@ -83,5 +79,4 @@ code=4 msg=rate limit error(current limiting interface:<interface_name>, up to 6
 | Get Stock Symbols (get_symbols)                  |
 | Get Stock Symbol Names (get_symbol_names)        |
 | Get Stock Details (get_stock_details)            |
-| Get Future Exchanges (get_future_exchanges)      |
 | Get Trading Rank (get_trade_rank)                |
