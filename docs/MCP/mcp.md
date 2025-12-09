@@ -4,8 +4,8 @@ hidden: false
 link:
   new_tab: false
 ---
-You can use our MCP tools built on the SDK for Tiger OpenAPI on any platform that supports [MCP](https://modelcontextprotocol.io/docs/getting-started/intro).
-If you haven't opened Tiger OpenAPI yet, please read [Preparation](/docs/prepare#/) to complete the permission application and obtain necessary information such as tiger id, private key, etc.
+You can use our MCP tools built on the SDK for TradeUP OpenAPI on any platform that supports [MCP](https://modelcontextprotocol.io/docs/getting-started/intro).
+If you haven't opened TradeUP OpenAPI yet, please read [Preparation](/docs/prepare#/) to complete the permission application and obtain necessary information such as tiger id, private key, etc.
 
 <br />
 
