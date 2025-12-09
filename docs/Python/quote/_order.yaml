@@ -1,7 +1,6 @@
 - quote-common
 - quote-stock
 - quote-option
-- quote-fund
 - quote-warrant
 - quote-scanner
 - push-quote
