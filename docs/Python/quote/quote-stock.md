@@ -32,12 +32,12 @@ For rate limits, please refer to: [API Request Limits](/docs/ratelimit#/)
 
 Elements are [MarketStatus](/docs/appendix-object-detail#/marketstatus) objects. MarketStatus structure is as follows:
 
-| Parameter      | Type     | Description                                                                                                                                                                                                                                                   |
-| -------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| market         | str      | Market name                                                                                                                                                                                                                                                   |
-| trading_status | str      | Trading status code: NOT_YET_OPEN (not yet open); PRE_HOUR_TRADING (pre-market trading); TRADING (trading); MIDDLE_CLOSE (midday break); POST_HOUR_TRADING (post-market trading); CLOSING (closed); EARLY_CLOSED (early close); MARKET_CLOSED (market closed) |
-| status         | str      | Trading status description                                                                                                                                                                                                                                    |
-| open_time      | datetime | Latest opening trading time with timezone information                                                                                                                                                                                                         |
+| Parameter      | Type     | Description                                                                                                                                                                                                                      |
+| -------------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| market         | str      | Market name                                                                                                                                                                                                                      |
+| trading_status | str      | Trading status code: NOT_YET_OPEN (not yet open); PRE_HOUR_TRADING (pre-market trading); TRADING (trading); POST_HOUR_TRADING (post-market trading); CLOSING (closed); EARLY_CLOSED (early close); MARKET_CLOSED (market closed) |
+| status         | str      | Trading status description                                                                                                                                                                                                       |
+| open_time      | datetime | Latest opening trading time with time zone information                                                                                                                                                                           |
 
 **Example**
 
