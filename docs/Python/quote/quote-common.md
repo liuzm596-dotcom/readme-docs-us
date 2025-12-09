@@ -11,9 +11,9 @@ metadata:
 
 `QuoteClient(client_config, logger=None, is_grab_permission=True)`
 
-When initiating market data API calls in the SDK, you need to use `QuoteClient`, which encapsulates all market data related API interface calls.
+When initiating market data API calls in the SDK, you need to use `QuoteClient`, which encapsulates all market data-related API interface calls.
 
-By default, `QuoteClient` will automatically perform market data permission grabbing (is_grab_permission=True). To avoid frequent permission grabbing due to multiple instantiations that may trigger rate limiting, it is recommended to create a QuoteClient instance only at the top level of one module and reference this instance through import in other parts of the program, rather than repeatedly instantiating in each module. If you need to control market data permission grabbing manually, you can set is_grab_permission to False.
+By default, `QuoteClient` will automatically perform market data permission grabbing (is_grab_permission=True). To avoid frequent permission grabbing due to multiple instantiations that may trigger rate limits. It is recommended to create a QuoteClient instance only at the top level of one module and reference this instance through importing other parts of the program, rather than repeatedly instantiating in each module. If you need to control market data permission grabbing manually, you can set is_grab_permission to False.
 
 ***
 
@@ -52,17 +52,11 @@ Dict data format:
 
 Name field enumeration values:
 
-| name Field Value         | Description                                            |
-| ------------------------ | ------------------------------------------------------ |
-| usQuoteBasic             | US stock L1 market data permission                     |
-| usStockQuoteLv2Totalview | US stock L2 market data permission                     |
-| hkStockQuoteLv2          | HK stock L2 permission for mainland users              |
-| hkStockQuoteLv2Global    | HK stock L2 permission purchased by non-mainland users |
-| usOptionQuote            | US option L1 market data permission                    |
-| CBOEFuturesQuoteLv2      | Chicago Board Options Exchange L2 permission           |
-| HKEXFuturesQuoteLv2      | Hong Kong Futures Exchange L2 permission               |
-| SGXFuturesQuoteLv2       | Singapore Exchange L2 permission                       |
-| OSEFuturesQuoteLv2       | Osaka Exchange L2 permission                           |
+| Name Field Value         | Description                         |
+| ------------------------ | ----------------------------------- |
+| usQuoteBasic             | US stock L1 market data permission  |
+| usStockQuoteLv2Totalview | US stock L2 market data permission  |
+| usOptionQuote            | US option L1 market data permission |
 
 For permission details, refer to [Market Data Permissions & Restrictions](/docs/permission)
 
@@ -82,7 +76,7 @@ print(permissions)
 **Return Example**
 
 ```python
-[{'name': 'usStockQuote', 'expire_at': 1698767999000}, {'name': 'usStockQuoteLv2Arca', 'expire_at': 1698767999000}, {'name': 'usStockQuoteLv2Totalview', 'expire_at': 1698767999000}, {'name': 'hkStockQuoteLv2', 'expire_at': 1698767999000}, {'name': 'usOptionQuote', 'expire_at': 1698767999000}]
+[{'name': 'usStockQuote', 'expire_at': 1698767999000}, {'name': 'usStockQuoteLv2Totalview', 'expire_at': 1698767999000}, {'name': 'usOptionQuote', 'expire_at': 1698767999000}]
 ```
 
 ***
@@ -120,7 +114,7 @@ permissions = quote_client.get_quote_permission()
 **Return Example**
 
 ```python
-[{'name': 'usStockQuote', 'expire_at': 1698767999000}, {'name': 'usStockQuoteLv2Arca', 'expire_at': 1698767999000}, {'name': 'usStockQuoteLv2Totalview', 'expire_at': 1698767999000}, {'name': 'hkStockQuoteLv2', 'expire_at': 1698767999000}, {'name': 'usOptionQuote', 'expire_at': 1698767999000}]
+[{'name': 'usStockQuote', 'expire_at': 1698767999000}, {'name': 'usStockQuoteLv2Totalview', 'expire_at': 1698767999000}, {'name': 'usOptionQuote', 'expire_at': 1698767999000}]
 ```
 
 ***
@@ -131,7 +125,7 @@ permissions = quote_client.get_quote_permission()
 
 **Description**
 
-Statistics of used and remaining subscribable symbol counts based on user level (different options of the same stock only occupy one symbol, other rules can refer to [Historical Market Data Restrictions & Subscription Restrictions](/docs/permission#history_quote_permission))
+Statistics of used and remaining subscribable symbol counts based on user level (different options of the same stock only occupy one symbol, refer to [Historical Market Data Restrictions & Subscription Restrictions](/docs/permission#history_quote_permission) for additional rules)
 
 **Parameters**
 
@@ -143,12 +137,12 @@ Statistics of used and remaining subscribable symbol counts based on user level 
 
 list. Each item as follows
 
-| Field          | Type         | Description                                                                                                                                 |
-| -------------- | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| remain         | int          | Used quantity                                                                                                                               |
-| used           | int          | Remaining quantity                                                                                                                          |
-| method         | str          | API interface (kline: stock K-line; future_kline: futures K-line; option_kline: option K-line; history_timeline: stock historical timeline) |
-| symbol_details | `list[dict]` | List of used symbols, including the last fetch time for each symbol                                                                         |
+| Field          | Type         | Description                                                                                                   |
+| -------------- | ------------ | ------------------------------------------------------------------------------------------------------------- |
+| remain         | int          | Used quantity                                                                                                 |
+| used           | int          | Remaining quantity                                                                                            |
+| method         | str          | API interface (kline: stock K-line; option_kline: option K-line; history_timeline: stock historical timeline) |
+| symbol_details | `list[dict]` | List of used symbols, including the last fetch time for each symbol                                           |
 
 Each item in `symbol_details`:
 
@@ -183,22 +177,17 @@ print(result)
   "method" : "kline",
   "symbol_details" : [ ]
 }, {
-  "remain" : 20,
-  "used" : 0,
-  "method" : "future_kline",
-  "symbol_details" : [ ]
-}, {
   "remain" : 197,
   "used" : 3,
   "method" : "option_kline",
   "symbol_details" : [ {
-    "code" : "TCH.HK",
+    "code" : "SPY",
     "last_request_timestamp" : "1750851341848"
   }, {
-    "code" : "ALB.HK",
+    "code" : "AAPL",
     "last_request_timestamp" : "1750851341848"
   }, {
-    "code" : "LNI.HK",
+    "code" : "F",
     "last_request_timestamp" : "1750851341848"
   } ]
 } ]
