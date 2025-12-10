@@ -84,12 +84,12 @@ For rate limits, please refer to: [API Request Limits](/docs/ratelimit#/)
 
 begin_time and end_time parameter handling:
 
-| begin_time passed | end_time passed | Description                                                      |
-| ----------------- | --------------- | ---------------------------------------------------------------- |
-| yes               | yes             | begin_time and end_time are the passed values                    |
-| yes               | no              | end_time is 365 days after begin_time                            |
-| no                | yes             | begin_time is 365 days before end_time                           |
-| no                | no              | begin_time is current date, end_time is 30 days after begin_time |
+| begin_time passed | end_time passed | Description                                                                        |
+| ----------------- | --------------- | ---------------------------------------------------------------------------------- |
+| contains value    | contains value  | begin_time and end_time will be the passed values                                  |
+| contains value    | no value        | end_time defaulted to 365 days after begin_time                                    |
+| no value          | contains value  | begin_time defaulted to 365 days before end_time                                   |
+| no value          | no value        | begin_time defaults to current date, end_time defaults to 30 days after begin_time |
 
 **Return**
 
@@ -338,8 +338,6 @@ Get N-level bid/ask order data for specified securities, including order price, 
 <Callout icon="⚠️" theme="warn">
   **CAUTION**
 
-  Hong Kong stocks: Market closing auction time on trading days is 16:00-16:10, with actual closing time randomly between 16:08 and 16:10. The last depth quote data for the day is usually updated one to two minutes after 16:10.
-
   US stocks: Depth quotes include pre-market and post-market trading information. No additional parameters are required; real-time requests can be made directly.
 </Callout>
 
@@ -363,7 +361,7 @@ Data example:
 If returning a single symbol:
 
 ```python
-{'symbol': '03833', 
+{'symbol': 'XYZ', 
  'asks': [(1.81, 139000, 7), (1.82, 211000, 9), (1.83, 245000, 9), (1.84, 59000, 6), (1.85, 83000, 7), (1.86, 30000, 2), (1.87, 54000, 4), (1.88, 141000, 6), (1.89, 180000, 4), (1.9, 117000, 7)], 
  'bids': [(1.8, 355000, 6), (1.79, 242000, 5), (1.78, 71000, 5), (1.77, 142000, 8), (1.76, 616000, 10), (1.75, 120000, 7), (1.74, 90000, 4), (1.73, 80000, 2), (1.72, 210000, 7), (1.71, 258000, 6)]}
 ```
@@ -371,13 +369,13 @@ If returning a single symbol:
 If returning multiple symbols:
 
 ```python
-{'03833': 
-  {'symbol': '03833', 
+{'ABC': 
+  {'symbol': 'ABC', 
    'asks': [(1.81, 131000, 7), (1.82, 164000, 8), (1.83, 245000, 9), (1.84, 59000, 6), (1.85, 83000, 7), (1.86, 30000, 2), (1.87, 54000, 4), (1.88, 141000, 6), (1.89, 180000, 4), (1.9, 117000, 7)], 
    'bids': [(1.8, 356000, 7), (1.79, 242000, 5), (1.78, 71000, 5), (1.77, 142000, 8), (1.76, 616000, 10), (1.75, 120000, 7), (1.74, 90000, 4), (1.73, 80000, 2), (1.72, 210000, 7), (1.71, 258000, 6)]}, 
 
-'01810': 
- {'symbol': '01810', 
+'XYZ': 
+ {'symbol': 'XYZ', 
   'asks': [(55.8, 306800, 134), (55.85, 242400, 78), (55.9, 394000, 87), (55.95, 421000, 69), (56.0, 526000, 158), (56.05, 320600, 42), (56.1, 327000, 71), (56.15, 277400, 46), (56.2, 116800, 74), (56.25, 163200, 42)], 
   'bids': [(55.75, 71200, 46), (55.7, 1013000, 211), (55.65, 574200, 202), (55.6, 1297800, 749), (55.55, 1136200, 485), (55.5, 2075400, 1030), (55.45, 386800, 149), (55.4, 484800, 216), (55.35, 267000, 107), (55.3, 328200, 230)]
 }
@@ -400,13 +398,13 @@ client_config = TigerOpenClientConfig(props_path='/path/to/your/properties/file/
 
 quote_client = QuoteClient(client_config)
 
-depth_quote = quote_client.get_depth_quote(['02833'], Market.HK)
+depth_quote = quote_client.get_depth_quote(['XYZ'], Market.US)
 ```
 
 **Return Example**
 
 ```python
-{'symbol': '02833',
+{'symbol': 'XYZ',
 'asks': [(27.4, 300, 2), (27.45, 500, 1), (27.5, 4400, 1), (27.55, 0, 0), (27.6, 5700, 3), (27.65, 0, 0),
         (27.7, 500, 1), (27.75, 0, 0), (27.8, 0, 0), (27.85, 0, 0)],
 'bids': [(27, 4000, 3), (26.95, 200, 1), (26.9, 0, 0), (26.85, 400, 1), (26.8, 0, 0), (26.75, 0, 0),
