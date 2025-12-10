@@ -139,8 +139,8 @@ list. Each item as follows
 
 | Field          | Type         | Description                                                                                                   |
 | -------------- | ------------ | ------------------------------------------------------------------------------------------------------------- |
-| used           | int          | Used quantity                                                                                                 |
 | remain         | int          | Remaining quantity                                                                                            |
+| used           | int          | Used quantity                                                                                                 |
 | method         | str          | API interface (kline: stock K-line; option_kline: option K-line; history_timeline: stock historical timeline) |
 | symbol_details | `list[dict]` | List of used symbols, including the last fetch time for each symbol                                           |
 
