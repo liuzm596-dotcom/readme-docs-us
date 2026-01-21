@@ -1,5 +1,5 @@
 ---
-title: Complete Usage Example
+title: Complete Usage Example ✓
 deprecated: false
 hidden: false
 link:
@@ -52,11 +52,6 @@ UNIVERSE_NDX = ["AAPL", "ADBE", "ADI", "ADP", "ADSK", "AEP", "ALGN", "AMAT", "AM
                 "MSFT", "MTCH", "MU", "NFLX", "NTES", "NVDA", "NXPI", "OKTA", "ORLY", "PAYX", "PCAR", "PDD", "PEP",
                 "PTON", "PYPL", "QCOM", "REGN", "ROST", "SBUX", "SGEN", "SIRI", "SNPS", "SPLK", "SWKS", "TCOM", "TEAM",
                 "TMUS", "TSLA", "TXN", "VRSK", "VRSN", "VRTX", "WBA", "WDAY", "XEL", "XLNX", "ZM"]
-
-# Hang Seng Tech Index constituent stocks. Up to 2021/12/20
-UNIVERSE_HSTECH = ["00241", "00268", "00285", "00522", "00700", "00772", "00780", "00909", "00981", "00992", "01024",
-                   "01347", "01810", "01833", "02013", "02018", "02382", "02518", "03690", "03888", "06060", "06618",
-                   "06690", "09618", "09626", "09698", "09888", "09961", "09988", "09999"]
 
 # Number of stocks to hold
 HOLDING_NUM = 5
@@ -155,9 +150,6 @@ class Strategy:
         self.market = Market.US
         self.currency = Currency.USD
         self.universe = UNIVERSE_NDX
-        # self.market = Market.HK
-        # self.currency = Currency.HKD
-        # self.universe = UNIVERSE_HSTECH
 
         self.selected_symbols = list()
         # Time period for calculating momentum
@@ -190,7 +182,6 @@ class Strategy:
 
         need_close_symbols = set(positions.keys()) - set(self.selected_symbols)
 
-        # For non-US stocks, need to get the lot size of stocks. The number of shares for each order can only be an integer multiple of the lot size
         lot_size = get_trade_meta(set(positions.keys()).union(self.selected_symbols))[LOT_SIZE]
         latest_price = get_quote(need_close_symbols)[LATEST_PRICE]
         orders = list()
@@ -210,11 +201,6 @@ class Strategy:
                                 limit_price=limit_price)
             orders.append(order)
         self.execute_orders(orders)
-
-        # Global account
-        # asset = trade_client.get_assets(account=ACCOUNT, segment=True)[0].segments['S']
-        # target_overnight_liquidation = asset.equity_with_loan * self.target_overnight_liquidation_ratio
-        # adjust_value = asset.sma - target_overnight_liquidation
 
         # Prime/Paper account
         asset = trade_client.get_prime_assets(account=ACCOUNT).segments['S']
