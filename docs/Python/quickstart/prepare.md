@@ -60,6 +60,16 @@ To install:
 
 2. Run setup.py in your directory directory using the following command:
 
+<Columns layout="auto">
+  <Column />
+
+  <Column>
+    `python3 setup.py install`
+  </Column>
+
+  <Column />
+</Columns>
+
 ## Install IDE
 
 We recommend using <Anchor label="PyCharm" target="_blank" href="https://www.jetbrains.com/pycharm/download/">PyCharm</Anchor> as your integrated development environment (IDE).
