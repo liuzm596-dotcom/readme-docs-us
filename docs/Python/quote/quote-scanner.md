@@ -20,34 +20,338 @@ Technical indicator conditions include the following categories: basic indicator
 
 **Parameters**
 
-| Parameter       | Type                                                                       | Required | Description                                                                                                                                   |
-| --------------- | -------------------------------------------------------------------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| market          | [tigeropen.common.consts.Market](/docs/appendix-object-detail#market)      | Yes      | US for US stocks, SG for Singapore stocks, HK for Hong Kong stocks                                                                            |
-| filters         | list[StockFilter]                                                          | Yes      | List of filters, four categories in total, see explanation below                                                                              |
-| sort_field_data | tigeropen.quote.domain.filter.SortFilterData                               | No       | Sort field object with main attributes as shown below                                                                                         |
-| ∟ field         | enum                                                                       | No       | Sort field, field enum from tigeropen.common.consts.filter_fields, such as StockField, AccumulateField                                        |
-| ∟ sort_dir      | [tigeropen.common.consts.SortDirection](/docs/appendix-enum#sortdirection) | No       | Sort direction, including: no sort, ascending, descending                                                                                     |
-| page            | int                                                                        | No       | Current page number (starting from 0). Not recommended, please use cursor_id                                                                  |
-| cursor_id       | str                                                                        | No       | Cursor ID for cursor-based pagination queries. Clients should pass this value when getting the next page, can pass `None` for the first query |
-| page_size       | int                                                                        | No       | Number of data items returned per page, maximum supported configuration: 200                                                                  |
+<Table>
+  <thead>
+    <tr>
+      <th>
+        Parameter
+      </th>
 
-StockFilter parameter explanation:
+      <th>
+        Type
+      </th>
 
-| Parameter         | Type                                                                                          | Required | Description                                                                                                                                 |
-| :---------------- | :-------------------------------------------------------------------------------------------- | :------- | :------------------------------------------------------------------------------------------------------------------------------------------ |
-| field             | tigeropen.common.consts.filter_fields.FilterField                                             | Yes      | Four types of fields, see explanation below                                                                                                 |
-| filter_min        | float                                                                                         | No       | Lower limit of range (closed interval), not passing means lower limit is -∞. For percentiles, don't add %, e.g., for 10%, just use value 10 |
-| filter_max        | float                                                                                         | No       | Upper limit of range (closed interval), not passing means upper limit is +∞                                                                 |
-| is_no_filter      | bool                                                                                          | No       | Whether to disable this filter. If True, this filter will not take effect                                                                   |
-| accumulate_period | [tigeropen.common.consts.filter_fields.AccumulatePeriod](/docs/appendix-enum#accumulatefield) | No       | Accumulation period enum, only needed when field is AccumulateField                                                                         |
-| financial_period  | [tigeropen.common.consts.filter_fields.FinancialPeriod](/docs/appendix-enum#financialfield)   | No       | Financial period enum, only needed when field is FinancialField                                                                             |
-| tag_list          | `list[int,str]`                                                                               | No       | Tag list, only needed when field is MultiTagField                                                                                           |
+      <th>
+        Required
+      </th>
+
+      <th>
+        Description
+      </th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr>
+      <td>
+        market
+      </td>
+
+      <td>
+        [tigeropen.common.consts.Market](/docs/appendix-object-detail#market)
+      </td>
+
+      <td>
+        Yes
+      </td>
+
+      <td>
+        US for US stocks, HK for Hong Kong stocks
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        filters
+      </td>
+
+      <td>
+        list[StockFilter]
+      </td>
+
+      <td>
+        Yes
+      </td>
+
+      <td>
+        List of filters, for more details see StockFilter Parameters
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        sort_field_data
+      </td>
+
+      <td>
+        tigeropen.quote.domain.filter.SortFilterData
+      </td>
+
+      <td>
+        No
+      </td>
+
+      <td>
+        Sort field object with the two following attributes
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        ∟ field
+      </td>
+
+      <td>
+        enum
+      </td>
+
+      <td>
+        No
+      </td>
+
+      <td>
+        Sort field,         must be an enum value from         tigeropen.common.consts.filter_fields,
+        such as StockField or AccumulateField
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        ∟ sort_dir
+      </td>
+
+      <td>
+        [tigeropen.common.consts.SortDirection](/docs/appendix-enum#sortdirection)
+      </td>
+
+      <td>
+        No
+      </td>
+
+      <td>
+        Sort order. Supported values: none, ascending, descending
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        page
+      </td>
+
+      <td>
+        int
+      </td>
+
+      <td>
+        No
+      </td>
+
+      <td>
+        Current page number, starting from 0.
+        Not recommended for use; please use cursor_id instead.
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        cursor_id
+      </td>
+
+      <td>
+        str
+      </td>
+
+      <td>
+        No
+      </td>
+
+      <td>
+        Cursor ID for cursor-based pagination. Clients should pass this value when requesting the next page. For the first request, pass `None`
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        page_size
+      </td>
+
+      <td>
+        int
+      </td>
+
+      <td>
+        No
+      </td>
+
+      <td>
+        Number of data items returned per page. Maximum supported value: 200
+      </td>
+    </tr>
+  </tbody>
+</Table>
+
+StockFilter Parameters:
+
+<Table align={["left","left","left","left"]}>
+  <thead>
+    <tr>
+      <th>
+        Parameter
+      </th>
+
+      <th>
+        Type
+      </th>
+
+      <th>
+        Required
+      </th>
+
+      <th>
+        Description
+      </th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr>
+      <td>
+        field
+      </td>
+
+      <td>
+        tigeropen.common.consts.filter_fields.FilterField
+      </td>
+
+      <td>
+        Yes
+      </td>
+
+      <td>
+        This enum defines four types of fields; see detailed explanations below
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        filter_min
+      </td>
+
+      <td>
+        float
+      </td>
+
+      <td>
+        No
+      </td>
+
+      <td>
+        Lower bound of the filter range (inclusive).
+        If not provided, the lower bound defaults to -∞.
+        For percentile-based filters, do not include the percent sign.
+        Example: for 10%, use the value 10
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        filter_max
+      </td>
+
+      <td>
+        float
+      </td>
+
+      <td>
+        No
+      </td>
+
+      <td>
+        Upper bound of the filter range (inclusive).
+        If not provided, the upper bound defaults to         +∞
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        is_no_filter
+      </td>
+
+      <td>
+        bool
+      </td>
+
+      <td>
+        No
+      </td>
+
+      <td>
+        Indicates whether this filter is disabled.
+        If true, the filter will not be applied.
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        accumulate_period
+      </td>
+
+      <td>
+        [tigeropen.common.consts.filter_fields.AccumulatePeriod](/docs/appendix-enum#accumulatefield)
+      </td>
+
+      <td>
+        No
+      </td>
+
+      <td>
+        Accumulation period enum. Only required when the field is AccumulateField
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        financial_period
+      </td>
+
+      <td>
+        [tigeropen.common.consts.filter_fields.FinancialPeriod](/docs/appendix-enum#financialfield)
+      </td>
+
+      <td>
+        No
+      </td>
+
+      <td>
+        Financial period enum. Only required when the field is FinancialField
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        tag_list
+      </td>
+
+      <td>
+        `list[int,str]`
+      </td>
+
+      <td>
+        No
+      </td>
+
+      <td>
+        List of tag values to filter on. Only required when the field is MultiTagField.
+      </td>
+    </tr>
+  </tbody>
+</Table>
 
 StockFilter field has the following enum types (import path: `tigeropen.common.consts.filter_fields`)
 
 | Type            | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
 | --------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| StockField      | Simple indicator filter conditions, including price (OHLC, latest price, etc.), volume, share capital, market value, price change, P/E ratio, turnover rate, and other factors. Filter field meaning explanation: [Filter Field Description](/docs/appendix-enum#/stockfield)                                                                                                                                                                                                                                                                      |
+| StockField      | Simple technical indicator filters, including price (OHLC, latest price, etc.), trading volume, share capital, market value, price change, P/E ratio, turnover rate, and other related factors. For detailed field definitions, see [Filter Field Description](/docs/appendix-enum#/stockfield)                                                                                                                                                                                                                                                |
 | AccumulateField | Cumulative indicator filter conditions, including cumulative price change, asset growth rate, net profit growth rate, earnings per share, net profit, operating profit, operating income, ROA (return on equity), operating cash flow, debt-to-asset ratio, etc. Cumulative indicator periods can be: last 5 minutes, last 5 days, 10 days, 20 days, last half year, one year, two years, five years, Q1 report, Q3 report, interim report, etc. Filter field meaning explanation: [Filter Field Description](/docs/appendix-enum#accumulatefield) |
 | FinancialField  | Financial indicator filter conditions, including gross profit, net profit margin, total debt/shareholders' equity, total debt/total assets, current ratio, return on assets, net profit, operating cash flow, total assets, Hong Kong Stock Connect net purchases, annualized return, etc. Financial indicators currently only support LTM (Last Twelve Months annual report indicators) type financial report queries. Filter field meaning explanation: [Filter Field Description](/docs/appendix-enum#financialfield)                           |
 | MultiTagField   | Multi-label association filter conditions, based on industry, concept, historical stock price high (current day stock price compared to historical prices), 52-week stock price high (current day stock price compared to last 52 weeks), whether OTC, whether options are supported, stock type (stock, ETF), whether broken IPO, etc. Filter field meaning explanation: [Filter Field Description](/docs/appendix-enum#multitagfield)                                                                                                            |
