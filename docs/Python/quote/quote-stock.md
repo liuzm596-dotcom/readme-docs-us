@@ -1,5 +1,5 @@
 ---
-title: Securities
+title: Securities✓
 deprecated: false
 hidden: false
 link:
@@ -506,7 +506,7 @@ ticks = quote_client.get_trade_ticks(['00700'], trade_session=TradingSession.Aft
 
 **Description**
 
-Supports getting K-line data for Hong Kong and US stocks, including: daily, weekly, monthly, yearly, as well as minute, 5-minute, 15-minute, 30-minute, 60-minute and other levels. Each request returns a maximum of 1200 records. It's recommended to use loop calls to obtain longer historical data ranges to ensure interface performance and stability. The interface supports querying by date range or specific date.
+Supports getting K-line data for US stocks, including: daily, weekly, monthly, yearly, as well as minute, 5-minute, 15-minute, 30-minute, 60-minute and other levels. Each request returns a maximum of 1200 records. It's recommended to use loop calls to obtain longer historical data ranges to ensure interface performance and stability. The interface supports querying by date range or specific date.
 
 * Minute-level K-lines (1/5/15/30/60 minutes): Supports nearly 10 years of historical data
 * Daily K-lines and above (daily/weekly/monthly/yearly): Provides complete historical data
@@ -555,7 +555,7 @@ For frequency limits, please refer to: [Interface Request Limits](/docs/ratelimi
       </td>
 
       <td>
-        List of security codes, single request limit: 50, A-share limit: 30, e.g., ['AAPL', 'GOOG']
+        List of security codes, single request limit: 50, e.g., ['AAPL', 'GOOG']
       </td>
     </tr>
 
