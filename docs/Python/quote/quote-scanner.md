@@ -14,9 +14,9 @@ filters: Optional[List[StockFilter]] = None, sort_field_data: Optional[SortFilte
 
 **Description**
 
-Scan the entire market using different technical indicator conditions to help you filter out a list of securities that meet specific investment needs.
+Scan the entire market using different technical indicator conditions to filter out a list of securities that meet specific investment needs.
 
-Technical indicator conditions include the following categories: basic indicators, cumulative indicators, financial indicators, and multi-label indicators. Please refer to the explanations below for specific parameter meanings.
+Technical indicator conditions include the following categories: basic indicators, cumulative indicators, financial indicators, and multi-label indicators. Please refer to the explanations below for the details on specific parameters.
 
 **Parameters**
 
