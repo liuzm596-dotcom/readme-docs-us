@@ -21,10 +21,10 @@ For frequency limits, please refer to: <Anchor label="API Request Limits" target
 
 **Parameters**
 
-| Parameter | Type                             | Required | Description                                                                                                               |
-| --------- | -------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------- |
-| symbols   | `list[str]`                      | Yes      | List of underlying asset symbols. For Hong Kong contracts, use symbols provided by get_option_symbols in format "CODE.HK" |
-| market    | `tigeropen.common.consts.Market` | Yes      | Market, US/HK for Hong Kong stocks.                                                                                       |
+| Parameter | Type                             | Required | Description                      |
+| --------- | -------------------------------- | -------- | -------------------------------- |
+| symbols   | `list[str]`                      | Yes      | List of underlying asset symbols |
+| market    | `tigeropen.common.consts.Market` | Yes      | Market, US                       |
 
 **Returns**
 
@@ -50,8 +50,6 @@ client_config = TigerOpenClientConfig(props_path='/path/to/your/properties/file/
 quote_client = QuoteClient(client_config)
 
 expiration = quote_client.get_option_expirations(symbols=['AAPL'], market=Market.US)
-#for HK contracts
-#expirationHK = quote_client.get_option_expirations(symbols=["MET.HK"],market=Market.HK)
 print(expiration.head())
 ```
 
@@ -82,11 +80,11 @@ For frequency limits, please refer to: <Anchor label="API Request Limits" target
 
 **Parameters**
 
-| Parameter   | Type                             | Required | Description                                                                                                               |
-| ----------- | -------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------- |
-| identifiers | `list[str]`                      | Yes      | List of underlying asset symbols. For Hong Kong contracts, use symbols provided by get_option_symbols in format "CODE.HK" |
-| market      | `tigeropen.common.consts.Market` | Yes      | Market, US: US stocks, HK: Hong Kong stocks.                                                                              |
-| timezone    | str                              | No       | Timezone, such as 'US/Eastern', 'Asia/Hong_Kong'                                                                          |
+| Parameter   | Type                             | Required | Description                                      |
+| ----------- | -------------------------------- | -------- | ------------------------------------------------ |
+| identifiers | `list[str]`                      | Yes      | List of underlying asset symbols                 |
+| market      | `tigeropen.common.consts.Market` | Yes      | Market, US: US stocks                            |
+| timezone    | str                              | No       | Timezone, such as 'US/Eastern', 'Asia/Hong_Kong' |
 
 **Returns**
 
@@ -130,8 +128,6 @@ client_config = TigerOpenClientConfig(props_path='/path/to/your/properties/file/
 quote_client = QuoteClient(client_config)
 
 briefs = quote_client.get_option_briefs(['AAPL 230317C000135000'], market=Market.US)
-# Hong Kong options
-# briefs = quote_client.get_option_briefs(['TCH.HK 230317C000135000'], market=Market.HK)
 ```
 
 **Return Example**
@@ -172,7 +168,7 @@ For frequency limits, please refer to: <Anchor label="API Request Limits" target
 | expiry             | str or int                                   | Yes      | Option expiration date, numeric timestamp in milliseconds or date string, e.g., 1705640400000 or '2024-01-19' |
 | option_filter      | `tigeropen.quote.domain.filter.OptionFilter` | No       | Filter parameters, optional                                                                                   |
 | return_greek_value | bool                                         | No       | Whether to return Greek values                                                                                |
-| market             | `tigeropen.common.consts.Market`             | Yes      | Market, supports US/HK                                                                                        |
+| market             | `tigeropen.common.consts.Market`             | Yes      | Market, supports US                                                                                           |
 | timezone           | str                                          | No       | Timezone, such as 'US/Eastern', 'Asia/Hong_Kong'                                                              |
 
 Filter parameters:
@@ -230,8 +226,6 @@ client_config = TigerOpenClientConfig(props_path='/path/to/your/properties/file/
 quote_client = QuoteClient(client_config)
 
 option_chain = quote_client.get_option_chain(symbol='AAPL', expiry='2019-01-18', market=Market.US)
-# Hong Kong options
-# option_chains = quote_client.get_option_chain(symbol='TCH.HK', expiry='2024-06-27', market='HK', return_greek_value=True)
 
 print(option_chain)
 
@@ -286,8 +280,8 @@ For frequency limits, please refer to: <Anchor label="API Request Limits" target
 | Parameter   | Type                             | Required | Description                                                                                                                                                                        |
 | ----------- | -------------------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | identifiers | `list[str]`                      | Yes      | List of option codes, e.g., ['AAPL 220128C000175000']. <Anchor label="Format Description" target="_blank" href="/docs/appendix-object-detail#contract">Format Description</Anchor> |
-| market      | `tigeropen.common.consts.Market` | Yes      | Market, US/HK                                                                                                                                                                      |
-| timezone    | str                              | No       | Timezone, default value is 'US/Eastern', Hong Kong options need to pass 'Asia/Hong_Kong'                                                                                           |
+| market      | `tigeropen.common.consts.Market` | Yes      | Market, US                                                                                                                                                                         |
+| timezone    | str                              | No       | Timezone, default value is 'US/Eastern'                                                                                                                                            |
 
 **Returns**
 
@@ -451,7 +445,7 @@ For frequency limits, please refer to: <Anchor label="API Request Limits" target
 | period         | [tigeropen.common.consts.BarPeriod](/docs/appendix-enum#barperiod) | No       | K-line type, value range (DAY: daily K, ONE_MINUTE: 1 minute, FIVE_MINUTES: 5 minutes, HALF_HOUR: 30 minutes, ONE_HOUR: 60 minutes)   |
 | limit          | int                                                                | No       | Number of K-lines returned per option                                                                                                 |
 | sort_dir       | tigeropen.common.consts.SortDirection                              | No       | Sort order, enum ASC/DESC, default ASC                                                                                                |
-| market         | tigeropen.common.consts.Market                                     | Yes      | Market, US: US stocks, HK: Hong Kong stocks                                                                                           |
+| market         | tigeropen.common.consts.Market                                     | Yes      | Market, US: US stocks                                                                                                                 |
 | timezone       | str                                                                | No       | Time zone, e.g. 'US/Eastern', 'Asia/Hong_Kong'                                                                                        |
 
 **Returns**
