@@ -48,7 +48,7 @@ For a complete description of all fields included in stock quote callback data, 
 
   Stock quote callback data is returned in two distinct types:
 
-  * Trading data 
+  * Trading data
   * Order book data
 
   The fields included in the callback differ between these two data types. Make sure to handle each type appropriately when processing the callback payload.
@@ -145,7 +145,7 @@ bidTimestamp: 1677741266916
 
 **Parameters**
 
-<Table>
+<Table align={["left","left","left"]}>
   <thead>
     <tr>
       <th>
@@ -173,9 +173,9 @@ bidTimestamp: 1677741266916
       </td>
 
       <td>
-        List of option symbols. Each symbol consists of four space‑separated elements:   
+        List of option symbols. Each symbol consists of four space‑separated elements:
 
-        1. Underlying symbol 
+        1. Underlying symbol
         2. Expiration date (YYYYMMDD)
         3. Strike price
         4. Option type (CALL or PUT)
@@ -192,7 +192,7 @@ Option quote updates use the same callback method as stock quotes.
 
 **Example**
 
-`push_client.subscribe_option(['AAPL 20230120 150.0 CALL', 'SPY 20220930 470.0 PUT'])` 
+`push_client.subscribe_option(['AAPL 20230120 150.0 CALL', 'SPY 20220930 470.0 PUT'])`
 
 Alternatively,
 
@@ -535,7 +535,7 @@ bid {
 
 **Description**
 
-An asynchronous subscription interface for tick‑by‑tick trade data. 
+An asynchronous subscription interface for tick‑by‑tick trade data.
 
 To receive tick updates, implement the `PushClient.tick_changed` interface. Unlike other market data subscriptions, tick data is returned in a compressed format and does not use the original Protobuf schema. Instead, data is delivered as:
 
@@ -543,7 +543,7 @@ To receive tick updates, implement the `PushClient.tick_changed` interface. Unli
 
 **Tick-by-tick data behavior:**
 
-* Push frequency: every 200 ms 
+* Push frequency: every 200 ms
 * Delivery mode: snapshot
 * Each push contains the latest 50 tick records
 
@@ -596,13 +596,13 @@ push_client.disconnect()
 
 TradeTick data structure is as follows:
 
-| Field      | Type                  | Description                                                                                                                                        |
-| ---------- | --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| symbol     | str                   | Stock symbol, futures symbol                                                                                                                       |
-| secType    | str                   | STK/FUT                                                                                                                                            |
-| quoteLevel | str                   | Quote permission level where data originates (for US stocks, usQuoteBasic has less tick data than usStockQuote); futures have no level distinction |
-| timestamp  | int                   | Data timestamp                                                                                                                                     |
-| ticks      | `list[TradeTickItem]` | Collection of tick-by-tick transaction data                                                                                                        |
+| Field      | Type                  | Description                                                                                                                    |
+| ---------- | --------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| symbol     | str                   | Stock symbol                                                                                                                   |
+| secType    | str                   | Security type: STK (stock)                                                                                                     |
+| quoteLevel | str                   | Quote permission level where the data originates (US stocks only). `USQuoteBasic` provides less tick data than `USStockQuote`. |
+| timestamp  | int                   | Data timestamp                                                                                                                 |
+| ticks      | `list[TradeTickItem]` | Collection of tick-by-tick transaction data                                                                                    |
 
 ticks data structure is as follows:
 
