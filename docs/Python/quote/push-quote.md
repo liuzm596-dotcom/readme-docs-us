@@ -7,7 +7,7 @@ link:
 metadata:
   robots: index
 ---
-## Subscribe to Stock Quotes
+Timestamp of the depth data## Subscribe to Stock Quotes
 
 **Subscribe Method**
 
@@ -425,31 +425,31 @@ push_client.disconnect()
 <Callout icon="⚠️" theme="warn">
   **CAUTION**
 
-  This interface will only push up to the top 40 levels of bid/ask data
+  This interface returns up to 40 levels of bid and ask order book data only.
 </Callout>
 
 Data structure:
 
-| Field     | Type      | Description          |
-| --------- | --------- | -------------------- |
-| symbol    | string    | Stock symbol         |
-| timestamp | long      | Depth data timestamp |
-| ask       | OrderBook | Ask side data        |
-| bid       | OrderBook | Bid side data        |
+| Field     | Type      | Description                 |
+| --------- | --------- | --------------------------- |
+| symbol    | string    | Stock symbol                |
+| timestamp | long      | Timestamp of the depth data |
+| ask       | OrderBook | Ask‑side order book data    |
+| bid       | OrderBook | Bid‑side order book data    |
 
 OrderBook data structure:
 
-| Field      | Type          | Description                                                                                                                                                                                |
-| ---------- | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| price      | `list[float]` | Price for each level                                                                                                                                                                       |
-| volume     | `list[int]`   | Order volume                                                                                                                                                                               |
-| orderCount | `list[int]`   | Number of orders (only for HK stocks)                                                                                                                                                      |
-| exchange   | string        | Option data source (only for options). If price or volume is 0, it means the quote from this data source has expired. For enum values, see: [Option Exchanges](/docs/appendix-enum#/期权交易所) |
-| time       | long          | Option exchange order timestamp (only for options)                                                                                                                                         |
+| Field      | Type          | Description                                                                                                                                                                   |
+| ---------- | ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| price      | `list[float]` | Price at each order book level                                                                                                                                                |
+| volume     | `list[int]`   | Order volume at each corresponding level                                                                                                                                      |
+| orderCount | `list[int]`   | Number of orders at each level (HK stocks only)                                                                                                                               |
+| exchange   | string        | Option data source (options only). If price or volume is 0, the quote from this data source has expired. For enum values, see: [Option Exchanges](/docs/appendix-enum#/期权交易所) |
+| time       | long          | Order timestamp from the option exchange (options only)                                                                                                                       |
 
 **Callback Data Example**
 
-Market depth items data example. Adjacent levels may have the same price, where count is optional:
+Adjacent levels may share the same price, and `orderCount` is optional depending on the market and asset type.
 
 ```
 symbol: "00700"
