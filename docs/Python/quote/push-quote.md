@@ -20,13 +20,18 @@ metadata:
 **Description**
 
 Real-time subscription and unsubscription interface for stock quotes. Once subscribed, quote data is pushed to the client whenever there are price changes or order book updates. 
-The callback interface returns results as basic quote QuoteBasicData (tigeropen.push.pb.QuoteBasicData_pb2.QuoteBasicData) objects and
-best bid/offer QuoteBBOData (tigeropen.push.pb.QuoteBasicData_pb2.QuoteBBOData) objects.
 
-This interface returns asynchronously. Use `PushClient.quote_changed` to respond to basic quote QuoteBasicData objects;
-Use `PushClient.quote_bbo_changed` to respond to best bid/offer QuoteBBOData objects.
+Callback data is returned in the following formats: 
 
-**Cannot subscribe to Hong Kong/US stock index quotes**
+* Basic quote data: `QuoteBasicData` (tigeropen.push.pb.QuoteBasicData_pb2.QuoteBasicData)
+* Best bid/offer (BBO) data: `QuoteBBOData` (tigeropen.push.pb.QuoteBasicData_pb2.QuoteBBOData)
+
+This interface operates asynchronously. Use the following callbacks to handle incoming data:
+
+* `PushClient.quote_changed` handles basic quote updates (`QuoteBasicData`)
+* `PushClient.quote_bbo_changed` handles best bid/offer updates (`QuoteBBOData`)
+
+> **Note:** Subscription to US/Hong Kong stock index quotes is not supported
 
 **Parameters**
 
