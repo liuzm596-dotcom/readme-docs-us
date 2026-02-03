@@ -7,7 +7,7 @@ link:
 metadata:
   robots: index
 ---
-Security type: STK (stock)Timestamp of the depth data## Subscribe to Stock Quotes
+List of stock symbols to subscribe toSecurity type: STK (stock)Timestamp of the depth data## Subscribe to Stock Quotes
 
 **Subscribe Method**
 
@@ -996,6 +996,8 @@ source: "NLS"
 
 ## Subscribe to Minute K-Line Data
 
+**Subscribe Method**
+
 `PushClient.subscribe_kline(symbols=None)`
 
 **Unsubscribe Method**
@@ -1004,17 +1006,21 @@ source: "NLS"
 
 **Description**
 
-Subscribe to minute K-line data for stocks. (Contact platform to enable before use)
+Subscribe to minute‑level K‑line (candlestick) data for stocks.
+
+> **Note:** This feature must be enabled in your account before use. 
 
 **Request Parameters**
 
-| Parameter | Type      | Description         |
-| --------- | --------- | ------------------- |
-| symbols   | list[str] | List of stock codes |
+| Parameter | Type      | Description                           |
+| --------- | --------- | ------------------------------------- |
+| symbols   | list[str] | List of stock symbols to subscribe to |
 
 **Corresponding Callback Interface**
 
-Need to use `PushClient.kline_changed` to respond to the return result
+Implement the following callback handler to receive K-line updates: 
+
+`PushClient.kline_changed`
 
 **Subscription Example**
 
