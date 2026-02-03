@@ -139,7 +139,6 @@ trade_client = TradeClient(client_config)
 
 # Stock
 contract = trade_client.get_contract('AAPL', sec_type=SecurityType.STK)
-# Future
 # contract = trade_client.get_contract('ES2306', sec_type=SecurityType.STK)
 print(contract)
 # By default only prints contract symbol/type/currency. Use to_str to print all attributes. For more attributes, specify attribute name directly, e.g., contract.short_margin
