@@ -7,7 +7,7 @@ link:
 metadata:
   robots: index
 ---
-List of stock symbols to subscribe toSecurity type: STK (stock)Timestamp of the depth data## Subscribe to Stock Quotes
+Market identifier: US or HKList of stock symbols to subscribe toSecurity type: STK (stock)Timestamp of the depth data## Subscribe to Stock Quotes
 
 **Subscribe Method**
 
@@ -1117,30 +1117,32 @@ The following indicator values are supported:
 
 **Callback Data**
 
-Need to bind callback method through `push_client.stock_top_changed`
+Bind the callback handler using: 
 
-StockTopData data structure is as follows:
+`push_client.stock_top_changed`
 
-| Field     | Type            | Description                             |
-| --------- | --------------- | --------------------------------------- |
-| market    | str             | Market: US/HK                           |
-| timestamp | int             | Timestamp                               |
-| topData   | `list[TopData]` | List of ranking data for each indicator |
+StockTopData Structure:
 
-TopData data structure is as follows:
+| Field     | Type            | Description                       |
+| --------- | --------------- | --------------------------------- |
+| market    | str             | Market identifier: US or HK       |
+| timestamp | int             | Timestamp of the ranking data     |
+| topData   | `list[TopData]` | Ranking data grouped by indicator |
 
-| Field      | Type              | Description                                                                          |
-| ---------- | ----------------- | ------------------------------------------------------------------------------------ |
-| targetName | str               | Indicator name (changeRate, changeRate5Min, turnoverRate, amount, volume, amplitude) |
-| item       | `list[StockItem]` | List of ranking data under this indicator dimension                                  |
+TopData Structure:
 
-StockItem data structure is as follows:
+| Field      | Type              | Description                                                                                                |
+| ---------- | ----------------- | ---------------------------------------------------------------------------------------------------------- |
+| targetName | str               | Indicator name, such as `changeRate`, `changeRate5Min`, `turnoverRate`, `amount`, `volume`, or `amplitude` |
+| item       | `list[StockItem]` | Ranked list of stocks for this indicator                                                                   |
 
-| Field       | Type  | Description                   |
-| ----------- | ----- | ----------------------------- |
-| symbol      | str   | Symbol                        |
-| latestPrice | float | Latest price                  |
-| targetValue | float | Corresponding indicator value |
+StockItem Structure:
+
+| Field       | Type  | Description                                  |
+| ----------- | ----- | -------------------------------------------- |
+| symbol      | str   | Stock symbol                                 |
+| latestPrice | float | Latest price                                 |
+| targetValue | float | Value of the corresponding ranking indicator |
 
 **Example**
 
