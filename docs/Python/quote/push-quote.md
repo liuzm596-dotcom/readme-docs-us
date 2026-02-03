@@ -1340,6 +1340,8 @@ topData {
 
 ## Subscribe to Option Popular Trading Rankings
 
+**Subscribe**
+
 `PushClient.subscribe_option_top(market, indicators=None)`
 
 **Unsubscribe Method**
@@ -1348,9 +1350,24 @@ topData {
 
 **Description**
 
-Subscribe to options market ranking data. **No push during non-trading hours, push interval is 30s, each push contains Top50 underlying data for subscribed indicators**.
-The push interface is asynchronous callback. By implementing the ApiComposeCallback interface, you can get asynchronous request results.
-The callback interface returns a result of type `OptionTopData` object. Among them, unusual large orders are single transaction volumes greater than 1000, sorted by transaction time in reverse order. Other indicator data is trading day cumulative indicator values in descending order.
+Subscribe to options market ranking data. 
+
+* Data is pushed only during trading hours
+* Push interval: every 30 seconds
+* Each push contains the top 50 underlying symbols for each subscribed indicator
+* Data is delivered via an asynchronous callback
+
+To receive ranking updates, implement the `ApiComposeCallback` interface.
+
+The callback returns an `OptionTopData` object with the following behavior: 
+
+* Unusual large orders
+  * Single trades with volume greater than 1,000
+  * Sorted by transaction time in descending order (most recent first) 
+* Other indicators
+  * Values are cumulative for the current trading day
+  * Sorted in descending order by indicator value
+  * <br />
 
 Supports subscription to US market options indicators. Intraday data rankings include all indicators from OptionRankingIndicator.
 
