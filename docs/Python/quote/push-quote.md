@@ -604,7 +604,7 @@ The `TradeTick` object is structured as follows:
 | timestamp  | int                   | Timestamp of tick data batch                                                                                                  |
 | ticks      | `list[TradeTickItem]` | Collection of tick-by-tick trade records                                                                                      |
 
-Each element in `ticks` represents an individual trade and has the following structure: 
+Each element in `ticks` represents an individual trade and has the following structure:
 
 <Table align={["left","left","left"]}>
   <thead>
@@ -662,7 +662,7 @@ Each element in `ticks` represents an individual trade and has the following str
       </td>
 
       <td>
-        Price movement indicator:  
+        Price movement indicator:
 
         * empty = unchanged
         * += price up
@@ -778,9 +778,9 @@ secType: "STK"
 
 An asynchronous subscription interface for full tick‑by‑tick trade data.
 
-To receive full tick updates, implement the `PushClient.full_tick_changed` interface. 
+To receive full tick updates, implement the `PushClient.full_tick_changed` interface.
 
-Full tick data is delivered using the following callback object: 
+Full tick data is delivered using the following callback object:
 
 `tigeropen.push.pb.TickData_pb2.TickData`
 
@@ -792,8 +792,8 @@ Full tick data is delivered using the following callback object:
 
 To enable full tick mode, update the client configuration before initializing PushClient:
 
-`client_config.use_full_tick = True
-push_client = PushClient(client_config=client_config)`
+`client_config.use_full_tick = True`
+`push_client = PushClient(client_config=client_config)`
 
 **Example**
 
