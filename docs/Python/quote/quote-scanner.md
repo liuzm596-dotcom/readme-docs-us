@@ -349,14 +349,78 @@ StockFilter Parameters:
 
 StockFilter field has the following enum types (import path: `tigeropen.common.consts.filter_fields`)
 
-| Type            | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| --------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| StockField      | Simple technical indicator filters, including price (OHLC, latest price, etc.), trading volume, share capital, market value, price change, P/E ratio, turnover rate, and other related factors. For detailed field definitions, see [Filter Field Description](/docs/appendix-enum#/stockfield).                                                                                                                                                                                                                                               |
-| AccumulateField | Cumulative indicator filter conditions, including cumulative price change, asset growth rate, net profit growth rate, earnings per share, net profit, operating profit, operating income, ROA (return on equity), operating cash flow, debt-to-asset ratio, etc. Cumulative indicator periods can be: last 5 minutes, last 5 days, 10 days, 20 days, last half year, one year, two years, five years, Q1 report, Q3 report, interim report, etc. Filter field meaning explanation: [Filter Field Description](/docs/appendix-enum#accumulatefield) |
-| FinancialField  | Financial indicator filter conditions, including gross profit, net profit margin, total debt/shareholders' equity, total debt/total assets, current ratio, return on assets, net profit, operating cash flow, total assets, Hong Kong Stock Connect net purchases, annualized return, etc. Financial indicators currently only support LTM (Last Twelve Months annual report indicators) type financial report queries. Filter field meaning explanation: [Filter Field Description](/docs/appendix-enum#financialfield)                           |
-| MultiTagField   | Multi-label association filter conditions, based on industry, concept, historical stock price high (current day stock price compared to historical prices), 52-week stock price high (current day stock price compared to last 52 weeks), whether OTC, whether options are supported, stock type (stock, ETF), whether broken IPO, etc. Filter field meaning explanation: [Filter Field Description](/docs/appendix-enum#multitagfield)                                                                                                            |
+<Table>
+  <thead>
+    <tr>
+      <th>
+        Type
+      </th>
 
-> The currency of price fields in filter parameters is consistent with the currency type of the market where the underlying asset is located, such as US stocks: USD, Hong Kong stocks: HKD, Singapore stocks: SGD, etc.
+      <th>
+        Description
+      </th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr>
+      <td>
+        StockField
+      </td>
+
+      <td>
+        Simple technical indicator filters, including price (OHLC, latest price, etc.),         trading volume, share capital, market value, price change, P/E ratio,         turnover rate, and other related factors.           
+        For detailed field definitions, see [Filter Field Description](/docs/appendix-enum#/stockfield).
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        AccumulateField
+      </td>
+
+      <td>
+        Cumulative indicator filters, including cumulative price change,         asset growth rate, net profit growth rate, earnings per share,         net profit, operating profit, operating income, ROE (return on equity),         operating cash flow, debt-to-asset ratio, and similar metrics.
+
+        Supported accumulation periods include, but are not limited to:         last 5 minutes, last 5 days, 10 days, 20 days, half year, one year,         two years, five years, Q1 report, Q3 report, and interim report.
+        For detailed field definitions, see [Filter Field Description](/docs/appendix-enum#accumulatefield)
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        FinancialField
+      </td>
+
+      <td>
+        Financial statement–based indicator filters, including gross profit,         net profit margin, total debt/shareholders’ equity, total debt,         total assets, current ratio, return on assets, net profit,         operating cash flow, and total assets.
+
+        Financial indicators currently support TTM (Last Twelve Months)         and annual report–based queries only.         For detailed field definitions, see [Filter Field Description](/docs/appendix-enum#financialfield)
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        MultiTagField
+      </td>
+
+      <td>
+        Multi-label association filter conditions, based on industry, concept, and historical price characteristics, such as: 
+
+        * Historical price highs (current price vs. historical prices)
+        * 52-week highs (current price vs. last 52 weeks)
+        * OTC trading support
+        * Options trading support
+        * Stock type (e.g., ETF) 
+        * Whether an IPO has a broken issue price
+
+        For detailed field definitions, see [Filter Field Description](/docs/appendix-enum#multitagfield)
+      </td>
+    </tr>
+  </tbody>
+</Table>
+
+> Note: The currency used for price-related filter parameters is determined>  by the market of the underlying asset. For example, U.S. stocks would use USD; Hong Kong stocks, HKD, etc.
 
 **Returns**
 
