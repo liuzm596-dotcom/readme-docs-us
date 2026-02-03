@@ -535,23 +535,23 @@ bid {
 
 **Description**
 
-The tick-by-tick transaction subscription push interface is an asynchronous interface. You can obtain asynchronous request results by implementing the PushClient.tick_changed interface.
-Since tick data needs to handle compressed format, the callback data type is different from other market data - it's not the original protobuf type, but the converted tigeropen.push.pb.trade_tick.TradeTick.
-Both stocks and futures use this method.
+An asynchronous subscription interface for tick‑by‑tick trade data. 
 
-**Tick-by-tick push frequency is 200ms, using snapshot mode, pushing the latest 50 tick-by-tick records each time**.
+To receive tick updates, implement the `PushClient.tick_changed` interface. Unlike other market data subscriptions, tick data is returned in a compressed format and does not use the original Protobuf schema. Instead, data is delivered as:
+
+`tigeropen.push.pb.trade_tick.TradeTick`
+
+**Tick-by-tick data behavior:**
+
+* Push frequency: every 200 ms 
+* Delivery mode: snapshot
+* Each push contains the latest 50 tick records
 
 **Parameters**
 
-| Parameter | Type      | Description                                   |
-| --------- | --------- | --------------------------------------------- |
-| symbols   | list[str] | List of security codes, e.g. ['AAPL', 'BABA'] |
-
-**Unsubscribe Method Parameters**
-
-| Parameter | Type      | Description                                   |
-| --------- | --------- | --------------------------------------------- |
-| symbols   | list[str] | List of security codes, e.g. ['AAPL', 'BABA'] |
+| Parameter | Type      | Description                                             |
+| --------- | --------- | ------------------------------------------------------- |
+| symbols   | list[str] | List of security codes, for example: `['AAPL', 'BABA']` |
 
 **Example**
 
