@@ -371,15 +371,15 @@ This interface is asynchronous. Use `PushClient.quote_depth_changed` to handle i
 
 **Parameters**
 
-| Parameter | Type        | Description                                                                            |
-| --------- | ----------- | -------------------------------------------------------------------------------------- |
-| symbols   | `list[str]` | List of security codes, e.g., `['AAPL', 'BABA', 'ESmain', 'AAPL 20240209 180.0 CALL']` |
+| Parameter | Type        | Description                                                                                     |
+| --------- | ----------- | ----------------------------------------------------------------------------------------------- |
+| symbols   | `list[str]` | List of security symbols, for example: `['AAPL', 'BABA', 'ESmain', 'AAPL 20240209 180.0 CALL']` |
 
 **Unsubscribe Method Parameters**
 
-| Parameter | Type        | Description                                      |
-| --------- | ----------- | ------------------------------------------------ |
-| symbols   | `list[str]` | List of security codes, e.g., `['AAPL', 'BABA']` |
+| Parameter | Type        | Description                                               |
+| --------- | ----------- | --------------------------------------------------------- |
+| symbols   | `list[str]` | List of security symbols, for example: `['AAPL', 'BABA']` |
 
 **Example**
 
