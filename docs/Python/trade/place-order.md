@@ -24,9 +24,7 @@ After a successful `place_order` call, the order ID in the order object paramete
 
   1. Market orders (MKT) and stop orders (STP) do not support pre-market and after-hours trading. When calling the order placement interface, set outside_rth to false
   2. For shortable instruments, position locking is currently not supported, so you cannot simultaneously hold long and short positions in the same instrument
-  3. For attached orders, the primary order type currently only supports limit orders
-  4. Market orders (MKT) and paper trading accounts do not support setting the time_in_force parameter to GTC
-  5. Paper trading accounts do not currently support orders for warrants and callable bull/bear contracts
+  3. Market orders (MKT) and paper trading accounts do not support setting the time_in_force parameter to GTC
 </Callout>
 
 **Order Status Description**
@@ -85,23 +83,6 @@ You can use utility functions from `tigeropen.common.util.order_utils`, such as 
 | secret_key        | str   | Trader key, for institutional users only                                                                                                                                                                                                                                                                                                 | Optional                                            | Optional                                            | Optional                                            | Optional                                            | Optional                                            |
 | user_mark         | str   | Order note information, cannot be modified after placing order, returns userMark information when querying orders                                                                                                                                                                                                                        | Optional                                            | Optional                                            | Optional                                            | Optional                                            | Optional                                            |
 
-* Attached Order Parameters
-
-  > Attached Orders are orders that can achieve take-profit or stop-loss effects on the main order through attached sub-orders. The attachable sub-order types are limit orders (for take-profit) and stop-limit/stop orders (for stop-loss). Attached orders can be implemented by adding the following parameters
-
-  | Parameter        | Type  | Description                                                                                                                                                                                                                                              | Attached Stop Loss                                  | Attached Take Profit                                | Limit/Stop/Stop-Limit (One-Cancels-All only)                     |
-  | ---------------- | ----- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------- | --------------------------------------------------- | ---------------------------------------------------------------- |
-  | leg_type         | str   | Attached order type. 'PROFIT' for take-profit order type, 'LOSS' for stop-loss order type                                                                                                                                                                | <span style={{color: '#0099ff'}}>Required</span>    | <span style={{color: '#0099ff'}}>Required</span>    | <span style={{color: '#0099ff'}}>Required</span>                 |
-  | price            | float | Attached order price                                                                                                                                                                                                                                     | <span style={{color: '#0099ff'}}>Required</span>    | <span style={{color: '#0099ff'}}>Required</span>    | <span style={{color: '#0099ff'}}>Required</span>                 |
-  | time_in_force    | str   | Attached order validity period. 'DAY' (valid for the day) and 'GTC' (valid until canceled - Good-Til-Canceled)                                                                                                                                           | Optional                                            | Optional                                            | Optional                                                         |
-  | outside_rth      | bool  | Whether attached order allows pre-market and after-hours trading (US stocks only). True allows, False doesn't allow                                                                                                                                      | Optional                                            | Optional                                            | Optional                                                         |
-  | limit_price      | float | Limit order price                                                                                                                                                                                                                                        | <span style={{color: 'Tomato'}}>Not Required</span> | <span style={{color: 'Tomato'}}>Not Required</span> | LMT and STP_LMT <span style={{color: '#0099ff'}}>Required</span> |
-  | trailing_percent | float | Trailing stop order - stop percentage. When using trailing stop orders, you must fill in either stop loss percentage (stopLossTrailingPercent) or stop loss amount (stopLossTrailingAmount). If both are filled, the stop loss percentage takes priority | Optional                                            | <span style={{color: 'Tomato'}}>Not Required</span> | <span style={{color: 'Tomato'}}>Not Required</span>              |
-  | trailing_amount  | float | Trailing stop order - stop amount. When using trailing stop orders, you must fill in either stop loss percentage (stopLossTrailingPercent) or stop loss amount (stopLossTrailingAmount). If both are filled, the stop loss percentage takes priority     | Optional                                            | <span style={{color: 'Tomato'}}>Not Required</span> | <span style={{color: 'Tomato'}}>Not Required</span>              |
-  | quantity         | int   | Order quantity                                                                                                                                                                                                                                           | <span style={{color: '#0099ff'}}>Required</span>    | <span style={{color: '#0099ff'}}>Required</span>    | <span style={{color: '#0099ff'}}>Required</span>                 |
-
-<br />
-
 * TWAP/VWAP Order Parameters
 
 > TWAP/VWAP orders only support US stock symbols and can only be placed during market hours, pre-market orders are not supported
@@ -130,32 +111,14 @@ If order is placed successfully, the Order object's id will be populated with th
 [Contract](/docs/appendix-object-detail#contract)
 
 ```python
-from tigeropen.common.util.contract_utils import stock_contract, option_contract, option_contract_by_symbol, \
-    future_contract, war_contract_by_symbol, iopt_contract_by_symbol
+from tigeropen.common.util.contract_utils import stock_contract, option_contract, option_contract_by_symbol
 
 # US stocks
 contract = stock_contract(symbol='TIGR', currency='USD')
 
-# Hong Kong stocks
-contract = stock_contract(symbol='00700', currency='HKD')
-
 # Options
 contract = option_contract(identifier='AAPL  190118P00160000')
 contract = option_contract_by_symbol('JD', expiry='20211015', strike=45.0, put_call='PUT', currency='USD')
-
-# Futures
-# Prime/Paper Trading
-from tigeropen.common.util.contract_utils import future_contract
-contract = future_contract(symbol='CL2312', currency='USD')
-# Global
-from tigeropen.common.util.contract_utils import future_contract
-contract = future_contract(symbol='CL', currency='USD', expiry='20190328', multiplier=1.0, exchange='SGX')
-
-# Hong Kong warrants
-contract = war_contract_by_symbol('01810', '20221116', 14.52, 'CALL', local_symbol='14759', multiplier=2000,
-                                  currency='HKD')
-# Hong Kong CBBCs
-contract = iopt_contract_by_symbol('02318', '20200420', 87.4, 'CALL', local_symbol='63379', currency='HKD')
 ```
 
 ***
@@ -291,157 +254,6 @@ oid = trade_client.place_order(order)
 
 ***
 
-## Trailing Stop Order (TRAIL)
-
-[trail_order](/docs/appendix-object-detail#trail_order)
-
-```python
-from tigeropen.common.util.contract_utils import stock_contract
-from tigeropen.common.util.order_utils import trail_order
-from tigeropen.trade.trade_client import TradeClient
-from tigeropen.tiger_open_config import TigerOpenClientConfig
-client_config = TigerOpenClientConfig(props_path='/path/to/your/properties/file/')
-
-trade_client = TradeClient(client_config)
-
-# Generate stock contract
-contract = stock_contract(symbol='AAPL', currency='USD')
-# Generate order object
-order = trail_order(account=client_config.account, contract=contract, action='SELL', quantity=1, trailing_percent=8.0, )
-
-# Place order
-oid = trade_client.place_order(order)
-```
-
-***
-
-## Attached Orders
-
-[order_leg](/docs/appendix-object-detail#order_leg)
-
-```python
-from tigeropen.common.util.contract_utils import stock_contract
-from tigeropen.common.util.order_utils import limit_order, limit_order_with_legs, order_leg, algo_order_params, \
-    algo_order
-from tigeropen.trade.trade_client import TradeClient
-from tigeropen.tiger_open_config import TigerOpenClientConfig
-client_config = TigerOpenClientConfig(props_path='/path/to/your/properties/file/')
-
-trade_client = TradeClient(client_config)
-
-# Limit order + attached orders (only limit orders support attached orders)
-stop_loss_order_leg = order_leg('LOSS', 8.0, time_in_force='GTC',outside_rth=False)  # Attached stop loss
-stop_loss_order_leg1 = order_leg('LOSS', 8.0, limit_price=7.5,outside_rth=False)  # Attached stop loss limit order
-stop_loss_order_leg2 = order_leg('LOSS', 8.0, trailing_percent=0.8,outside_rth=False)  # Attached trailing stop (by percentage)
-stop_loss_order_leg3 = order_leg('LOSS', 8.0, trailing_amount=2.0,outside_rth=False)  # Attached trailing stop (by amount)
-
-profit_taker_order_leg = order_leg('PROFIT', 12.0, time_in_force='GTC',outside_rth=False)  # Attached take profit
-main_order = limit_order_with_legs(account, contract, 'BUY', 100, limit_price=10.0,
-order_legs=[profit_taker_order_leg, stop_loss_order_leg])
-oid = trade_client.place_order(main_order)
-# Query attached orders associated with the main order
-order_legs = trade_client.get_open_orders(account, parent_id=main_order.id)
-print(order_legs)
-```
-
-### Main Order + Attached Stop Loss Order
-
-Attached stop loss orders can be market orders, limit orders, or trailing stop orders
-
-```python
-from tigeropen.common.util.contract_utils import stock_contract
-from tigeropen.common.util.order_utils import limit_order, limit_order_with_legs, order_leg, algo_order_params, \
-    algo_order
-from tigeropen.trade.trade_client import TradeClient
-from tigeropen.tiger_open_config import TigerOpenClientConfig
-client_config = TigerOpenClientConfig(props_path='/path/to/your/properties/file/')
-
-trade_client = TradeClient(client_config)
-
-# Limit order + attached orders (only limit orders support attached orders)
-stop_loss_order_leg = order_leg('LOSS', 8.0, time_in_force='GTC',outside_rth=False)  # Attached stop loss market order
-stop_loss_order_leg1 = order_leg('LOSS', 8.0, limit_price=7.5,outside_rth=False)  # Attached stop loss limit order
-stop_loss_order_leg2 = order_leg('LOSS', 8.0, trailing_percent=0.8,outside_rth=False)  # Attached trailing stop (by percentage)
-stop_loss_order_leg3 = order_leg('LOSS', 8.0, trailing_amount=2.0,outside_rth=False)  # Attached trailing stop (by amount)
-
-main_order = limit_order_with_legs(account, contract, 'BUY', 100, limit_price=10.0,
-order_legs=[stop_loss_order_leg])
-oid = trade_client.place_order(main_order)
-# Query attached orders associated with the main order
-order_legs = trade_client.get_open_orders(account, parent_id=main_order.id)
-print(order_legs)
-```
-
-### Main Order + Attached Take Profit Order
-
-```python
-from tigeropen.common.util.contract_utils import stock_contract
-from tigeropen.common.util.order_utils import limit_order, limit_order_with_legs, order_leg, algo_order_params, \
-    algo_order
-from tigeropen.trade.trade_client import TradeClient
-from tigeropen.tiger_open_config import TigerOpenClientConfig
-client_config = TigerOpenClientConfig(props_path='/path/to/your/properties/file/')
-
-trade_client = TradeClient(client_config)
-
-# Limit order + attached orders (only limit orders support attached orders)
-profit_taker_order_leg = order_leg('PROFIT', 12.0, time_in_force='GTC',outside_rth=False)  # Attached take profit
-main_order = limit_order_with_legs(account, contract, 'BUY', 100, limit_price=10.0,
-order_legs=[profit_taker_order_leg])
-oid = trade_client.place_order(main_order)
-# Query attached orders associated with the main order
-order_legs = trade_client.get_open_orders(account, parent_id=main_order.id)
-print(order_legs)
-```
-
-### Main Order + Attached Bracket Order
-
-```python
-from tigeropen.common.util.contract_utils import stock_contract
-from tigeropen.common.util.order_utils import limit_order, limit_order_with_legs, order_leg, algo_order_params, \
-    algo_order
-from tigeropen.trade.trade_client import TradeClient
-from tigeropen.tiger_open_config import TigerOpenClientConfig
-client_config = TigerOpenClientConfig(props_path='/path/to/your/properties/file/')
-
-trade_client = TradeClient(client_config)
-
-# Limit order + attached orders (only limit orders support attached orders)
-stop_loss_order_leg = order_leg('LOSS', 8.0, time_in_force='GTC',outside_rth=False)  # Attached stop loss
-profit_taker_order_leg = order_leg('PROFIT', 12.0, time_in_force='GTC',outside_rth=False)  # Attached take profit
-main_order = limit_order_with_legs(account, contract, 'BUY', 100, limit_price=10.0,
-order_legs=[profit_taker_order_leg, stop_loss_order_leg])
-oid = trade_client.place_order(main_order)
-# Query attached orders associated with the main order
-order_legs = trade_client.get_open_orders(account, parent_id=main_order.id)
-print(order_legs)
-```
-
-***
-
-## OCA Orders
-
-```python
-from tigeropen.common.util.contract_utils import stock_contract
-from tigeropen.common.util.order_utils import order_leg, oca_order
-from tigeropen.trade.trade_client import TradeClient
-from tigeropen.tiger_open_config import TigerOpenClientConfig
-client_config = TigerOpenClientConfig(props_path='/path/to/your/properties/file/')
-
-trade_client = TradeClient(client_config)
-
-contract = stock_contract(symbol='BILI', currency=Currency.USD)
-# stop_loss_order_leg = order_leg('STP', price=8.0)
-stop_loss_order_leg = order_leg('STP_LMT', price=8.0, limit_price=7.5,outside_rth=False)
-profit_taker_order_leg = order_leg('LMT', limit_price=30.0,outside_rth=False)
-my_oca_order = oca_order(client_config.account, contract, 'BUY',
-                                   order_legs=[stop_loss_order_leg, profit_taker_order_leg],
-                                   quantity=1000)
-trade_client.place_order(my_oca_order)
-```
-
-***
-
 ## Algorithmic Orders
 
 ```python
@@ -464,35 +276,7 @@ oid = trade_client.place_order(order)
 
 ***
 
-## Auction Orders
-
-[auction_limit_order Auction Limit Order](/docs/appendix-object-detail#auction_limit_order)
-[auction_market_order Auction Market Order](/docs/appendix-object-detail#auction_market_order)
-
-```python
-from tigeropen.common.util.contract_utils import stock_contract
-from tigeropen.common.util.order_utils import market_order
-from tigeropen.trade.trade_client import TradeClient
-from tigeropen.tiger_open_config import TigerOpenClientConfig
-client_config = TigerOpenClientConfig(props_path='/path/to/your/properties/file/')
-
-trade_client = TradeClient(client_config)
-
-# Generate stock contract
-contract = stock_contract(symbol='01810', currency='HKD')
-# Auction limit order, time_in_force set to OPG means participate in pre-market auction, continue as regular order during market hours if not filled pre-market, does not participate in post-market auction; set to DAY means only valid during post-market
-order = auction_limit_order(account=client_config.account, contract=contract, action='BUY', quantity=200,
-                            limit_price='10', time_in_force='OPG')
-# Auction market order
-# order = auction_market_order(account=client_config.account, contract=contract, action='BUY', quantity=200, time_in_force='OPG')
-
-# Place order
-oid = trade_client.place_order(order)
-```
-
-<br />
-
-## Extended/Full Session Orders
+## Extended/Full Session Order
 
 Only supports US stocks
 
@@ -526,56 +310,6 @@ print(my_order.user_mark)
 ***
 
 ## Other Examples
-
-**Placing Hong Kong Stock Orders**
-
-In Hong Kong stock trading, the order quantity must be an integer multiple of the stock's "lot size". Taking Tencent Holdings (00700) as an example, its lot size is 100 shares, so acceptable order quantities are 100, 200, 500, etc. (i.e., multiples of 100).
-
-You can use `QuoteClient.get_trade_metas` in advance to get the stock's lot size to ensure the order quantity complies with the rules.
-
-```python
-from tigeropen.common.util.contract_utils import stock_contract
-from tigeropen.common.util.order_utils import limit_order
-from tigeropen.trade.trade_client import TradeClient
-from tigeropen.tiger_open_config import TigerOpenClientConfig
-client_config = TigerOpenClientConfig(props_path='/path/to/your/properties/file/')
-
-trade_client = TradeClient(client_config)
-quote_client = QuoteClient(client_config)
-
-symbol = '00700'
-
-# Get lot size
-metas = quote_client.get_trade_metas([symbol])
-lot_size = int(metas['lot_size'].iloc[0])
-
-# Generate stock contract
-contract = stock_contract(symbol=symbol, currency='HKD')
-# Generate order object
-order = limit_order(account=client_config.account, contract=contract, action='BUY', limit_price=400.0, quantity=2 * lot_size)
-# Place order
-oid = trade_client.place_order(order)
-```
-
-**Placing Futures Orders**
-
-```python
-from tigeropen.common.util.contract_utils import future_contract
-from tigeropen.common.util.order_utils import limit_order
-from tigeropen.trade.trade_client import TradeClient
-from tigeropen.tiger_open_config import TigerOpenClientConfig
-client_config = TigerOpenClientConfig(props_path='/path/to/your/properties/file/')
-
-trade_client = TradeClient(client_config)
-
-# Generate futures contract
-contract = future_contract(symbol='CL', currency='USD')
-# Generate order object
-order = limit_order(account=client_config.account, contract=contract, action='BUY', limit_price=0.1, quantity=1)
-# Place order
-oid = trade_client.place_order(order)
-
-```
 
 **Placing Options Orders**
 
@@ -620,25 +354,6 @@ order = combo_order(client_config.account, [contract_leg1, contract_leg2], combo
                     action='BUY', quantity=1, order_type='LMT', limit_price=1.0)
 res = trade_client.place_order(order)
 print(res)
-```
-
-**Placing Fund Orders**
-
-```python
-from tigeropen.common.util.contract_utils import fund_contract
-from tigeropen.common.util.order_utils import market_order_by_amount
-from tigeropen.trade.trade_client import TradeClient
-from tigeropen.tiger_open_config import TigerOpenClientConfig
-client_config = TigerOpenClientConfig(props_path='/path/to/your/properties/file/')
-
-trade_client = TradeClient(client_config)
-
-# Generate fund contract
-contract = fund_contract(symbol='000001', currency='USD')
-# Generate order object
-order = market_order_by_amount(account=client_config.account, contract=contract, action='BUY', amount=100.0)
-# Place order
-oid = trade_client.place_order(order)
 ```
 
 **Query Contract and Place Order**
@@ -807,45 +522,4 @@ order = openapi_client.create_order(account, contract, 'BUY', 'LMT', 100, limit_
 
 trade_client.place_order(order)
 
-```
-
-***
-
-## place_forex_order Currency Exchange Order
-
-`TradeClient.place_forex_order(seg_type, source_currency, target_currency, source_amount)`
-
-**Description**
-
-Currency exchange order, returns Order object
-
-**Parameters**
-
-| Parameter       | Type        | Description                                                                                                                                           |
-| --------------- | ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| seg_type        | SegmentType | Account segment. Available: SegmentType.SEC for securities; SegmentType.FUT for commodities, can be imported from tigeropen.common.consts.SegmentType |
-| source_currency | Currency    | Currency to be converted                                                                                                                              |
-| target_currency | Currency    | Currency to receive after conversion                                                                                                                  |
-| source_amount   | Float       | Amount of source currency to be converted                                                                                                             |
-
-**Example**
-
-```python
-from tigeropen.common.util.contract_utils import stock_contract
-from tigeropen.trade.trade_client import TradeClient
-from tigeropen.tiger_open_config import TigerOpenClientConfig
-client_config = TigerOpenClientConfig(props_path='/path/to/your/properties/file/')
-
-trade_client = TradeClient(client_config)
-
-
-order = trade_client.place_forex_order(seg_type='FUT', source_currency='USD', target_currency='HKD',
-                                       source_amount=50)
-print(order)
-```
-
-**Return Example**
-
-```
-Order({'account': '11111', 'id': 30323340487950336, 'order_id': 1447, 'parent_id': None, 'order_time': 1680247928000, 'reason': '', 'trade_time': 1680247928000, 'action': 'SELL', 'quantity': 50, 'filled': 0, 'avg_fill_price': 0.0, 'commission': 0.0, 'realized_pnl': 0.0, 'trail_stop_price': None, 'limit_price': 7.74991, 'aux_price': None, 'trailing_percent': None, 'percent_offset': None, 'order_type': 'LMT', 'time_in_force': 'DAY', 'outside_rth': False, 'order_legs': None, 'algo_params': None, 'algo_strategy': 'LMT', 'secret_key': None, 'liquidation': False, 'discount': 0.0, 'attr_desc': None, 'source': 'OpenApi', 'adjust_limit': None, 'sub_ids': None, 'user_mark': '', 'update_time': 1680247928000, 'expire_time': None, 'can_modify': True, 'contract': USD.HKD/FOREX/HKD, 'status': 'NEW', 'remaining': 50})
 ```
