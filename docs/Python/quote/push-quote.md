@@ -1367,9 +1367,11 @@ The callback returns an `OptionTopData` object with the following behavior:
 * Other indicators
   * Values are cumulative for the current trading day
   * Sorted in descending order by indicator value
-  * <br />
 
-Supports subscription to US market options indicators. Intraday data rankings include all indicators from OptionRankingIndicator.
+Supported Markets & Indicators
+
+* US options 
+* Intraday rankings support all indicators defined in `OptionRankingIndicator`
 
 **Parameters**
 
