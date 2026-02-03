@@ -1067,6 +1067,8 @@ push_client.subscribe_kline(symbols)
 
 ## Subscribe to Stock Popular Trading Rankings
 
+**Subscribe Method**
+
 `PushClient.subscribe_stock_top(market, indicators=None)`
 
 **Unsubscribe Method**
@@ -1075,9 +1077,26 @@ push_client.subscribe_kline(symbols)
 
 **Description**
 
-Subscribe to stock market ranking data. **No push during non-trading hours, push interval is 30s, each push sends top 30 symbols data for subscribed indicators**.
-The push interface is asynchronous callback. You can obtain asynchronous request results by implementing the ApiComposeCallback interface.
-The callback interface returns results of type `StockTopData` object. Each indicator's data is sorted in descending order by indicator value.
+Subscribe to stock market ranking data based on popular trading indicators.
+
+* Data is pushed only during trading hours
+* Push interval: every 30 seconds
+* Each push returns the top 30 symbols for each subscribed indicator
+* Data is delivered via an asynchronous callback
+
+To receive ranking updates, implement the `ApiComposeCallback` interface.
+
+The callback returns results as `StockTopData` objects.
+For each indicator, symbols are sorted in descending order by indicator value.
+
+Supported Markets & Indicators 
+
+* US & HK stocks
+* Indicators:
+  * Intraday rankings support all indicators defined in StockRankingIndicator
+    Pre‑market and after‑hours sessions support only:
+    * Change rate (changeRate)
+    * 5‑minute change rate (changeRate5Min)
 
 Supports subscription to US and Hong Kong market stock indicators. Intraday data rankings have all indicators from StockRankingIndicator. US pre-market and after-hours only have change rate (changeRate) and 5-minute change rate (changeRate5Min) ranking data.
 
