@@ -1109,9 +1109,11 @@ The following indicator values are supported:
 * **changeRate** — Daily price change rate
 * **changeRate5Min**— 5‑minute price change rate
 * **turnoverRate**— Turnover rate
-* **amount **— Daily turnover amount
+* **amount**— Daily turnover amount
 * **volume**— Daily trading volume
 * **amplitude**— Daily price amplitude
+
+> **Note:** Pre-market and after-hours rankings support **only** changeRate and changeRate5Min
 
 **Callback Data**
 
