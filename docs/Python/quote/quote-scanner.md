@@ -20,7 +20,7 @@ Technical indicator conditions include the following categories: basic indicator
 
 **Parameters**
 
-<Table>
+<Table align={["left","left","left","left"]}>
   <thead>
     <tr>
       <th>
@@ -110,7 +110,7 @@ Technical indicator conditions include the following categories: basic indicator
       </td>
 
       <td>
-        Sort field,         must be an enum value from         tigeropen.common.consts.filter_fields,
+        Sort field,        must be an enum value from        tigeropen.common.consts.filter_fields,
         such as StockField or AccumulateField
       </td>
     </tr>
@@ -267,8 +267,8 @@ StockFilter Parameters:
       </td>
 
       <td>
-        Upper bound of the filter range (inclusive).
-        If not provided, the upper bound defaults to         +∞
+        Upper bound of the filter range (inclusive).
+        If not provided, the upper bound defaults to        +∞
       </td>
     </tr>
 
@@ -369,7 +369,8 @@ StockFilter field has the following enum types (import path: `tigeropen.common.c
       </td>
 
       <td>
-        Simple technical indicator filters, including price (OHLC, latest price, etc.),         trading volume, share capital, market value, price change, P/E ratio,         turnover rate, and other related factors.           
+        Simple technical indicator filters, including price (OHLC, latest price, etc.),        trading volume, share capital, market value, price change, P/E ratio,        turnover rate, and other related factors.
+
         For detailed field definitions, see [Filter Field Description](/docs/appendix-enum#/stockfield).
       </td>
     </tr>
@@ -380,9 +381,9 @@ StockFilter field has the following enum types (import path: `tigeropen.common.c
       </td>
 
       <td>
-        Cumulative indicator filters, including cumulative price change,         asset growth rate, net profit growth rate, earnings per share,         net profit, operating profit, operating income, ROE (return on equity),         operating cash flow, debt-to-asset ratio, and similar metrics.
+        Cumulative indicator filters, including cumulative price change,        asset growth rate, net profit growth rate, earnings per share,        net profit, operating profit, operating income, ROE (return on equity),        operating cash flow, debt-to-asset ratio, and similar metrics.
 
-        Supported accumulation periods include, but are not limited to:         last 5 minutes, last 5 days, 10 days, 20 days, half year, one year,         two years, five years, Q1 report, Q3 report, and interim report.
+        Supported accumulation periods include, but are not limited to:        last 5 minutes, last 5 days, 10 days, 20 days, half year, one year,        two years, five years, Q1 report, Q3 report, and interim report.
         For detailed field definitions, see [Filter Field Description](/docs/appendix-enum#accumulatefield)
       </td>
     </tr>
@@ -393,9 +394,9 @@ StockFilter field has the following enum types (import path: `tigeropen.common.c
       </td>
 
       <td>
-        Financial statement–based indicator filters, including gross profit,         net profit margin, total debt/shareholders’ equity, total debt,         total assets, current ratio, return on assets, net profit,         operating cash flow, and total assets.
+        Financial statement–based indicator filters, including gross profit,        net profit margin, total debt/shareholders’ equity, total debt,        total assets, current ratio, return on assets, net profit,        operating cash flow, and total assets.
 
-        Financial indicators currently support TTM (Last Twelve Months)         and annual report–based queries only.         For detailed field definitions, see [Filter Field Description](/docs/appendix-enum#financialfield)
+        Financial indicators currently support TTM (Last Twelve Months)        and annual report–based queries only.        For detailed field definitions, see [Filter Field Description](/docs/appendix-enum#financialfield)
       </td>
     </tr>
 
@@ -405,13 +406,13 @@ StockFilter field has the following enum types (import path: `tigeropen.common.c
       </td>
 
       <td>
-        Multi-label association filter conditions, based on industry, concept, and historical price characteristics, such as: 
+        Multi-label association filter conditions, based on industry, concept, and historical price characteristics, such as:
 
         * Historical price highs (current price vs. historical prices)
         * 52-week highs (current price vs. last 52 weeks)
         * OTC trading support
         * Options trading support
-        * Stock type (e.g., ETF) 
+        * Stock type (e.g., ETF)
         * Whether an IPO has a broken issue price
 
         For detailed field definitions, see [Filter Field Description](/docs/appendix-enum#multitagfield)
@@ -420,13 +421,13 @@ StockFilter field has the following enum types (import path: `tigeropen.common.c
   </tbody>
 </Table>
 
-> Note: The currency used for price-related filter parameters is determined>  by the market of the underlying asset. For example, U.S. stocks would use USD; Hong Kong stocks, HKD, etc.
+> Note: The currency used for price-related filter parameters is determined> by the market of the underlying asset. For example, U.S. stocks would use USD; Hong Kong stocks, HKD, etc.
 
 **Returns**
 
 `tigeropen.quote.domain.filter.ScannerResult`
 
-Structure as follows:
+Class structure is as follows:
 
 ```python
 class ScannerResult:
@@ -588,7 +589,7 @@ ScannerResult({'page': 0, 'total_page': 208, 'total_count': 1040, 'page_size': 5
 
 ```
 
-**Example 1** Filter stocks with dividend yield greater than 5% and revenue 3-year compound annual growth rate greater than 10%
+**Example 1** Select stocks with a dividend yield above 5% and a revenue compound annual growth rate over the past three years greater than 10%.
 
 ```python
 from tigeropen.quote.quote_client import QuoteClient
