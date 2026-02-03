@@ -7,7 +7,7 @@ link:
 metadata:
   robots: index
 ---
-Timestamp of the depth data## Subscribe to Stock Quotes
+Security type: STK (stock)Timestamp of the depth data## Subscribe to Stock Quotes
 
 **Subscribe Method**
 
@@ -836,18 +836,20 @@ push_client.disconnect()
 
 **Callback Data**
 
+Full tick‑by‑tick trade updates are returned as TickData objects:
+
 `tigeropen.push.pb.TickData_pb2.TickData`
 
-TickData data structure is as follows:
+TickData Structure:
 
-| Field     | Type         | Description                                 |
-| --------- | ------------ | ------------------------------------------- |
-| symbol    | str          | Stock symbol, futures symbol                |
-| source    | str          | STK/FUT                                     |
-| timestamp | int          | Data timestamp                              |
-| ticks     | `list[Tick]` | Collection of tick-by-tick transaction data |
+| Field     | Type         | Description                              |
+| --------- | ------------ | ---------------------------------------- |
+| symbol    | str          | Stock symbol                             |
+| source    | str          | Security type: STK (stock)               |
+| timestamp | int          | Timestamp of the tick data batch         |
+| ticks     | `list[Tick]` | Collection of tick‑by‑tick trade records |
 
-Each Tick item in ticks has the following data structure:
+Each element in `ticks` has the following data structure:
 
 <Table align={["left","left","left"]}>
   <thead>
@@ -891,7 +893,7 @@ Each Tick item in ticks has the following data structure:
       </td>
 
       <td>
-        Volume
+        Trade volume
       </td>
     </tr>
 
@@ -905,7 +907,11 @@ Each Tick item in ticks has the following data structure:
       </td>
 
       <td>
-        * means unchanged, + means up, - means down (futures ticks don't have this)
+        Price movement indicator:  
+
+        * empty = unchanged 
+        * += price up
+        * -= price down
       </td>
     </tr>
 
@@ -919,7 +925,7 @@ Each Tick item in ticks has the following data structure:
       </td>
 
       <td>
-        Transaction price
+        Trade price
       </td>
     </tr>
 
