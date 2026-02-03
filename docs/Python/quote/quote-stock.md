@@ -1,5 +1,5 @@
 ---
-title: Securities✓
+title: Securities ✓
 deprecated: false
 hidden: false
 link:
