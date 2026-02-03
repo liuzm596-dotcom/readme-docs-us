@@ -242,13 +242,15 @@ push_client.disconnect()
 
 **Parameters**
 
-| Parameter | Type        | Description                                       |
-| --------- | ----------- | ------------------------------------------------- |
-| symbols   | `list[str]` | List of futures symbols, e.g., 'CLmain', 'ES2209' |
+| Parameter | Type        | Description                                              |
+| --------- | ----------- | -------------------------------------------------------- |
+| symbols   | `list[str]` | List of futures symbols, for example: 'CLmain', 'ES2209' |
 
 **Callback Data**
 
-Bind callback method through `push_client.quote_changed`, same callback method as stocks
+Bind the callback handler using `push_client.quote_changed`.
+
+Futures quote updates use the same callback method as stock quotes.
 
 **Example**
 
@@ -347,6 +349,8 @@ bidTimestamp: 1677571141150
 
 ## Subscribe to Market Depth Quotes
 
+**Subscribe Method**
+
 `Push_client.subscribe_depth_quote(symbols)`
 
 **Unsubscribe Method**
@@ -355,8 +359,15 @@ bidTimestamp: 1677571141150
 
 **Description**
 
-Subscribe to market depth quotes, supporting stocks (US/HK), options (US/HK), and futures. **US market depth quotes are pushed every 300ms, HK market depth quotes are pushed every 2s, returning up to 40 levels of bid/ask order book data**. The returned data is updated in real-time, meaning data is pushed whenever order book data updates.
-This interface returns asynchronously. Use `PushClient.quote_depth_changed` to respond to depth quote QuoteDepthData (tigeropen.push.pb.QuoteDepthData_pb2.QuoteDepthData) objects.
+Subscribe to real-time market depth quotes for stocks (US/HK) and options (US/HK).
+
+* US market depth quotes are pushed every 300 ms
+* HK market depth quotes are pushed every 2 seconds
+* Each update returns up to 40 levels of bid and ask order book data
+
+Data is delivered in real time and pushed whenever the order book changes.
+
+This interface is asynchronous. Use `PushClient.quote_depth_changed` to handle incoming depth quote data in the form of QuoteDepthData (`tigeropen.push.pb.QuoteDepthData_pb2.QuoteDepthData`) objects.
 
 **Parameters**
 
