@@ -766,6 +766,8 @@ secType: "STK"
 
 ## Subscribe to Full Tick-by-Tick Trade Data
 
+**Subscribe Method**
+
 `Push_client.subscribe_tick(symbols)`
 
 **Unsubscribe Method**
@@ -774,22 +776,24 @@ secType: "STK"
 
 **Description**
 
-The tick-by-tick transaction subscription push interface is an asynchronous interface. You can obtain asynchronous request results by implementing the PushClient.full_tick_changed interface.
-Callback object `tigeropen.push.pb.TickData_pb2.TickData`
+An asynchronous subscription interface for full tick‑by‑tick trade data.
+
+To receive full tick updates, implement the `PushClient.full_tick_changed` interface. 
+
+Full tick data is delivered using the following callback object: 
+
+`tigeropen.push.pb.TickData_pb2.TickData`
 
 **Parameters**
 
-| Parameter | Type        | Description                                     |
-| --------- | ----------- | ----------------------------------------------- |
-| symbols   | `list[str]` | List of security codes, e.g. `['AAPL', 'BABA']` |
+| Parameter | Type        | Description                                             |
+| --------- | ----------- | ------------------------------------------------------- |
+| symbols   | `list[str]` | List of security codes, for example: `['AAPL', 'BABA']` |
 
-Also, modify the configuration `client_config.use_full_tick = True` to enable full tick mode, and pass `client_config=client_config` when initializing `PushClient`
+To enable full tick mode, update the client configuration before initializing PushClient:
 
-**Unsubscribe Method Parameters**
-
-| Parameter | Type        | Description                                     |
-| --------- | ----------- | ----------------------------------------------- |
-| symbols   | `list[str]` | List of security codes, e.g. `['AAPL', 'BABA']` |
+`client_config.use_full_tick = True
+push_client = PushClient(client_config=client_config)`
 
 **Example**
 
