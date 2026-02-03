@@ -145,17 +145,58 @@ bidTimestamp: 1677741266916
 
 **Parameters**
 
-| Parameter | Type      | Description                                                                                                                      |
-| --------- | --------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| symbols   | list[str] | Composed of four option elements, space-separated: underlying code, expiry date (YYYYMMDD), strike price, option type (CALL/PUT) |
+<Table>
+  <thead>
+    <tr>
+      <th>
+        Parameter
+      </th>
+
+      <th>
+        Type
+      </th>
+
+      <th>
+        Description
+      </th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr>
+      <td>
+        symbols
+      </td>
+
+      <td>
+        list[str]
+      </td>
+
+      <td>
+        List of option symbols. Each symbol consists of four space‑separated elements:   
+
+        1. Underlying symbol 
+        2. Expiration date (YYYYMMDD)
+        3. Strike price
+        4. Option type (CALL or PUT)
+      </td>
+    </tr>
+  </tbody>
+</Table>
 
 **Callback Data**
 
-Bind callback method through `push_client.quote_changed`, same callback method as stocks
+Bind the callback handler using `push_client.quote_changed`.
+
+Option quote updates use the same callback method as stock quotes.
 
 **Example**
 
-`push_client.subscribe_option(['AAPL 20230120 150.0 CALL', 'SPY 20220930 470.0 PUT'])` or `push_client.subscribe_quote(['AAPL 20230120 150.0 CALL', 'SPY 20220930 470.0 PUT'])`
+`push_client.subscribe_option(['AAPL 20230120 150.0 CALL', 'SPY 20220930 470.0 PUT'])` 
+
+Alternatively,
+
+`push_client.subscribe_quote(['AAPL 20230120 150.0 CALL', 'SPY 20220930 470.0 PUT'])`
 
 ```python
 from tigeropen.push.push_client import PushClient
