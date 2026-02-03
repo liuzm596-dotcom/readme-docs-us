@@ -139,6 +139,7 @@ trade_client = TradeClient(client_config)
 
 # Stock
 contract = trade_client.get_contract('AAPL', sec_type=SecurityType.STK)
+# Future
 # contract = trade_client.get_contract('ES2306', sec_type=SecurityType.STK)
 print(contract)
 # By default only prints contract symbol/type/currency. Use to_str to print all attributes. For more attributes, specify attribute name directly, e.g., contract.short_margin
@@ -346,7 +347,7 @@ client_config = TigerOpenClientConfig(props_path='/path/to/your/properties/file/
 trade_client = TradeClient(client_config)
 
 contracts = trade_client.get_derivative_contracts('00700', SecurityType.WAR, '20220929')
-print(contracts)
+print(contracts[0].to_str())
 ```
 
 **Response Example:**
