@@ -594,17 +594,17 @@ push_client.disconnect()
 
 `tigeropen.push.pb.trade_tick.TradeTick`
 
-TradeTick data structure is as follows:
+The `TradeTick` object is structured as follows:
 
-| Field      | Type                  | Description                                                                                                                    |
-| ---------- | --------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| symbol     | str                   | Stock symbol                                                                                                                   |
-| secType    | str                   | Security type: STK (stock)                                                                                                     |
-| quoteLevel | str                   | Quote permission level where the data originates (US stocks only). `USQuoteBasic` provides less tick data than `USStockQuote`. |
-| timestamp  | int                   | Data timestamp                                                                                                                 |
-| ticks      | `list[TradeTickItem]` | Collection of tick-by-tick transaction data                                                                                    |
+| Field      | Type                  | Description                                                                                                                   |
+| ---------- | --------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| symbol     | str                   | Stock symbol                                                                                                                  |
+| secType    | str                   | Security type: STK (stock)                                                                                                    |
+| quoteLevel | str                   | Quote permission level where the data originates (US stocks only). `USQuoteBasic` provides less tick data than `USStockQuote` |
+| timestamp  | int                   | Timestamp of tick data batch                                                                                                  |
+| ticks      | `list[TradeTickItem]` | Collection of tick-by-tick trade records                                                                                      |
 
-ticks data structure is as follows:
+Each element in `ticks` represents an individual trade and has the following structure: 
 
 <Table align={["left","left","left"]}>
   <thead>
@@ -648,7 +648,7 @@ ticks data structure is as follows:
       </td>
 
       <td>
-        Volume
+        Trade volume
       </td>
     </tr>
 
@@ -662,7 +662,11 @@ ticks data structure is as follows:
       </td>
 
       <td>
-        * means unchanged, + means up, - means down (futures ticks don't have this)
+        Price movement indicator:  
+
+        * empty = unchanged
+        * += price up
+        * -= price down
       </td>
     </tr>
 
@@ -676,7 +680,7 @@ ticks data structure is as follows:
       </td>
 
       <td>
-        Transaction price
+        Trade price
       </td>
     </tr>
 
@@ -704,7 +708,7 @@ ticks data structure is as follows:
       </td>
 
       <td>
-        Transaction condition list for each tick, empty array means all current batch ticks are automatic matching transactions (futures ticks don't have this)
+        Trade condition list for each tick. An empty value indicates automatic matching trades
       </td>
     </tr>
 
