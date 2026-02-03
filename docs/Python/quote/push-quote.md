@@ -1375,10 +1375,17 @@ Supported Markets & Indicators
 
 **Parameters**
 
-| Parameter Name | Type                                                   | Required | Description                                                                                                                                                                                                                     |
-| -------------- | ------------------------------------------------------ | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| market         | str or Market enum                                     | Yes      | Market identifier. Supported values: US, HK                                                                                                                                                                                     |
-| indicators     | `list[tigeropen.common.consts.OptionRankingIndicator]` | No       | Options ranking indicators, default is all indicators, refer to OptionRankingIndicator enum values (bigOrder: unusual large orders, volume: daily cumulative volume, amount: daily cumulative turnover, openInt: open interest) |
+| Parameter Name | Type                                                   | Required | Description                                                                                                  |
+| -------------- | ------------------------------------------------------ | -------- | ------------------------------------------------------------------------------------------------------------ |
+| market         | str or Market enum                                     | Yes      | Market identifier. Supported values: US, HK                                                                  |
+| indicators     | `list[tigeropen.common.consts.OptionRankingIndicator]` | No       | List of option ranking indicators to subscribe to. If not specified, all supported indicators are subscribed |
+
+The following `OptionRankingIndicator` values are supported: 
+
+* **bigOrder** — Unusual large orders (single trade volume > 1,000)
+* **volume** — Daily cumulative trading volume
+* **amount** — Daily cumulative turnover amount
+* **openInt** — Open interest
 
 **Callback Data**
 
