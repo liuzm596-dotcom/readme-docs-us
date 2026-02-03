@@ -7,7 +7,7 @@ link:
 metadata:
   robots: index
 ---
-## market_scanner Stock Screener
+Multi‑tag field type (e.g., industry or concept).## market_scanner Stock Screener
 
 `QuoteClient.market_scanner(self, market: Optional[Union[Market, str]] = Market.US,
 filters: Optional[List[StockFilter]] = None, sort_field_data: Optional[SortFilterData] = None, page: Optional[int] = 0, page_size: Optional[int] = 100, cursor_id: Optional[str] = None)`
@@ -56,7 +56,10 @@ Technical indicator conditions include the following categories: basic indicator
       </td>
 
       <td>
-        US for US stocks, HK for Hong Kong stocks
+        Market identifier.
+        Supported values include:  
+        US — U.S. stocks  
+        HK — Hong Kong stocks
       </td>
     </tr>
 
@@ -648,7 +651,7 @@ def test_market_scanner1():
     print(f'scanned symbols:{scanner_result_symbols}')
 ```
 
-**Example 2 Filter by ETF type**
+**Example 2** Filter by ETF type
 
 Optional ETF type tag values in tag_list
 
@@ -730,10 +733,71 @@ Get tag values for multi-label association filter fields. Currently only support
 
 **Parameters**
 
-| Parameter  | Type                                                         | Required | Description                                                                |
-| ---------- | ------------------------------------------------------------ | -------- | -------------------------------------------------------------------------- |
-| market     | [tigeropen.common.consts.Market](/docs/appendix-enum#market) | Yes      | US for US stocks, SG for Singapore stocks, HK for Hong Kong stocks         |
-| tag_fields | `list[tigeropen.common.consts.filter_fields.MultiTagField]`  | Yes      | Supported field enum values: MultiTagField.Industry, MultiTagField.Concept |
+<Table>
+  <thead>
+    <tr>
+      <th>
+        Parameter
+      </th>
+
+      <th>
+        Type
+      </th>
+
+      <th>
+        Required
+      </th>
+
+      <th>
+        Description
+      </th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr>
+      <td>
+        market
+      </td>
+
+      <td>
+        [tigeropen.common.consts.Market](/docs/appendix-enum#market)
+      </td>
+
+      <td>
+        Yes
+      </td>
+
+      <td>
+        Market identifier.
+        Supported values include:  
+        US — U.S. stocks  
+        HK — Hong Kong stocks
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        tag_fields
+      </td>
+
+      <td>
+        `list[tigeropen.common.consts.filter_fields.MultiTagField]`
+      </td>
+
+      <td>
+        Yes
+      </td>
+
+      <td>
+        List of supported multi‑tag field enum values
+        Supported values include:  
+        MultiTagField.Industry
+        MultiTagField.Concept
+      </td>
+    </tr>
+  </tbody>
+</Table>
 
 **Returns**
 
@@ -741,8 +805,8 @@ list. Each item as follows:
 
 | Field           | Type        | Description                                                     |
 | --------------- | ----------- | --------------------------------------------------------------- |
-| market          | str         | Market code (US: US stocks, CN: A-shares, HK: Hong Kong stocks) |
-| multi_tag_field | str         | Multi-tag field                                                 |
+| market          | str         | Market code (e.g., US for U.S. stocks, HK for Hong Kong stocks) |
+| multi_tag_field | str         | Multi‑tag field type (e.g., industry or concept)                |
 | tag_list        | `list[str]` | Set of tags that can be used to filter multi-tag fields         |
 
 **Example**
