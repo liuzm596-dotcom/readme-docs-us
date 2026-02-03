@@ -1099,12 +1099,12 @@ Supported Markets & Indicators
 
 **Parameters**
 
-| Parameter  | Type                                                  | Required | Description                                                                                                                                               |
-| ---------- | ----------------------------------------------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| market     | str or Market enum                                    | Yes      | Market identifier (e.g., US, HK)                                                                                                                          |
-| indicators | `list[tigeropen.common.consts.StockRankingIndicator]` | No       | List of stock ranking indicators to subscribe to. If not specified, all supported indicators are subscribed. See StockRankingIndicator for enum values.   |
+| Parameter  | Type                                                  | Required | Description                                                                                                                                             |
+| ---------- | ----------------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| market     | str or Market enum                                    | Yes      | Market identifier (e.g., US, HK)                                                                                                                        |
+| indicators | `list[tigeropen.common.consts.StockRankingIndicator]` | No       | List of stock ranking indicators to subscribe to. If not specified, all supported indicators are subscribed. See StockRankingIndicator for enum values. |
 
-The following indicator values are supported: 
+The following indicator values are supported:
 
 * **changeRate** — Daily price change rate
 * **changeRate5Min**— 5‑minute price change rate
@@ -1117,7 +1117,7 @@ The following indicator values are supported:
 
 **Callback Data**
 
-Bind the callback handler using: 
+Bind the callback handler using:
 
 `push_client.stock_top_changed`
 
@@ -1350,7 +1350,7 @@ topData {
 
 **Description**
 
-Subscribe to options market ranking data. 
+Subscribe to options market ranking data.
 
 * Data is pushed only during trading hours
 * Push interval: every 30 seconds
@@ -1359,18 +1359,18 @@ Subscribe to options market ranking data.
 
 To receive ranking updates, implement the `ApiComposeCallback` interface.
 
-The callback returns an `OptionTopData` object with the following behavior: 
+The callback returns an `OptionTopData` object with the following behavior:
 
 * Unusual large orders (`bigOrder`)
   * Single trades with volume greater than 1,000
-  * Sorted by transaction time in descending order (most recent first) 
+  * Sorted by transaction time in descending order (most recent first)
 * Other indicators
   * Values are cumulative for the current trading day
   * Sorted in descending order by indicator value
 
 Supported Markets & Indicators
 
-* US options 
+* US options
 * Intraday rankings support all indicators defined in `OptionRankingIndicator`
 
 **Parameters**
@@ -1380,7 +1380,7 @@ Supported Markets & Indicators
 | market         | str or Market enum                                     | Yes      | Market identifier. Supported values: US, HK                                                                  |
 | indicators     | `list[tigeropen.common.consts.OptionRankingIndicator]` | No       | List of option ranking indicators to subscribe to. If not specified, all supported indicators are subscribed |
 
-The following `OptionRankingIndicator` values are supported: 
+The following `OptionRankingIndicator` values are supported:
 
 * **bigOrder** — Unusual large orders (single trade volume > 1,000)
 * **volume** — Daily cumulative trading volume
@@ -1389,39 +1389,39 @@ The following `OptionRankingIndicator` values are supported:
 
 **Callback Data**
 
-Need to bind callback method through `push_client.option_top_changed`
+Bind the callback handler using `push_client.option_top_changed`
 
-OptionTopData data structure is as follows:
+OptionTopData Structure:
 
-| Field     | Type            | Description                             |
-| --------- | --------------- | --------------------------------------- |
-| market    | string          | Market: US                              |
-| timestamp | long            | Timestamp                               |
-| topData   | `list[TopData]` | List of ranking data for each indicator |
+| Field     | Type            | Description                       |
+| --------- | --------------- | --------------------------------- |
+| market    | string          | Market identifier (e.g., US)      |
+| timestamp | long            | Timestamp of the ranking data     |
+| topData   | `list[TopData]` | Ranking data grouped by indicator |
 
-TopData data structure is as follows:
+TopData Structure:
 
-| Field      | Type               | Description                                         |
-| ---------- | ------------------ | --------------------------------------------------- |
-| targetName | string             | Indicator name (bigOrder, volume, amount, openInt)  |
-| bigOrder   | `list[BigOrder]`   | Unusual large orders indicator (bigOrder) data list |
-| item       | `list[OptionItem]` | Ranking data list under this indicator dimension    |
+| Field      | Type               | Description                                                                      |
+| ---------- | ------------------ | -------------------------------------------------------------------------------- |
+| targetName | string             | Indicator name (`bigOrder`, `volume`, `amount`, `openInt`)                       |
+| bigOrder   | `list[BigOrder]`   | List of unusual large order records (present only when targetName is `bigOrder`) |
+| item       | `list[OptionItem]` | Ranking results for this indicator                                               |
 
-BigOrder data structure is as follows:
+BigOrder Structure:
 
-| Field     | Type  | Description                       |
-| --------- | ----- | --------------------------------- |
-| symbol    | str   | Stock ETF underlying              |
-| expiry    | str   | Expiry date, format: yyyyMMdd     |
-| strike    | str   | Strike price                      |
-| right     | str   | CALL/PUT                          |
-| dir       | str   | Buy/Sell direction: BUY/SELL/NONE |
-| volume    | float | Volume                            |
-| price     | float | Trade price                       |
-| amount    | float | Turnover                          |
-| tradeTime | int   | Trade timestamp                   |
+| Field     | Type  | Description                         |
+| --------- | ----- | ----------------------------------- |
+| symbol    | str   | Underlying stock or ETF symbol      |
+| expiry    | str   | Option expiration date (YYYYMMDD)   |
+| strike    | str   | Strike price                        |
+| right     | str   | Option type: CALL or PUT            |
+| dir       | str   | Trade direction: BUY, SELL, or NONE |
+| volume    | float | Trade volume                        |
+| price     | float | Trade price                         |
+| amount    | float | Turnover amount                     |
+| tradeTime | int   | Trade timestamp                     |
 
-OptionItem data structure is as follows:
+OptionItem Structure:
 
 | Field           | Type  | Description                     |
 | --------------- | ----- | ------------------------------- |
