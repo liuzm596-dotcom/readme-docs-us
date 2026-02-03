@@ -1,5 +1,5 @@
 ---
-title: Introduction ✔
+title: Introduction ✓
 deprecated: false
 hidden: false
 link:
