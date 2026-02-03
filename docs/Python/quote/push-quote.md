@@ -792,8 +792,10 @@ Full tick data is delivered using the following callback object:
 
 To enable full tick mode, update the client configuration before initializing PushClient:
 
-`client_config.use_full_tick = True`
-`push_client = PushClient(client_config=client_config)`
+```python Full Tick
+client_config.use_full_tick = True
+push_client = PushClient(client_config=client_config)
+```
 
 **Example**
 
