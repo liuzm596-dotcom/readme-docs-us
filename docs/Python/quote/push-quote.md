@@ -19,9 +19,9 @@ metadata:
 
 **Description**
 
-Real-time subscription and unsubscription interface for stock quotes. Once subscribed, quote data is pushed to the client whenever there are price changes or order book updates. 
+Real-time subscription and unsubscription interface for stock quotes. Once subscribed, quote data is pushed to the client whenever there are price changes or order book updates.
 
-Callback data is returned in the following formats: 
+Callback data is returned in the following formats:
 
 * Basic quote data: `QuoteBasicData` (tigeropen.push.pb.QuoteBasicData_pb2.QuoteBasicData)
 * Best bid/offer (BBO) data: `QuoteBBOData` (tigeropen.push.pb.QuoteBasicData_pb2.QuoteBBOData)
@@ -35,24 +35,23 @@ This interface operates asynchronously. Use the following callbacks to handle in
 
 **Parameters**
 
-| Parameter | Type      | Description                                                                       |
-| --------- | --------- | --------------------------------------------------------------------------------- |
-| symbols   | list[str] | List of security codes, e.g., ['AAPL', 'BABA'], English codes should be uppercase |
-
-**Unsubscribe Method Parameters**
-
-| Parameter | Type      | Description                                    |
-| --------- | --------- | ---------------------------------------------- |
-| symbols   | list[str] | List of security codes, e.g., ['AAPL', 'BABA'] |
+| Parameter | Type      | Description                                                                |
+| --------- | --------- | -------------------------------------------------------------------------- |
+| symbols   | list[str] | List of security symbols, e.g. ['AAPL', 'BABA']. Symbols must be uppercase |
 
 **Return Data**
 
-For all fields of stock quote callback data, refer to: [Quote Changes](/docs/appendix-object-detail#/行情变动)
+For a complete description of all fields included in stock quote callback data, refer to [Quote Changes](/docs/appendix-object-detail#/行情变动)
 
 <Callout icon="⚠️" theme="warn">
   **CAUTION**
 
-  Stock quote callback data has two types: trading data and order book data. The fields returned by these two data types are different.
+  Stock quote callback data is returned in two distinct types:
+
+  * Trading data 
+  * Order book data
+
+  The fields included in the callback differ between these two data types. Make sure to handle each type appropriately when processing the callback payload.
 </Callout>
 
 **Example**
@@ -98,7 +97,7 @@ push_client.disconnect()
 
 **Callback Data Example**
 
-tigeropen.push.pb.QuoteBasicData_pb2.QuoteBasicData data example:
+`tigeropen.push.pb.QuoteBasicData_pb2.QuoteBasicData` data example:
 
 ```
 symbol: "00700"
@@ -125,7 +124,7 @@ mi {
 
 ```
 
-tigeropen.push.pb.QuoteBasicData_pb2.QuoteBBOData data example:
+`tigeropen.push.pb.QuoteBasicData_pb2.QuoteBBOData` data example:
 
 ```
 symbol: "01810"
