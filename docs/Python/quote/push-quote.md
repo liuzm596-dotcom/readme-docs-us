@@ -1361,7 +1361,7 @@ To receive ranking updates, implement the `ApiComposeCallback` interface.
 
 The callback returns an `OptionTopData` object with the following behavior: 
 
-* Unusual large orders
+* Unusual large orders (`bigOrder`)
   * Single trades with volume greater than 1,000
   * Sorted by transaction time in descending order (most recent first) 
 * Other indicators
@@ -1377,7 +1377,7 @@ Supported Markets & Indicators
 
 | Parameter Name | Type                                                   | Required | Description                                                                                                                                                                                                                     |
 | -------------- | ------------------------------------------------------ | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| market         | str or Market enum                                     | Yes      | Market, supports HK, US                                                                                                                                                                                                         |
+| market         | str or Market enum                                     | Yes      | Market identifier. Supported values: US, HK                                                                                                                                                                                     |
 | indicators     | `list[tigeropen.common.consts.OptionRankingIndicator]` | No       | Options ranking indicators, default is all indicators, refer to OptionRankingIndicator enum values (bigOrder: unusual large orders, volume: daily cumulative volume, amount: daily cumulative turnover, openInt: open interest) |
 
 **Callback Data**
