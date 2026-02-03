@@ -1,5 +1,5 @@
 ---
-title: Quotation Subscription Push
+title: Quotation Subscription Push - IY in progress
 deprecated: false
 hidden: false
 link:
@@ -9,6 +9,8 @@ metadata:
 ---
 ## Subscribe to Stock Quotes
 
+**Subscribe Method**
+
 `PushClient.subscribe_quote(symbols)`
 
 **Unsubscribe Method**
@@ -17,7 +19,7 @@ metadata:
 
 **Description**
 
-Stock quote subscription and unsubscription interface. The returned data is updated in real-time, meaning data is pushed whenever price or order book data updates.
+Real-time subscription and unsubscription interface for stock quotes. Once subscribed, quote data is pushed to the client whenever there are price changes or order book updates. 
 The callback interface returns results as basic quote QuoteBasicData (tigeropen.push.pb.QuoteBasicData_pb2.QuoteBasicData) objects and
 best bid/offer QuoteBBOData (tigeropen.push.pb.QuoteBasicData_pb2.QuoteBBOData) objects.
 
