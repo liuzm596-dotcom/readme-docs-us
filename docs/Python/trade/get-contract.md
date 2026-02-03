@@ -9,16 +9,16 @@ metadata:
 ---
 ## Contract Introduction
 
-A contract refers to the trading object or underlying asset (such as a stock or option). Contracts are uniformly formulated by exchanges. For example, to purchase Tiger Brokers stock, you can uniquely identify it through the symbol "TIGR" and market information (i.e., market='US', US market). Through contract information, we can uniquely determine an underlying asset when placing orders or obtaining market data. Common contracts include stock contracts, option contracts, futures contracts, etc.
+A contract refers to the trading object or underlying asset (such as a stock or option). Contracts are uniformly formulated by exchanges. For example, to purchase the SPDR S&P 500 ETF, you can uniquely identify it through the symbol "SPY" and market information (i.e., market='US', US market). Through contract information, we can uniquely determine an underlying asset when placing orders or obtaining market data. Common contracts include stock contracts, option contracts, futures contracts, etc.
 
 Most contracts (such as stocks, CFDs, indices, or forex) can be uniquely determined by the following **four basic** attributes:
 
-* Symbol: Generally, US and UK stock contract codes are English letters, while HK and A-share contract codes are numbers. For example, Tiger Brokers' symbol is TIGR.
-* Security Type: Common contract types include STK (stock), OPT (option), FUT (futures), CASH (forex). For example, Tiger Brokers stock contract type is STK.
-* Currency: Common currencies include USD (US Dollar), HKD (Hong Kong Dollar).
-* Exchange: STK type contracts generally don't use the exchange field, orders are automatically routed. Futures contracts use the exchange field.
+* Symbol: Generally, US and UK stock contract codes are English letters
+* Security Type: Common contract types include STK (stock), OPT (option)
+* Currency: Common currencies include USD (US Dollar)
+* Exchange: STK type contracts generally don't use the exchange field, orders are automatically routed
 
-Some contracts (such as options and futures) require additional information to uniquely identify them due to their more complex nature.
+Some contracts (such as options) require additional information to uniquely identify them due to their more complex nature.
 
 Here are several common contract types and their constituent elements:
 
@@ -26,7 +26,7 @@ Here are several common contract types and their constituent elements:
 
 ```python
 contract = Contract()
-contract.symbol ="TIGR"
+contract.symbol ="SPY"
 contract.sec_type ="STK"
 contract.currency ="USD" #not required
 contract.market = "US" #not required
@@ -34,7 +34,7 @@ contract.market = "US" #not required
 
 **Options**
 
-Tiger Brokers API's option contracts support **two** methods:
+TradeUP API's option contracts support **two** methods:
 
 * One is the four-element method: symbol (stock code), expiry (option expiration date), strike (option strike price), right (option direction).
 
@@ -313,71 +313,20 @@ symbol, expiry, put_call, strike = extract_option_info(identifier)
 print(identifier)
 ```
 
-**Futures**
-
-```python
-# Prime/Paper Trading
-from tigeropen.common.util.contract_utils import future_contract
-contract = future_contract(symbol='CL2312', currency='USD')
-
-# Global
-from tigeropen.common.util.contract_utils import future_contract
-contract = future_contract(symbol='CL', currency='USD', expiry='20190328', multiplier=1.0, exchange='SGX')
-
-# US Futures
-contract = future_contract(symbol='RB', currency='USD', expiry='20250829', multiplier=1.0, exchange='NYMEX')
-
-# HK Futures
-contract = future_contract(symbol='2318', currency='HKD', expiry='20251230', multiplier=500.0, exchange='HKEX')
-
-# SG Futures
-contract = future_contract(symbol='SSG', currency='SGD', expiry='20250429', multiplier=100.0, exchange='SGX')
-```
-
-**HK Warrants**
-
-```python
-from tigeropen.common.util.contract_utils import war_contract_by_symbol
-contract = war_contract_by_symbol('01810', '20221116', 14.52, 'CALL', local_symbol='14759', multiplier=2000, currency='HKD')
-```
-
-**HK CBBCs**
-
-```python
-from tigeropen.common.util.contract_utils import iopt_contract_by_symbol
-contract = iopt_contract_by_symbol('02318', '20200420', 87.4, 'CALL', local_symbol='63379', currency='HKD')
-```
-
-**Funds**
-
-```python
-# US Fund
-contract = fund_contract('IE00B11XZ988.USD')
-
-# HK Fund
-contract = fund_contract('LU0476943708.HKD')
-
-# SG Fund
-contract = fund_contract('LU2023250843.SGD')
-
-# AU Fund
-contract = fund_contract('SG9999015184.AUD')
-```
-
 ***
 
-## get_derivative_contracts Get Option/Warrant/CBBC Contract List
+## get_derivative_contracts Get Option Contract List
 
 `TradeClient.get_derivative_contracts(symbol, sec_type, expiry, lang=None)`
 
 **Input Parameters:**
 
-| Parameter | Type         | Required | Description                                                                 |
-| --------- | ------------ | -------- | --------------------------------------------------------------------------- |
-| symbol    | str          | Yes      | Stock symbol list, supports only one symbol                                 |
-| sec_type  | SecurityType | Yes      | Contract type, currently supports: OPT option/ WAR HK warrant/ IOPT HK CBBC |
-| expiry    | str          | Yes      | Expiration date (yyyyMMdd), required for OPT, e.g., '20220929'              |
-| lang      | str          | No       | Language support: zh_CN, zh_TW, en_US, default: en_US                       |
+| Parameter | Type         | Required | Description                                                    |
+| --------- | ------------ | -------- | -------------------------------------------------------------- |
+| symbol    | str          | Yes      | Stock symbol list, supports only one symbol                    |
+| sec_type  | SecurityType | Yes      | Contract type, currently supports: OPT option                  |
+| expiry    | str          | Yes      | Expiration date (yyyyMMdd), required for OPT, e.g., '20220929' |
+| lang      | str          | No       | Language support: zh_CN, zh_TW, en_US, default: en_US          |
 
 **Return:**
 `list`
