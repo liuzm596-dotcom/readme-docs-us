@@ -907,9 +907,9 @@ Each element in `ticks` has the following data structure:
       </td>
 
       <td>
-        Price movement indicator:  
+        Price movement indicator:
 
-        * empty = unchanged 
+        * empty = unchanged
         * += price up
         * -= price down
       </td>
@@ -1008,7 +1008,7 @@ source: "NLS"
 
 Subscribe to minute‑level K‑line (candlestick) data for stocks.
 
-> **Note:** This feature must be enabled in your account before use. 
+> **Note:** This feature must be enabled in your account before use.
 
 **Request Parameters**
 
@@ -1018,7 +1018,7 @@ Subscribe to minute‑level K‑line (candlestick) data for stocks.
 
 **Corresponding Callback Interface**
 
-Implement the following callback handler to receive K-line updates: 
+Implement the following callback handler to receive K-line updates:
 
 `PushClient.kline_changed`
 
@@ -1089,23 +1089,29 @@ To receive ranking updates, implement the `ApiComposeCallback` interface.
 The callback returns results as `StockTopData` objects.
 For each indicator, symbols are sorted in descending order by indicator value.
 
-Supported Markets & Indicators 
+Supported Markets & Indicators
 
 * US & HK stocks
-* Indicators:
-  * Intraday rankings support all indicators defined in StockRankingIndicator
-    Pre‑market and after‑hours sessions support only:
-    * Change rate (changeRate)
-    * 5‑minute change rate (changeRate5Min)
-
-Supports subscription to US and Hong Kong market stock indicators. Intraday data rankings have all indicators from StockRankingIndicator. US pre-market and after-hours only have change rate (changeRate) and 5-minute change rate (changeRate5Min) ranking data.
+* Intraday rankings support all indicators defined in StockRankingIndicator
+  Pre‑market and after‑hours sessions support only:
+  * Change rate (changeRate)
+  * 5‑minute change rate (changeRate5Min)
 
 **Parameters**
 
-| Parameter  | Type                                                  | Required | Description                                                                                                                                                                                                                                                                          |
-| ---------- | ----------------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| market     | str or Market enum                                    | Yes      | Market, supports HK, US                                                                                                                                                                                                                                                              |
-| indicators | `list[tigeropen.common.consts.StockRankingIndicator]` | No       | Stock ranking indicators, defaults to all indicators. Refer to StockRankingIndicator enum values (changeRate: daily change rate; changeRate5Min: 5-minute change rate; turnoverRate: turnover rate; amount: daily turnover amount; volume: daily volume; amplitude: daily amplitude) |
+| Parameter  | Type                                                  | Required | Description                                                                                                                                               |
+| ---------- | ----------------------------------------------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| market     | str or Market enum                                    | Yes      | Market identifier (e.g., US, HK)                                                                                                                          |
+| indicators | `list[tigeropen.common.consts.StockRankingIndicator]` | No       | List of stock ranking indicators to subscribe to. If not specified, all supported indicators are subscribed. See StockRankingIndicator for enum values.   |
+
+The following indicator values are supported: 
+
+* **changeRate** — Daily price change rate
+* **changeRate5Min**— 5‑minute price change rate
+* **turnoverRate**— Turnover rate
+* **amount **— Daily turnover amount
+* **volume**— Daily trading volume
+* **amplitude**— Daily price amplitude
 
 **Callback Data**
 
