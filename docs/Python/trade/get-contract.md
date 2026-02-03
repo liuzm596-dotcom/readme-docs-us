@@ -280,15 +280,6 @@ from tigeropen.common.util.contract_utils import stock_contract
 
 # US Stock
 contract = stock_contract(symbol='TIGR', currency='USD')
-
-# HK Stock
-contract = stock_contract(symbol='00700', currency='HKD')
-
-# SG Stock
-contract = stock_contract(symbol = '1A1.SI',currency = 'SGD')
-
-# AU Stock
-contract = stock_contract(symbol = 'MXT.AU', currency = 'AUD')
 ```
 
 **Options**
