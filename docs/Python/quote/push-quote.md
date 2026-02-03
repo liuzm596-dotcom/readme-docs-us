@@ -525,6 +525,8 @@ bid {
 
 ## Subscribe to Tick-by-Tick Trade Data
 
+**Subscribe Method**
+
 `Push_client.subscribe_tick(symbols)`
 
 **Unsubscribe Method**
