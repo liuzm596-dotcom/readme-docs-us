@@ -7,7 +7,7 @@ link:
 metadata:
   robots: index
 ---
-Market identifier: US or HKList of stock symbols to subscribe toSecurity type: STK (stock)Timestamp of the depth data## Subscribe to Stock Quotes
+## Subscribe to Stock Quotes
 
 **Subscribe Method**
 
@@ -248,7 +248,7 @@ push_client.disconnect()
 
 **Callback Data**
 
-Bind the callback handler using `push_client.quote_changed`.
+Bind the callback handler using `push_client.quote_changed`
 
 Futures quote updates use the same callback method as stock quotes.
 
@@ -359,7 +359,7 @@ bidTimestamp: 1677571141150
 
 **Description**
 
-Subscribe to real-time market depth quotes for stocks (US/HK) and options (US/HK).
+Subscribe to real-time market depth quotes for stocks (US/HK), options (US/HK), and futures.
 
 * US market depth quotes are pushed every 300 ms
 * HK market depth quotes are pushed every 2 seconds
@@ -374,12 +374,6 @@ This interface is asynchronous. Use `PushClient.quote_depth_changed` to handle i
 | Parameter | Type        | Description                                                                                     |
 | --------- | ----------- | ----------------------------------------------------------------------------------------------- |
 | symbols   | `list[str]` | List of security symbols, for example: `['AAPL', 'BABA', 'ESmain', 'AAPL 20240209 180.0 CALL']` |
-
-**Unsubscribe Method Parameters**
-
-| Parameter | Type        | Description                                               |
-| --------- | ----------- | --------------------------------------------------------- |
-| symbols   | `list[str]` | List of security symbols, for example: `['AAPL', 'BABA']` |
 
 **Example**
 
@@ -432,7 +426,7 @@ Data structure:
 
 | Field     | Type      | Description                 |
 | --------- | --------- | --------------------------- |
-| symbol    | string    | Stock symbol                |
+| symbol    | string    | Security symbol             |
 | timestamp | long      | Timestamp of the depth data |
 | ask       | OrderBook | Ask‑side order book data    |
 | bid       | OrderBook | Bid‑side order book data    |
@@ -549,9 +543,9 @@ To receive tick updates, implement the `PushClient.tick_changed` interface. Unli
 
 **Parameters**
 
-| Parameter | Type      | Description                                             |
-| --------- | --------- | ------------------------------------------------------- |
-| symbols   | list[str] | List of security codes, for example: `['AAPL', 'BABA']` |
+| Parameter | Type      | Description                                               |
+| --------- | --------- | --------------------------------------------------------- |
+| symbols   | list[str] | List of security symbols, for example: `['AAPL', 'BABA']` |
 
 **Example**
 
