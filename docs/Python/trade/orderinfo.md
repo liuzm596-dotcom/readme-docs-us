@@ -493,8 +493,7 @@ Get a specific order by ID
       </td>
 
       <td>
-        <span style={{color:'#0099ff'}}>【Global accounts only】</span>  
-        Local order ID
+        Local order ID<span style={{color:'#969696'}}>Global accounts only</span>
       </td>
     </tr>
 
@@ -512,7 +511,8 @@ Get a specific order by ID
       </td>
 
       <td>
-        <span style={{color:'#0099ff'}}>【Global accounts only】</span> Return brief order data
+        Return brief order data  
+        <span style={{color:'#969696'}}>Global accounts only</span>
       </td>
     </tr>
 
