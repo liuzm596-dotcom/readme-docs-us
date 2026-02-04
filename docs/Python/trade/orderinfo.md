@@ -1083,7 +1083,7 @@ Retrieve a list of filled orders.
 
 Orders may be partially filled. In this case the order status may be `HELD`, `CANCELLED`, `EXPIRED`, or `REJECTED`.
 
-# CONTINUE HERE
+# CONTINUE
 
 **Parameters**
 
