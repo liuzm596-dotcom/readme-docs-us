@@ -248,7 +248,7 @@ print(len(positions))  # Number of position securities
 # First position contract
 position1 = positions[0]
 print(position1.contract.symbol)  # Contract symbol, e.g., AAPL, CL2303
-print(position1.contract.sec_type)  # Contract type, e.g., STK, FUT
+print(position1.contract.sec_type)  # Contract type, e.g., STK, OPT
 print(position1.contract.multiplier)  # Contract multiplier
 print(position1.average_cost)  # Position cost
 print(position1.quantity)  # Position quantity
@@ -285,7 +285,7 @@ Get account historical asset analysis
 | start_date  | str         | No       | Start date, format yyyy-MM-dd, e.g., '2022-01-01'. If not provided, uses 30 days before end_date                                                                                        |
 | end_date    | str         | No       | End date, format yyyy-MM-dd, e.g., '2022-02-01'. If not provided, uses current date                                                                                                     |
 | seg_type    | SegmentType | No       | Account segment type, options: SegmentType.SEC for securities; SegmentType.FUT for futures, can be imported from [tigeropen.common.consts.SegmentType](/docs/appendix-enum#segmenttype) |
-| currency    | Currency    | No       | Currency, including ALL/USD/HKD/CNH etc., can be imported from [tigeropen.common.consts.Currency](/docs/appendix-enum#currency)                                                         |
+| currency    | Currency    | No       | Currency, including ALL/USD etc., can be imported from [tigeropen.common.consts.Currency](/docs/appendix-enum#currency)                                                                 |
 | sub_account | str         | No       | Sub-account (for institutional accounts only), if provided, returns assets for this sub-account                                                                                         |
 
 **Returns**
@@ -356,10 +356,10 @@ Get available transfer funds under the corresponding Segment of the account (app
 
 **Parameters**
 
-| Parameter    | Type | Required | Description                       |
-| ------------ | ---- | -------- | --------------------------------- |
-| from_segment | str  | Yes      | Transfer from segment, FUT or SEC |
-| currency     | str  | No       | Transfer currency, USD or HKD     |
+| Parameter    | Type | Required | Description                |
+| ------------ | ---- | -------- | -------------------------- |
+| from_segment | str  | Yes      | Transfer from segment, SEC |
+| currency     | str  | No       | Transfer currency, USD     |
 
 **Returns**
 
@@ -369,8 +369,8 @@ Get available transfer funds under the corresponding Segment of the account (app
 
 | Name         | Type   | Description                                   |
 | ------------ | ------ | --------------------------------------------- |
-| from_segment | string | Transfer from segment, FUT or SEC             |
-| currency     | string | Transfer currency, USD or HKD                 |
+| from_segment | string | Transfer from segment, SEC                    |
+| currency     | string | Transfer currency, USD                        |
 | amount       | float  | Available funds, unit: corresponding currency |
 
 **Example**
@@ -383,7 +383,7 @@ client_config = TigerOpenClientConfig(props_path='/path/to/your/properties/file/
 
 trade_client = TradeClient(client_config)
 
-available = trade_client.get_segment_fund_available(from_segment='SEC', currency='HKD')
+available = trade_client.get_segment_fund_available(from_segment='SEC', currency='USD')
 print(available)
 
 # Get amount
@@ -393,127 +393,7 @@ print(available[0].amount)
 **Return Example**
 
 ```
-[SegmentFundAvailableItem({'from_segment': 'SEC', 'currency': 'HKD', 'amount': 718859.79})]
-```
-
-<br />
-
-## transfer_segment_fund Internal Account Fund Transfer
-
-`TradeClient.transfer_segment_fund(from_segment=None, to_segment=None, amount=None, currency=None)`
-
-**Description**
-
-Transfer funds between different Segments of the account, such as from Securities Segment to Futures Segment (applicable to prime or paper trading accounts)
-
-**Parameters**
-
-| Parameter    | Type  | Required | Description                                                          |
-| ------------ | ----- | -------- | -------------------------------------------------------------------- |
-| from_segment | str   | Yes      | Transfer from segment, FUT or SEC                                    |
-| to_segment   | str   | Yes      | Transfer to segment, FUT or SEC, must be different from from_segment |
-| currency     | str   | Yes      | Transfer currency, USD or HKD                                        |
-| amount       | float | Yes      | Transfer amount, unit: corresponding currency                        |
-
-**Returns**
-
-`tigeropen.trade.domain.account.SegmentFundItem`
-
-**`SegmentFundItem` Description:**
-
-| Name         | Type  | Description                                                                  |
-| ------------ | ----- | ---------------------------------------------------------------------------- |
-| id           | int   | Transfer record ID                                                           |
-| from_segment | str   | Transfer from segment, FUT or SEC                                            |
-| to_segment   | str   | Transfer to segment, FUT or SEC                                              |
-| currency     | str   | Transfer currency, USD or HKD                                                |
-| amount       | float | Transfer amount, unit: corresponding currency                                |
-| status       | str   | Status (NEW/PROC/SUCC/FAIL/CANC)                                             |
-| status_desc  | str   | Status description (Submitted/Processing/Received/Transfer Failed/Cancelled) |
-| message      | str   | Failure message                                                              |
-| settled_at   | int   | Settlement timestamp                                                         |
-| updated_at   | int   | Update timestamp                                                             |
-| created_at   | int   | Creation timestamp                                                           |
-
-**Example**
-
-```python
-from tigeropen.trade.trade_client import TradeClient
-from tigeropen.common.consts import SecurityType, Currency, Market
-from tigeropen.tiger_open_config import TigerOpenClientConfig
-client_config = TigerOpenClientConfig(props_path='/path/to/your/properties/file/')
-
-trade_client = TradeClient(client_config)
-
-res = trade_client.transfer_segment_fund(from_segment='SEC', to_segment='FUT', amount=100, currency='USD')
-print(res)
-```
-
-**Return Example**
-
-```
-SegmentFundItem({'id': 30322815980011520, 'from_segment': 'SEC', 'to_segment': 'FUT', 'currency': 'USD',
- 'amount': 100.0, 'status': 'NEW', 'status_desc': 'Submitted', 'message': None, 'settled_at': None,
-  'updated_at': 1680243926131, 'created_at': 1680243926131})
-
-```
-
-<br />
-
-## cancel_segment_fund Cancel Internal Account Fund Transfer
-
-`TradeClient.cancel_segment_fund(id=None)`
-
-**Description**
-
-Cancel submitted fund transfer (applicable to prime or paper trading accounts)
-If the transfer has already succeeded, it cannot be cancelled. You can reverse transfer by swapping Segments.
-
-**Parameters**
-
-| Parameter | Type | Required | Description        |
-| --------- | ---- | -------- | ------------------ |
-| id        | int  | Yes      | Transfer record ID |
-
-**Returns**
-`tigeropen.trade.domain.account.SegmentFundItem`
-
-**`SegmentFundItem` Description:**
-
-| Name         | Type  | Description                                                                  |
-| ------------ | ----- | ---------------------------------------------------------------------------- |
-| id           | int   | Transfer record ID                                                           |
-| from_segment | str   | Transfer from segment, FUT or SEC                                            |
-| to_segment   | str   | Transfer to segment, FUT or SEC                                              |
-| currency     | str   | Transfer currency, USD or HKD                                                |
-| amount       | float | Transfer amount, unit: corresponding currency                                |
-| status       | str   | Status (NEW/PROC/SUCC/FAIL/CANC)                                             |
-| status_desc  | str   | Status description (Submitted/Processing/Received/Transfer Failed/Cancelled) |
-| message      | str   | Failure message                                                              |
-| settled_at   | int   | Settlement timestamp                                                         |
-| updated_at   | int   | Update timestamp                                                             |
-| created_at   | int   | Creation timestamp                                                           |
-
-**Example**
-
-```python
-from tigeropen.trade.trade_client import TradeClient
-from tigeropen.common.consts import SecurityType, Currency, Market
-from tigeropen.tiger_open_config import TigerOpenClientConfig
-client_config = TigerOpenClientConfig(props_path='/path/to/your/properties/file/')
-
-trade_client = TradeClient(client_config)
-
-res = trade_client.cancel_segment_fund(id='transfer request id')
-print(res)
-```
-
-**Return Example**
-
-```
-SegmentFundItem({'id': 30322815980011520, 'from_segment': 'SEC', 'to_segment': 'FUT', 'currency': 'USD',
- 'amount': 100.0, 'status': 'CANC', 'message': None, 'settled_at': None, 'updated_at': 1680243926131, 'created_at': 1680243926131})
-
+[SegmentFundAvailableItem({'from_segment': 'SEC', 'currency': 'USD', 'amount': 718859.79})]
 ```
 
 <br />
