@@ -7,7 +7,7 @@ link:
 metadata:
   robots: index
 ---
-Latest traded priceMarket identifier: US or HKList of stock symbols to subscribe toSecurity type: STK (stock)Timestamp of the depth data## Subscribe to Stock Quotes
+Market identifier: US or HKList of stock symbols to subscribe toSecurity type: STK (stock)Timestamp of the depth data## Subscribe to Stock Quotes
 
 **Subscribe Method**
 
@@ -1423,18 +1423,18 @@ BigOrder Structure:
 
 OptionItem Structure:
 
-| Field           | Type  | Description                              |
-| --------------- | ----- | ---------------------------------------- |
-| symbol          | str   | Underlying stock or ETF symbol           |
-| expiry          | str   | Option expiration date, format: YYYYMMDD |
-| strike          | str   | Strike price                             |
-| right           | str   | Option type: CALL or PUT                 |
-| totalAmount     | float | Total turnover amount                    |
-| totalVolume     | float | Total traded volume                      |
-| totalOpenInt    | float | Open interest                            |
-| volumeToOpenInt | float | Ratio of volume to open interest         |
-| latestPrice     | float | Latest traded price                      |
-| updateTime      | int   | Timestamp of the indicator data update   |
+| Field           | Type  | Description                     |
+| --------------- | ----- | ------------------------------- |
+| symbol          | str   | Stock ETF underlying            |
+| expiry          | str   | Expiry date, format: yyyyMMdd   |
+| strike          | str   | Strike price                    |
+| right           | str   | CALL/PUT                        |
+| totalAmount     | float | Turnover                        |
+| totalVolume     | float | Volume                          |
+| totalOpenInt    | float | Open interest                   |
+| volumeToOpenInt | float | Volume/Open interest            |
+| latestPrice     | float | Latest price                    |
+| updateTime      | int   | Indicator data update timestamp |
 
 **Example**
 
@@ -1743,9 +1743,11 @@ push_client.unsubscribe_option_top("US", [OptionRankingIndicator.Amount])
 
 **Description**
 
-Query the list of currently subscribed symbols.
+Query the list of subscribed symbols
 
-This interface is asynchronous. To receive the query result, implement the following callback handler: `PushClient.query_subscribed_callback`
+This interface is asynchronous. To receive the query result, implement the following callback handler:
+
+`PushClient.query_subscribed_callback`
 
 **Parameters**
 
@@ -1760,14 +1762,14 @@ Callback Data Structure:
 | Field                      | Type | Description                                                                   |
 | -------------------------- | ---- | ----------------------------------------------------------------------------- |
 | limit                      | int  | Maximum allowed number of subscribed quote symbols (stocks, options, futures) |
-| used                       | int  | Number of subscribed quote symbols (stocks, options, futures)                 |
-| subscribedSymbols          | list | Subscribed quote symbols (stocks, options, futures)                           |
-| askBidLimit                | int  | Maximum limit for subscribed depth quote stocks                               |
-| askBidUsed                 | int  | Number of subscribed depth quote stocks                                       |
-| subscribedAskBidSymbols    | list | Subscribed depth quote stock symbols                                          |
-| tradeTickLimit             | int  | Maximum limit for subscribed tick-by-tick stocks                              |
-| tradeTickUsed              | int  | Number of subscribed tick-by-tick stocks                                      |
-| subscribedTradeTickSymbols | list | Subscribed tick-by-tick stock symbols                                         |
+| used                       | int  | Current number of subscribed quote symbols (stocks, options, futures)         |
+| subscribedSymbols          | list | List of subscribed quote symbols                                              |
+| askBidLimit                | int  | Maximum allowed number of subscribed depth‑quote (bid/ask) stocks             |
+| askBidUsed                 | int  | Current number of subscribed depth‑quote stocks                               |
+| subscribedAskBidSymbols    | list | List of subscribed depth‑quote stock symbols                                  |
+| tradeTickLimit             | int  | Maximum allowed number of subscribed tick‑by‑tick symbols                     |
+| tradeTickUsed              | int  | Current number of subscribed tick‑by‑tick symbols                             |
+| subscribedTradeTickSymbols | list | List of subscribed tick‑by‑tick symbols                                       |
 
 **Example**
 
