@@ -243,7 +243,11 @@ This interface supports flexible filtering by security type, market, symbol, tim
       </td>
 
       <td>
-        <span style={{color:'Tomato'}}>【Only supports Prime accounts】</span> Sorting and time range field: LATEST_CREATED/LATEST_STATUS_UPDATED; Default: LATEST_CREATED
+        <span style={{color:'Tomato'}}>【Prime accounts only】</span> Sorting rule and time reference. Supported values:  
+        `LATEST_CREATED`
+        `LATEST_STATUS_UPDATED`
+
+        Default: `LATEST_CREATED`
       </td>
     </tr>
 
