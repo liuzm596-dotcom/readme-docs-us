@@ -844,7 +844,7 @@ TickData Structure:
 
 | Field     | Type         | Description                              |
 | --------- | ------------ | ---------------------------------------- |
-| symbol    | str          | Stock symbol                             |
+| symbol    | str          | Stock or futures symbol                  |
 | source    | str          | Security type: STK (stock)               |
 | timestamp | int          | Timestamp of the tick data batch         |
 | ticks     | `list[Tick]` | Collection of tick‑by‑tick trade records |
