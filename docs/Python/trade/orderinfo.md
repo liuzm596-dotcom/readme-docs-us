@@ -35,7 +35,7 @@ This interface supports flexible filtering by security type, market, symbol, tim
 
 **Parameters**
 
-<Table>
+<Table align={["left","left","left","left"]}>
   <thead>
     <tr>
       <th>
@@ -107,7 +107,7 @@ This interface supports flexible filtering by security type, market, symbol, tim
       </td>
 
       <td>
-        Market identifier. Values from `tigeropen.common.consts.Market`.   
+        Market identifier. Values from `tigeropen.common.consts.Market`.  
         Default: `Market.ALL`
       </td>
     </tr>
@@ -144,8 +144,8 @@ This interface supports flexible filtering by security type, market, symbol, tim
       </td>
 
       <td>
-        Start time (inclusive).   
-        Millisecond timestamp or date string, e.g. `1653346000000`, `2019-01-01`, or `2019-01-01 12:00:00`.  
+        Start time (inclusive).  
+        Millisecond timestamp or date string, e.g. `1653346000000`, `2019-01-01`, or `2019-01-01 12:00:00`.
 
         When `sort_by=LATEST_STATUS_UPDATED`, this filters by order status update time
       </td>
@@ -165,8 +165,8 @@ This interface supports flexible filtering by security type, market, symbol, tim
       </td>
 
       <td>
-        End time (inclusive).   
-        Millisecond timestamp or date string, e.g. `1653346000000`, `2019-01-01`, or `2019-01-01 15:00:00`  
+        End time (inclusive).  
+        Millisecond timestamp or date string, e.g. `1653346000000`, `2019-01-01`, or `2019-01-01 15:00:00`
 
         When `sort_by=LATEST_STATUS_UPDATED`, this filters by order status update time)
       </td>
@@ -186,7 +186,7 @@ This interface supports flexible filtering by security type, market, symbol, tim
       </td>
 
       <td>
-        Number of orders to return per request.   
+        Number of orders to return per request.  
         Default: 100
         Maximum: 300
       </td>
@@ -206,7 +206,7 @@ This interface supports flexible filtering by security type, market, symbol, tim
       </td>
 
       <td>
-        <span style={{color:'#0099ff'}}>【Only supports Global accounts】</span> Whether to return brief order data
+        <span style={{color:'#0099ff'}}>【Global accounts only】</span> Whether to return brief order data
       </td>
     </tr>
 
@@ -224,7 +224,8 @@ This interface supports flexible filtering by security type, market, symbol, tim
       </td>
 
       <td>
-        <span style={{color:'#0099ff'}}>【Only supports Global accounts】</span> Order status. Can use enums from tigeropen.common.consts.OrderStatus
+        <span style={{color:'#0099ff'}}>【Global accounts only】</span> Filter by order status.   
+        Values from `tigeropen.common.consts.OrderStatus`
       </td>
     </tr>
 
