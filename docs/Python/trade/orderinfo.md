@@ -829,6 +829,11 @@ open_orders = trade_client.get_open_orders(sec_type=SecurityType.STK, market=Mar
 
 Same as get_orders
 
+```python
+```
+
+<br />
+
 ***
 
 ## get_cancelled_orders Get Cancelled Orders List
