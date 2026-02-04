@@ -493,7 +493,8 @@ Get a specific order by ID
       </td>
 
       <td>
-        Local order ID<span style={{color:'#969696'}}>Global accounts only</span>
+        Local order ID  
+        <span style={{color:'#969696'}}>Global accounts only</span>
       </td>
     </tr>
 
