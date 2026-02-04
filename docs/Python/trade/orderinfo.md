@@ -206,7 +206,8 @@ This interface supports flexible filtering by security type, market, symbol, tim
       </td>
 
       <td>
-        <span style={{color:'#0099ff'}}>【Global accounts only】</span> Whether to return brief order data
+        Whether to return brief order data  
+        <span style={{color:'#d3d3d3'}}>_Global accounts only_</span> 
       </td>
     </tr>
 
@@ -224,7 +225,7 @@ This interface supports flexible filtering by security type, market, symbol, tim
       </td>
 
       <td>
-        <span style={{color:'#0099ff'}}>【Global accounts only】</span> Filter by order status.   
+        <span style={{color:'#0099ff'}}>【Global accounts only】</span> Filter by order status.  
         Values from `tigeropen.common.consts.OrderStatus`
       </td>
     </tr>
@@ -266,7 +267,7 @@ This interface supports flexible filtering by security type, market, symbol, tim
 
       <td>
         Account segment.  
-        Examples:  
+        Examples:
 
         * SegmentType.SEC — securities
         * SegmentType.FUT — commodities
@@ -289,7 +290,7 @@ This interface supports flexible filtering by security type, market, symbol, tim
       </td>
 
       <td>
-        Pagination token. Pass an empty string on the first request, then pass the returned next_page_token to retrieve subsequent pages   
+        Pagination token. Pass an empty string on the first request, then pass the returned next_page_token to retrieve subsequent pages
       </td>
     </tr>
   </tbody>
@@ -299,7 +300,7 @@ This interface supports flexible filtering by security type, market, symbol, tim
 
 `list` or `OrdersResponse`
 
-> Note: If `page_token` is not provided, a list of `Order` objects is returned. If `page_token` is provided, an `OrdersResponse` object is returned:   
+> Note: If `page_token` is not provided, a list of `Order` objects is returned. If `page_token` is provided, an `OrdersResponse` object is returned:
 >
 > * OrdersResponse.result — field containing list of Order objects
 > * OrdersResponse.next_page_token — field containing token for the next page (if available)
@@ -418,7 +419,7 @@ Get a specific order by ID
 
 **Parameters**
 
-<Table>
+<Table align={["left","left","left","left"]}>
   <thead>
     <tr>
       <th>
@@ -490,7 +491,7 @@ Get a specific order by ID
       </td>
 
       <td>
-        <span style={{color:'#0099ff'}}>【Global accounts only】</span>   
+        <span style={{color:'#0099ff'}}>【Global accounts only】</span>  
         Local order ID
       </td>
     </tr>
