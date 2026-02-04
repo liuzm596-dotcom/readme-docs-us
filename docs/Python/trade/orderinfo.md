@@ -549,7 +549,7 @@ Retrieve detailed information for an order using its global/local order id.
 
 `Order` object
 
-For detailed field descriptions, see [Order Object](/docs/appendix-object-detail#order)
+For detailed field definitions, refer to [Order Object](/docs/appendix-object-detail#order)
 
 **Example**
 
