@@ -1064,14 +1064,25 @@ Same as get_orders
 
 ## get_filled_orders Get Filled Orders List
 
-`TradeClient.get_filled_orders(account=None, sec_type=None, market=Market.ALL, symbol=None, start_time=None,
-                          end_time=None, sort_by=None, seg_type=None, **kwargs)`
+```python
+TradeClient.get_filled_orders(
+    account=None,
+    sec_type=None,
+    market=Market.ALL,
+    symbol=None,
+    start_time=None,
+    end_time=None,
+    sort_by=None,
+    seg_type=None,
+    **kwargs
+)
+```
 
 **Description**
 
-Get list of filled orders
+Retrieve a list of filled orders.
 
-Orders may have partial fill status, in which case the order status might be HELD, CANCELLED, EXPIRED, or REJECTED.
+Orders may be partially filled. In this case the order status may be `HELD`, `CANCELLED`, `EXPIRED`, or `REJECTED`.
 
 **Parameters**
 
