@@ -16,14 +16,14 @@ metadata:
 Cancel a previously submitted order.
 Order cancellation, like order placement, is processed asynchronously. Calling this method confirms that the cancellation request has been successfully sent, but the final cancellation result will be handled asynchronously by the system.
 
-After submitting an order via `TradeClient.place_order`, the order may transition through several states depending on market and system conditions: 
+After submitting an order via `TradeClient.place_order`, the order may transition through several states depending on market and system conditions:
 
 * Orders that are fully filled or rejected cannot be canceled
 * Only orders in submitted or partially filled states are eligible for cancellation
 
 For details on possible order states, please refer to [TradeClient.get_order](/docs/orderinfo#get_orders).
 
-To cancel multiple orders, use`TradeClient.get_open_orders` to retrieve all pending orders, then submit cancellation requests individually. If an order has already been submitted for cancellation, do not resend the request. After issuing a cancellation request, wait briefly and re-query open orders to confirm the updated status. 
+To cancel multiple orders, use`TradeClient.get_open_orders` to retrieve all pending orders, then submit cancellation requests individually. If an order has already been submitted for cancellation, do not resend the request. After issuing a cancellation request, wait briefly and re-query open orders to confirm the updated status.
 
 **Parameters**
 
@@ -67,13 +67,13 @@ TradeClient.modify_order(
 
 **Description**
 
-Modify an existing, submitted order. 
+Modify an existing, submitted order.
 
 > **Note: Order type cannot be changed.** Only the fields listed below can be modified, and field availability depends on the original order type.
 
 **Parameters**
 
-<Table>
+<Table align={["left","left","left","left"]}>
   <thead>
     <tr>
       <th>
@@ -145,7 +145,7 @@ Modify an existing, submitted order.
       </td>
 
       <td>
-        Updated limit price.   
+        Updated limit price.  
         **Required when the order type is `LMT`, `STP_LMT`**
       </td>
     </tr>
@@ -164,7 +164,7 @@ Modify an existing, submitted order.
       </td>
 
       <td>
-        Auxiliary price:   
+        Auxiliary price:
 
         * Trigger price for stop-limit orders
         * Price difference for trailing-stop orders
@@ -187,7 +187,7 @@ Modify an existing, submitted order.
       </td>
 
       <td>
-        Stop price that triggers a trailing stop order. 
+        Stop price that triggers a trailing stop order.
         **Required when order_type is `TRAIL`**
       </td>
     </tr>
@@ -213,6 +213,24 @@ Modify an existing, submitted order.
 
     <tr>
       <td>
+        percent_offset
+      </td>
+
+      <td>
+        float
+      </td>
+
+      <td>
+        No
+      </td>
+
+      <td>
+        Percentage offset for order price calculation (if supported by the order type)
+      </td>
+    </tr>
+
+    <tr>
+      <td>
         time_in_force
       </td>
 
@@ -225,7 +243,7 @@ Modify an existing, submitted order.
       </td>
 
       <td>
-        Order validity period  
+        Order validity period
 
         * `DAY `— valid for the current trading day
         * `GTC `— good until canceled
