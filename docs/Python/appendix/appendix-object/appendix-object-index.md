@@ -1,5 +1,5 @@
 ---
-title: Object List
+title: Object List ✓
 deprecated: false
 hidden: false
 link:
@@ -19,11 +19,11 @@ metadata:
 
 **Prime/Paper Trading Account**
 
-| Object Name                                                       | Reference Path                                        | Description                                          |
-| ----------------------------------------------------------------- | ----------------------------------------------------- | ---------------------------------------------------- |
-| [PortfolioAccount](/docs/appendix-object-detail#portfolioaccount) | tigeropen.trade.domain.prime_account.PortfolioAccount | Account asset information                            |
-| [Segment](/docs/appendix-object-detail#segment)                   | tigeropen.trade.domain.prime_account.Segment          | Assets divided by trading varieties (futures/stocks) |
-| [CurrencyAsset](/docs/appendix-object-detail#currencyasset)       | tigeropen.trade.domain.prime_account.CurrencyAsset    | Cash asset information                               |
+| Object Name                                                       | Reference Path                                        | Description                                  |
+| ----------------------------------------------------------------- | ----------------------------------------------------- | -------------------------------------------- |
+| [PortfolioAccount](/docs/appendix-object-detail#portfolioaccount) | tigeropen.trade.domain.prime_account.PortfolioAccount | Account asset information                    |
+| [Segment](/docs/appendix-object-detail#segment)                   | tigeropen.trade.domain.prime_account.Segment          | Assets divided by trading varieties (stocks) |
+| [CurrencyAsset](/docs/appendix-object-detail#currencyasset)       | tigeropen.trade.domain.prime_account.CurrencyAsset    | Cash asset information                       |
 
 **Global Account**
 
@@ -31,19 +31,17 @@ metadata:
 | ----------------------------------------------------------------------- | ----------------------------------------------- | ------------------------------ |
 | [PortfolioAccount](/docs/appendix-object-detail#portfolioaccountglobal) | tigeropen.trade.domain.account.PortfolioAccount | Account asset information      |
 | [Account](/docs/appendix-object-detail#accountglobal)                   | tigeropen.trade.domain.account.Account          | Summarized account information |
-| [CommoditySegment](/docs/appendix-object-detail#commoditysegmentglobal) | tigeropen.trade.domain.account.CommoditySegment | Futures asset information      |
 | [SecuritySegment](/docs/appendix-object-detail#securitysegmentglobal)   | tigeropen.trade.domain.account.SecuritySegment  | Stock asset information        |
 | [MarketValue](/docs/appendix-object-detail#marketvalueglobal)           | tigeropen.trade.domain.account.MarketValue      | Market value object            |
 
 # Trading Classes
 
-| Object Name                                           | Reference Path                           | Description                              |
-| ----------------------------------------------------- | ---------------------------------------- | ---------------------------------------- |
-| [Position](/docs/appendix-object-detail#position)     | tigeropen.trade.domain.position.Position | Position object                          |
-| [Order](/docs/appendix-object-detail#order)           | tigeropen.trade.domain.order.Order       | Order object                             |
-| [OrderLeg](/docs/appendix-object-detail#orderleg)     | tigeropen.trade.domain.order.OrderLeg    | Additional order object                  |
-| [AlgoParams](/docs/appendix-object-detail#algoparams) | tigeropen.trade.domain.order.AlgoParams  | Algorithmic order (VWAP/TWAP) parameters |
-| [Contract](/docs/appendix-object-detail#contract)     | tigeropen.trade.domain.contract.Contract | Contract object                          |
+| Object Name                                       | Reference Path                           | Description             |
+| ------------------------------------------------- | ---------------------------------------- | ----------------------- |
+| [Position](/docs/appendix-object-detail#position) | tigeropen.trade.domain.position.Position | Position object         |
+| [Order](/docs/appendix-object-detail#order)       | tigeropen.trade.domain.order.Order       | Order object            |
+| [OrderLeg](/docs/appendix-object-detail#orderleg) | tigeropen.trade.domain.order.OrderLeg    | Additional order object |
+| [Contract](/docs/appendix-object-detail#contract) | tigeropen.trade.domain.contract.Contract | Contract object         |
 
 # Market Data Classes
 
