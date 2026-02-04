@@ -846,7 +846,6 @@ TradeClient.get_cancelled_orders(
   start_time=None,
   end_time=None,
   sort_by=None,
-  seg_type=None,
   **kwargs
 )
 ```
@@ -1083,6 +1082,8 @@ TradeClient.get_filled_orders(
 Retrieve a list of filled orders.
 
 Orders may be partially filled. In this case the order status may be `HELD`, `CANCELLED`, `EXPIRED`, or `REJECTED`.
+
+# CONTINUE HERE
 
 **Parameters**
 
