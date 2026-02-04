@@ -92,9 +92,9 @@ PortfolioAccount Object
 ├── update_timestamp: Update time, timestamp in milliseconds
 ├── segments: Account information by product category, a dict with security category as key, value is Segment object
 │   ├── 'S' represents Securities account, value is Segment object
-│   │    ├── currency: Currency, such as USD, HKD
+│   │    ├── currency: Currency, such as USD
 │   │    ├── capability: Account type, margin account: RegTMargin, cash account: Cash.
-│   │    ├── category: Trading product category C: (Commodities futures), S: (Securities stocks)
+│   │    ├── category: Trading product category S: (Securities stocks)
 │   │    ├── cash_balance: Cash amount.
 │   │    ├── cash_available_for_trade: Available funds, including cash and financing limit, used as reference for maximum trading purchasing power.
 │   │    ├── cash_available_for_withdrawal: Cash amount currently available for withdrawal from the account
@@ -114,13 +114,9 @@ PortfolioAccount Object
 │   │    ├── uncollected: Funds in transit
 │   │    ├── currency_assets: Account asset information by trading currency, a dict with currency as key
 │   │    │   ├── 'USD' represents US Dollar, value is CurrencyAsset object
-│   │    │   │   ├── currency: Current currency, common currencies include: USD-US Dollar, HKD-Hong Kong Dollar, SGD-Singapore Dollar, CNH-Renminbi
+│   │    │   │   ├── currency: Current currency, common currencies include: USD-US Dollar
 │   │    │   │   ├── cash_balance: Cash available for trading, plus locked cash portion (such as stocks purchased but not yet settled, and other situations that may have locked cash)
 │   │    │   │   ├── cash_available_for_trade: Cash amount currently available for trading in the account
-│   │    │   ├── 'HKD' represents Hong Kong Dollar, value is CurrencyAsset object
-│   │    └─  └── 'CNH' represents Renminbi, value is CurrencyAsset object
-│   └── 'C' represents Futures account, value is Segment object
-│   └── 'F' represents Fund account, value is Segment object
 
 
 
@@ -143,13 +139,6 @@ print(portfolio_account.segments['S'].buying_power)  # Securities account buying
 print(portfolio_account.segments['S'].cash_balance)  # Securities account cash value
 print(portfolio_account.segments['S'].unrealized_pl)   # Unrealized P&L
 print(portfolio_account.segments['S'].currency_assets['USD'].gross_position_value)  # Total securities value in USD
-print(portfolio_account.segments['S'].currency_assets['HKD'].gross_position_value)  # Total securities value in HKD
-print(portfolio_account.segments['S'].currency_assets['HKD'].cash_balance)  # Cash value in HKD
-
-print(portfolio_account.segments['C'].init_margin)  # Futures account initial margin
-print(portfolio_account.segments['C'].maintain_margin)  # Futures account maintenance margin
-print(portfolio_account.segments['C'].currency_assets['USD'].cash_balance)  # Futures account cash value in USD
-
 
 ```
 
@@ -185,57 +174,9 @@ print(portfolio_account.segments['C'].currency_assets['USD'].cash_balance)  # Fu
 					'currency': 'USD',
 					'cash_balance': 123844.77,
 					'cash_available_for_trade': 123792.77
-				}),
-				'HKD': CurrencyAsset({
-					'currency': 'HKD',
-					'cash_balance': -92554.07,
-					'cash_available_for_trade': -93664.15
-				}),
-				'CNH': CurrencyAsset({
-					'currency': 'CNH',
-					'cash_balance': 0.0,
-					'cash_available_for_trade': 0.0
-				})
-			}
-		}),
-		'C': Segment({
-			'currency': 'USD',
-			'capability': 'RegTMargin',
-			'category': 'C',
-			'cash_balance': 3483681.32,
-			'cash_available_for_trade': 3481701.32,
-			'cash_available_for_withdrawal': 3481701.32,
-			'gross_position_value': 1000000.0,
-			'equity_with_loan': 3481881.32,
-			'net_liquidation': 3483681.32,
-			'init_margin': 1980.0,
-			'maintain_margin': 1800.0,
-			'overnight_margin': 1800.0,
-			'unrealized_pl': 932722.41,
-			'realized_pl': -30.7,
-			'excess_liquidation': 3481881.32,
-			'overnight_liquidation': 3481881.32,
-			'buying_power': 0.0,
-			'leverage': 0.0,
-			'currency_assets': {
-				'USD': CurrencyAsset({
-					'currency': 'USD',
-					'cash_balance': 3483681.32,
-					'cash_available_for_trade': 3483681.32
-				}),
-				'HKD': CurrencyAsset({
-					'currency': 'HKD',
-					'cash_balance': 0.0,
-					'cash_available_for_trade': 0.0
-				}),
-				'CNH': CurrencyAsset({
-					'currency': 'CNH',
-					'cash_balance': 0.0,
-					'cash_available_for_trade': 0.0
 				})
 			}
 		})
-	}
 })
 
 ```
