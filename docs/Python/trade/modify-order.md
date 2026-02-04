@@ -13,19 +13,25 @@ metadata:
 
 **Description**
 
-Cancel a submitted order. Order cancellation, like order placement, is executed asynchronously. After calling this command, it indicates that the cancellation request was sent successfully, and the cancellation execution will be processed asynchronously.
+Cancel a previously submitted order.
+Order cancellation, like order placement, is processed asynchronously. Calling this method confirms that the cancellation request has been successfully sent, but the final cancellation result will be handled asynchronously by the system.
 
-After submitting an order using `TradeClient.place_order`, the submitted order will enter various states depending on different circumstances. Orders that have been filled or rejected by the system cannot be canceled. Only orders in submitted or partially filled states can be canceled. Please refer to the description of the [TradeClient.get_order](/docs/orderinfo#get_orders) method to understand the possible order states.
+After submitting an order via `TradeClient.place_order`, the order may transition through several states depending on market and system conditions: 
 
-For batch orders, you can use `TradeClient.get_open_orders` to get the list of pending orders and cancel them one by one. For orders that have already been requested for cancellation, do not repeat the request. After executing the cancellation command, wait for a period of time and check the pending orders again.
+* Orders that are fully filled or rejected cannot be canceled
+* Only orders in submitted or partially filled states are eligible for cancellation
+
+For details on possible order states, please refer to [TradeClient.get_order](/docs/orderinfo#get_orders).
+
+To cancel multiple orders, use`TradeClient.get_open_orders` to retrieve all pending orders, then submit cancellation requests individually. If an order has already been submitted for cancellation, do not resend the request. After issuing a cancellation request, wait briefly and re-query open orders to confirm the updated status. 
 
 **Parameters**
 
-| Parameter | Type | Required | Description                                                                                                                               |
-| --------- | ---- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| account   | str  | No       | Account ID, **if not provided, the default account from client_config will be used**                                                      |
-| id        | int  | Yes      | Global order ID, it is recommended to use the id field for cancel order operations. After place_order, you can obtain it through Order.id |
-| order_id  | int  | No       | Local order_id, can be obtained through Order.order_id                                                                                    |
+| Parameter | Type | Required | Description                                                                                                   |
+| --------- | ---- | -------- | ------------------------------------------------------------------------------------------------------------- |
+| account   | str  | No       | Account ID. If not provided, the default account from `client_config` is used                                 |
+| id        | int  | Yes      | Global order ID. Recommended for order cancellation. Obtain this value from `Order.id` after placing an order |
+| order_id  | int  | No       | Local order ID. Obtain this value from `Order.order_id`                                                       |
 
 **Example**
 
@@ -44,13 +50,26 @@ trade_client.cancel_order(id=26731241425469440)
 
 ## modify_order Modify Order
 
-`TradeClient.modify_order(order, quantity=None, limit_price=None, aux_price=None,  
-                     trail_stop_price=None, trailing_percent=None, percent_offset=None,
-                     time_in_force=None, outside_rth=None, **kwargs)`
+```python
+TradeClient.modify_order(
+    order,
+    quantity=None,
+    limit_price=None,
+    aux_price=None,
+    trail_stop_price=None,
+    trailing_percent=None,
+    percent_offset=None,
+    time_in_force=None,
+    outside_rth=None,
+    **kwargs
+)
+```
 
 **Description**
 
-Modify a submitted order. Order type modification is not supported. See the table below for specific modifiable fields.
+Modify an existing, submitted order. 
+
+> **Note: Order type cannot be changed.** Only the fields listed below can be modified, and field availability depends on the original order type.
 
 **Parameters**
 
