@@ -465,7 +465,7 @@ Retrieve detailed information for an order using its global/local order id.
       </td>
 
       <td>
-        Account ID. If not provided, uses the default account from client_config
+        Account ID. If not provided, the default account from `client_config` is used
       </td>
     </tr>
 
@@ -520,7 +520,7 @@ Retrieve detailed information for an order using its global/local order id.
       </td>
 
       <td>
-        Return brief order data  
+        Whether to return brief order data  
         <span style={{color:'#969696'}}>Global accounts only</span>
       </td>
     </tr>
@@ -539,7 +539,7 @@ Retrieve detailed information for an order using its global/local order id.
       </td>
 
       <td>
-        Whether to display list of tigeropen.trade.domain.order.Charge
+        Whether to include the list of order charges (`tigeropen.trade.domain.order.Charge`)
       </td>
     </tr>
   </tbody>
