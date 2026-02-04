@@ -1,5 +1,5 @@
 ---
-title: Query Account Information - EC in progress
+title: Query Account Information ✔
 deprecated: false
 hidden: false
 link:
