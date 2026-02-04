@@ -583,12 +583,29 @@ Order({'account': '111111', 'id': 31059079170361344, 'order_id': 948, 'parent_id
 
 ## get_open_orders Get Pending Orders List
 
-`TradeClient.get_open_orders(account=None, sec_type=None, market=Market.ALL, symbol=None, start_time=None,
-                        end_time=None, parent_id=None, sort_by=None, seg_type=None, **kwargs)`
+```python
+TradeClient.get_open_orders(
+    account=None,
+    sec_type=None,
+    market=Market.ALL,
+    symbol=None,
+    start_time=None,
+    end_time=None,
+    parent_id=None,
+    sort_by=None,
+    seg_type=None,
+    **kwargs
+)
+```
 
 **Description**
 
-Get list of pending orders, may include partially filled orders where the unfilled portion remains pending.
+Retrieve a list of pending orders.
+
+Pending orders include: 
+
+* Orders that are submitted but not yet filled
+* Orders that are partially filled, where the remaining quantity is still open
 
 **Parameters**
 
