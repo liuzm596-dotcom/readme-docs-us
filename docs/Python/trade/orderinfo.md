@@ -207,7 +207,7 @@ This interface supports flexible filtering by security type, market, symbol, tim
 
       <td>
         Whether to return brief order data  
-        <span style={{color:'#969696'}}>*Global accounts only*</span>
+        <span style={{color:'#969696'}}>Global accounts only</span>
       </td>
     </tr>
 
@@ -225,8 +225,9 @@ This interface supports flexible filtering by security type, market, symbol, tim
       </td>
 
       <td>
-        <span style={{color:'#0099ff'}}>【Global accounts only】</span> Filter by order status.  
-        Values from `tigeropen.common.consts.OrderStatus`
+        Filter by order status.  
+        Values from `tigeropen.common.consts.OrderStatus`  
+        <span style={{color:'#969696'}}>Global accounts only</span>
       </td>
     </tr>
 
@@ -244,11 +245,12 @@ This interface supports flexible filtering by security type, market, symbol, tim
       </td>
 
       <td>
-        <span style={{color:'Tomato'}}>【Prime accounts only】</span> Sorting rule and time reference. Supported values:  
+        Sorting rule and time reference. Supported values:  
         `LATEST_CREATED`
         `LATEST_STATUS_UPDATED`
 
-        Default: `LATEST_CREATED`
+        Default: `LATEST_CREATED`  
+        <span style={{color:'#969696'}}>Prime accounts only</span>
       </td>
     </tr>
 
