@@ -408,17 +408,17 @@ Get position information for the account
 
 **Parameters**
 
-| Parameter    | Type         | Required | Description                                                                                                                                           |
-| ------------ | ------------ | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| account      | str          | No       | Account ID, **if not specified, uses the default account in client_config**                                                                           |
-| sec_type     | SecurityType | No       | Security type, including STK/OPT/FUT etc., default STK, can be imported from [tigeropen.common.consts.SecurityType](/docs/appendix-enum#securitytype) |
-| currency     | Currency     | No       | Currency, including ALL/USD/HKD/CNH etc., default ALL, can be imported from [tigeropen.common.consts.Currency](/docs/appendix-enum#currency)          |
-| market       | Market       | No       | Market, including ALL/US/HK/CN etc., default ALL, can be imported from [tigeropen.common.consts.Market](/docs/appendix-enum#market)                   |
-| symbol       | str          | No       | Security symbol                                                                                                                                       |
-| sub_accounts | `list[str]`  | No       | Sub-account list                                                                                                                                      |
-| expiry       | str          | No       | Expiration date (for options). Format 'yyyyMMdd', e.g., '220121'                                                                                      |
-| strike       | float        | No       | Strike price (for options). e.g., 100.5                                                                                                               |
-| put_call     | str          | No       | Put or Call (for options). 'PUT' or 'CALL'                                                                                                            |
+| Parameter    | Type         | Required | Description                                                                                                                                  |
+| ------------ | ------------ | -------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| account      | str          | No       | Account ID, **if not specified, uses the default account in client_config**                                                                  |
+| sec_type     | SecurityType | No       | Security type, including STK/OPT, default STK, can be imported from [tigeropen.common.consts.SecurityType](/docs/appendix-enum#securitytype) |
+| currency     | Currency     | No       | Currency, including ALL/USD, default ALL, can be imported from [tigeropen.common.consts.Currency](/docs/appendix-enum#currency)              |
+| market       | Market       | No       | Market, including ALL/US, default ALL, can be imported from [tigeropen.common.consts.Market](/docs/appendix-enum#market)                     |
+| symbol       | str          | No       | Security symbol                                                                                                                              |
+| sub_accounts | `list[str]`  | No       | Sub-account list                                                                                                                             |
+| expiry       | str          | No       | Expiration date (for options). Format 'yyyyMMdd', e.g., '220121'                                                                             |
+| strike       | float        | No       | Strike price (for options). e.g., 100.5                                                                                                      |
+| put_call     | str          | No       | Put or Call (for options). 'PUT' or 'CALL'                                                                                                   |
 
 **Returns**
 
@@ -463,7 +463,7 @@ print(len(positions))  # Number of position instruments
 # First position contract
 position1 = positions[0]
 print(position1.contract.symbol)  # Contract symbol, e.g., AAPL, CL2303
-print(position1.contract.sec_type)  # Contract type, e.g., STK, FUT
+print(position1.contract.sec_type)  # Contract type, e.g., STK, OPT
 print(position1.contract.multiplier)  # Contract multiplier
 print(position1.average_cost)  # Position cost
 print(position1.quantity)  # Position quantity
