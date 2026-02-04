@@ -7,7 +7,7 @@ link:
 metadata:
   robots: index
 ---
-Market identifier: US or HKList of stock symbols to subscribe toSecurity type: STK (stock)Timestamp of the depth data## Subscribe to Stock Quotes
+Latest traded priceMarket identifier: US or HKList of stock symbols to subscribe toSecurity type: STK (stock)Timestamp of the depth data## Subscribe to Stock Quotes
 
 **Subscribe Method**
 
@@ -1423,18 +1423,18 @@ BigOrder Structure:
 
 OptionItem Structure:
 
-| Field           | Type  | Description                     |
-| --------------- | ----- | ------------------------------- |
-| symbol          | str   | Stock ETF underlying            |
-| expiry          | str   | Expiry date, format: yyyyMMdd   |
-| strike          | str   | Strike price                    |
-| right           | str   | CALL/PUT                        |
-| totalAmount     | float | Turnover                        |
-| totalVolume     | float | Volume                          |
-| totalOpenInt    | float | Open interest                   |
-| volumeToOpenInt | float | Volume/Open interest            |
-| latestPrice     | float | Latest price                    |
-| updateTime      | int   | Indicator data update timestamp |
+| Field           | Type  | Description                              |
+| --------------- | ----- | ---------------------------------------- |
+| symbol          | str   | Underlying stock or ETF symbol           |
+| expiry          | str   | Option expiration date, format: YYYYMMDD |
+| strike          | str   | Strike price                             |
+| right           | str   | Option type: CALL or PUT                 |
+| totalAmount     | float | Total turnover amount                    |
+| totalVolume     | float | Total traded volume                      |
+| totalOpenInt    | float | Open interest                            |
+| volumeToOpenInt | float | Ratio of volume to open interest         |
+| latestPrice     | float | Latest traded price                      |
+| updateTime      | int   | Timestamp of the indicator data update   |
 
 **Example**
 
