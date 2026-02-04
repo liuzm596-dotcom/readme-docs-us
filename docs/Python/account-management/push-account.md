@@ -343,15 +343,6 @@ timestamp: 1758165280758
 timeInForce: "DAY"
 ```
 
-Futures order push example
-
-```
-{"id":"28875370355884032","account":"12345","symbol":"CL","identifier":"CL2312","multiplier":1000,"action":"BUY",
-"market":"US","currency":"USD","segment":"C","secType":"FUT","orderType":"LMT","isLong":true,"totalQuantity":"1",
-"filledQuantity":"1","avgFillPrice":77.76,"limitPrice":77.76,"status":"FILLED","outsideRth":true,"name":"WTI Crude Oil 2312",
-"source":"android","commissionAndFee":4.0,"openTime":"1669200792000","timestamp":"1669200782221"}
-```
-
 ## Order Execution Details Subscription and Cancellation
 
 **Subscription Method**
