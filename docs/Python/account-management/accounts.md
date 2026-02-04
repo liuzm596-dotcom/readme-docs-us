@@ -193,17 +193,17 @@ Get account position information
 
 **Parameters**
 
-| Parameter    | Type         | Required | Description                                                                                                                                           |
-| ------------ | ------------ | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| account      | str          | No       | Account ID, **if not specified, use the default account from client_config**                                                                          |
-| sec_type     | SecurityType | No       | Security type, including STK/OPT/FUT etc., default STK, can be imported from [tigeropen.common.consts.SecurityType](/docs/appendix-enum#securitytype) |
-| currency     | Currency     | No       | Currency, including ALL/USD/HKD/CNH etc., default ALL, can be imported from [tigeropen.common.consts.Currency](/docs/appendix-enum#currency)          |
-| market       | Market       | No       | Market, including ALL/US/HK/CN etc., default ALL, can be imported from [tigeropen.common.consts.Market](/docs/appendix-enum#market)                   |
-| symbol       | str          | No       | Security symbol                                                                                                                                       |
-| sub_accounts | `list[str]`  | No       | Sub-account list                                                                                                                                      |
-| expiry       | str          | No       | Expiry date (for options). Format 'yyyyMMdd', e.g., '220121'                                                                                          |
-| strike       | float        | No       | Strike price (for options). e.g., 100.5                                                                                                               |
-| put_call     | str          | No       | Put or call (for options). 'PUT' or 'CALL'                                                                                                            |
+| Parameter    | Type         | Required | Description                                                                                                                                  |
+| ------------ | ------------ | -------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| account      | str          | No       | Account ID, **if not specified, use the default account from client_config**                                                                 |
+| sec_type     | SecurityType | No       | Security type, including STK/OPT, default STK, can be imported from [tigeropen.common.consts.SecurityType](/docs/appendix-enum#securitytype) |
+| currency     | Currency     | No       | Currency, including ALL/USD., default ALL, can be imported from [tigeropen.common.consts.Currency](/docs/appendix-enum#currency)             |
+| market       | Market       | No       | Market, including ALL/US etc., default ALL, can be imported from [tigeropen.common.consts.Market](/docs/appendix-enum#market)                |
+| symbol       | str          | No       | Security symbol                                                                                                                              |
+| sub_accounts | `list[str]`  | No       | Sub-account list                                                                                                                             |
+| expiry       | str          | No       | Expiry date (for options). Format 'yyyyMMdd', e.g., '220121'                                                                                 |
+| strike       | float        | No       | Strike price (for options). e.g., 100.5                                                                                                      |
+| put_call     | str          | No       | Put or call (for options). 'PUT' or 'CALL'                                                                                                   |
 
 **Returns**
 
