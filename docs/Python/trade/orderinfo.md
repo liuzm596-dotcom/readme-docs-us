@@ -1042,7 +1042,7 @@ The response may also include partially filled orders in which the remaining unf
 
 `list`
 
-Each element in the list is an Order object. For detailed field descriptions, see [Order Object](/docs/appendix-object-detail#order)
+Returns a list of order objects. For detailed field descriptions, see [Order Object](/docs/appendix-object-detail#order)
 
 **Example**
 
