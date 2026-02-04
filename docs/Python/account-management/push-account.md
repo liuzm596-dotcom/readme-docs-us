@@ -418,7 +418,6 @@ orderId: 29995438111111111
 account: "1111111"
 symbol: "XYZ"
 identifier: "XYZ"
-multiplier: 5000
 action: "BUY"
 market: "US"
 currency: "USD"
