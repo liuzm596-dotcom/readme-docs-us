@@ -35,20 +35,246 @@ This interface supports flexible filtering by security type, market, symbol, tim
 
 **Parameters**
 
-| Parameter Name | Type              | Required | Description                                                                                                                                                                                                                                              |
-| -------------- | ----------------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| account        | str               | No       | Account ID. If not provided, uses the default account from client_config                                                                                                                                                                                 |
-| sec_type       | SecurityType      | No       | Security type. Can use constants from tigeropen.common.consts.SecurityType                                                                                                                                                                               |
-| market         | Market            | No       | Market. Can use constants from tigeropen.common.consts.Market                                                                                                                                                                                            |
-| symbol         | str               | No       | Security symbol                                                                                                                                                                                                                                          |
-| start_time     | str or int        | No       | Start time (closed interval). Millisecond timestamp or date string, e.g. 1643346000000 or '2019-01-01' or '2019-01-01 12:00:00'. (When sort_by=LATEST_STATUS_UPDATED, filters by order status update time)                                               |
-| end_time       | str or int        | No       | End time (open interval). Millisecond timestamp or date string, e.g. 1653346000000 or '2019-11-01' or '2019-11-01 15:00:00'. (When sort_by=LATEST_STATUS_UPDATED, filters by order status update time)                                                   |
-| limit          | int               | No       | Number of orders to retrieve per request. Default: 100, Maximum: 300                                                                                                                                                                                     |
-| is_brief       | bool              | No       | <span style={{color:'#0099ff'}}>【Only supports Global accounts】</span> Whether to return brief order data                                                                                                                                                |
-| status         | list[OrderStatus] | No       | <span style={{color:'#0099ff'}}>【Only supports Global accounts】</span> Order status. Can use enums from tigeropen.common.consts.OrderStatus                                                                                                              |
-| sort_by        | OrderSortBy       | No       | <span style={{color:'Tomato'}}>【Only supports Prime accounts】</span> Sorting and time range field: LATEST_CREATED/LATEST_STATUS_UPDATED; Default: LATEST_CREATED                                                                                         |
-| seg_type       | SegmentType       | No       | Account segment. Available: SegmentType.SEC for securities; SegmentType.FUT for commodities. Can import from `tigeropen.common.consts.SegmentType`                                                                                                       |
-| page_token     | str               | No       | Page token. Note: If this field is set (pass empty string initially, then pass the next_page_token value from response), the return structure changes - instead of returning order list, returns OrdersResponse object with result and page_token fields |
+<Table>
+  <thead>
+    <tr>
+      <th>
+        Parameter Name
+      </th>
+
+      <th>
+        Type
+      </th>
+
+      <th>
+        Required
+      </th>
+
+      <th>
+        Description
+      </th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr>
+      <td>
+        account
+      </td>
+
+      <td>
+        str
+      </td>
+
+      <td>
+        No
+      </td>
+
+      <td>
+        Account ID. If not provided, the default account from `client_config` is used
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        sec_type
+      </td>
+
+      <td>
+        SecurityType
+      </td>
+
+      <td>
+        No
+      </td>
+
+      <td>
+        Security type. Values from `tigeropen.common.consts.SecurityType`
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        market
+      </td>
+
+      <td>
+        Market
+      </td>
+
+      <td>
+        No
+      </td>
+
+      <td>
+        Market identifier. Values from `tigeropen.common.consts.Market`.   
+        Default: `Market.ALL`
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        symbol
+      </td>
+
+      <td>
+        str
+      </td>
+
+      <td>
+        No
+      </td>
+
+      <td>
+        Security symbol
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        start_time
+      </td>
+
+      <td>
+        str or int
+      </td>
+
+      <td>
+        No
+      </td>
+
+      <td>
+        Start time (closed interval). Millisecond timestamp or date string, e.g. 1643346000000 or '2019-01-01' or '2019-01-01 12:00:00'. (When sort_by=LATEST_STATUS_UPDATED, filters by order status update time)
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        end_time
+      </td>
+
+      <td>
+        str or int
+      </td>
+
+      <td>
+        No
+      </td>
+
+      <td>
+        End time (open interval). Millisecond timestamp or date string, e.g. 1653346000000 or '2019-11-01' or '2019-11-01 15:00:00'. (When sort_by=LATEST_STATUS_UPDATED, filters by order status update time)
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        limit
+      </td>
+
+      <td>
+        int
+      </td>
+
+      <td>
+        No
+      </td>
+
+      <td>
+        Number of orders to retrieve per request. Default: 100, Maximum: 300
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        is_brief
+      </td>
+
+      <td>
+        bool
+      </td>
+
+      <td>
+        No
+      </td>
+
+      <td>
+        <span style={{color:'#0099ff'}}>【Only supports Global accounts】</span> Whether to return brief order data
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        status
+      </td>
+
+      <td>
+        list[OrderStatus]
+      </td>
+
+      <td>
+        No
+      </td>
+
+      <td>
+        <span style={{color:'#0099ff'}}>【Only supports Global accounts】</span> Order status. Can use enums from tigeropen.common.consts.OrderStatus
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        sort_by
+      </td>
+
+      <td>
+        OrderSortBy
+      </td>
+
+      <td>
+        No
+      </td>
+
+      <td>
+        <span style={{color:'Tomato'}}>【Only supports Prime accounts】</span> Sorting and time range field: LATEST_CREATED/LATEST_STATUS_UPDATED; Default: LATEST_CREATED
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        seg_type
+      </td>
+
+      <td>
+        SegmentType
+      </td>
+
+      <td>
+        No
+      </td>
+
+      <td>
+        Account segment. Available: SegmentType.SEC for securities; SegmentType.FUT for commodities. Can import from `tigeropen.common.consts.SegmentType`
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        page_token
+      </td>
+
+      <td>
+        str
+      </td>
+
+      <td>
+        No
+      </td>
+
+      <td>
+        Page token. Note: If this field is set (pass empty string initially, then pass the next_page_token value from response), the return structure changes - instead of returning order list, returns OrdersResponse object with result and page_token fields
+      </td>
+    </tr>
+  </tbody>
+</Table>
 
 **Returns**
 
