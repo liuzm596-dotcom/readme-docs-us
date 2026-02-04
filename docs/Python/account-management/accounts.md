@@ -571,10 +571,10 @@ Get transferable funds under the corresponding Segment of the account (applicabl
 
 **Parameters**
 
-| Parameter    | Type | Required | Description                       |
-| ------------ | ---- | -------- | --------------------------------- |
-| from_segment | str  | Yes      | Transfer from segment, FUT or SEC |
-| currency     | str  | No       | Transfer currency, USD or HKD     |
+| Parameter    | Type | Required | Description                |
+| ------------ | ---- | -------- | -------------------------- |
+| from_segment | str  | Yes      | Transfer from segment, SEC |
+| currency     | str  | No       | Transfer currency, USD     |
 
 **Returns**
 
@@ -584,8 +584,8 @@ Get transferable funds under the corresponding Segment of the account (applicabl
 
 | Name         | Type   | Description                                      |
 | ------------ | ------ | ------------------------------------------------ |
-| from_segment | string | Transfer from segment, FUT or SEC                |
-| currency     | string | Transfer currency, USD or HKD                    |
+| from_segment | string | Transfer from segment, SEC                       |
+| currency     | string | Transfer currency, USD                           |
 | amount       | float  | Transferable funds, unit: corresponding currency |
 
 **Example**
@@ -598,7 +598,7 @@ client_config = TigerOpenClientConfig(props_path='/path/to/your/properties/file/
 
 trade_client = TradeClient(client_config)
 
-available = trade_client.get_segment_fund_available(from_segment='SEC', currency='HKD')
+available = trade_client.get_segment_fund_available(from_segment='SEC', currency='USD')
 print(available)
 
 # Get amount
@@ -608,7 +608,7 @@ print(available[0].amount)
 **Return Example**
 
 ```
-[SegmentFundAvailableItem({'from_segment': 'SEC', 'currency': 'HKD', 'amount': 718859.79})]
+[SegmentFundAvailableItem({'from_segment': 'SEC', 'currency': 'USD', 'amount': 718859.79})]
 ```
 
 <br />
