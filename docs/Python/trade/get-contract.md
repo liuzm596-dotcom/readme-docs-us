@@ -346,34 +346,23 @@ client_config = TigerOpenClientConfig(props_path='/path/to/your/properties/file/
 
 trade_client = TradeClient(client_config)
 
-contracts = trade_client.get_derivative_contracts('00700', SecurityType.WAR, '20220929')
-print(contracts[0].to_str())
+contracts = trade_client.get_derivative_contracts('AAPL', SecurityType.OPT, '20260206')
+print(contracts)
 ```
 
 **Response Example:**
 
 ```json
 {
-    "symbol": "29298",
-    "name": "BPTENCT@EC2509B.C",
-    "exchange": "SEHK",
-    "market": "HK",
-    "sec_type": "WAR",
-    "currency": "HKD",
-    "expiry": "20250925",
-    "strike": "500.5",
-    "multiplier": 10000.0,
-    "right": "CALL"
-}, {
-    "symbol": "29290",
-    "name": "CTTENCT@EC2509A.C",
-    "exchange": "SEHK",
-    "market": "HK",
-    "sec_type": "WAR",
-    "currency": "HKD",
-    "expiry": "20250925",
-    "strike": "500.5",
-    "multiplier": 10000.0,
+    "symbol": "AAPL",
+    "name": "'AAPL  260206C00110000'",
+    "exchange": "SMART",
+    "market": "US",
+    "sec_type": "OPT",
+    "currency": "USD",
+    "expiry": "20260206",
+    "strike": "110.0",
+    "multiplier": 100.0,
     "right": "CALL"
 }
 ```
