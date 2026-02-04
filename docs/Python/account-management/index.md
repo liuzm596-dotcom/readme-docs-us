@@ -1,5 +1,5 @@
 ---
-title: Account Management
+title: Account Management ✓
 deprecated: false
 hidden: false
 metadata:
