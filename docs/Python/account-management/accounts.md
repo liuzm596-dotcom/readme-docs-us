@@ -27,12 +27,12 @@ A list of `AccountProfile` (tigeropen.trade.domain.profile.AccountProfile) objec
 
 Each object has the following attributes:
 
-| Parameter    | Type                                                                             | Description                                                                                                                                                                   |
-| ------------ | -------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| account      | Prime account: 50129912, Global: U5755619, Simulation account: 20191221901212121 | Trading funding account, where prime accounts are 5-10 digit numbers, simulation accounts are 17 digit numbers, global accounts start with letter U                           |
-| capability   | RegTMargin                                                                       | Account type (CASH: Cash account, RegTMargin: Reg T Margin account, PMGRN: Portfolio margin)                                                                                  |
-| status       | Funded                                                                           | Account status, most scenarios return Funded status. Status includes: Funded (funded), Open (opened), Pending (pending opening), Rejected (opening rejected), Closed (closed) |
-| account_type | STANDARD                                                                         | Account category: GLOBAL (Global account), STANDARD (Prime account), PAPER (Paper Trading account)                                                                            |
+| Parameter    | Type                                                       | Description                                                                                                                                                                   |
+| ------------ | ---------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| account      | Prime account: 50129912,  Paper account: 20191221901212121 | Trading funding account, where prime accounts are 5-10 digit numbers, paper accounts are 17 digit numbers                                                                     |
+| capability   | RegTMargin                                                 | Account type (CASH: Cash account, RegTMargin: Reg T Margin account)                                                                                                           |
+| status       | Funded                                                     | Account status, most scenarios return Funded status. Status includes: Funded (funded), Open (opened), Pending (pending opening), Rejected (opening rejected), Closed (closed) |
+| account_type | STANDARD                                                   | Account category: STANDARD (Prime account), PAPER (Paper Trading account)                                                                                                     |
 
 **Example**
 
