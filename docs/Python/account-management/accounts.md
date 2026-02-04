@@ -494,14 +494,14 @@ Get historical asset analysis for the account
 
 **Parameters**
 
-| Parameter   | Type        | Required | Description                                                                                                                                                                             |
-| ----------- | ----------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| account     | str         | No       | Account ID, if not specified, uses the default account in client_config                                                                                                                 |
-| start_date  | str         | No       | Start date, format yyyy-MM-dd, e.g., '2022-01-01'. If not provided, uses end_date minus 30 days                                                                                         |
-| end_date    | str         | No       | End date, format yyyy-MM-dd, e.g., '2022-02-01'. If not provided, uses current date                                                                                                     |
-| seg_type    | SegmentType | No       | Account segment type, options: SegmentType.SEC for securities; SegmentType.FUT for futures, can be imported from [tigeropen.common.consts.SegmentType](/docs/appendix-enum#segmenttype) |
-| currency    | Currency    | No       | Currency, including ALL/USD/HKD/CNH etc., can be imported from [tigeropen.common.consts.Currency](/docs/appendix-enum#currency)                                                         |
-| sub_account | str         | No       | Sub-account (for institutional accounts only), if provided, returns assets for this sub-account                                                                                         |
+| Parameter   | Type        | Required | Description                                                                                                                                                |
+| ----------- | ----------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| account     | str         | No       | Account ID, if not specified, uses the default account in client_config                                                                                    |
+| start_date  | str         | No       | Start date, format yyyy-MM-dd, e.g., '2022-01-01'. If not provided, uses end_date minus 30 days                                                            |
+| end_date    | str         | No       | End date, format yyyy-MM-dd, e.g., '2022-02-01'. If not provided, uses current date                                                                        |
+| seg_type    | SegmentType | No       | Account segment type, options: SegmentType.SEC for securities; can be imported from [tigeropen.common.consts.SegmentType](/docs/appendix-enum#segmenttype) |
+| currency    | Currency    | No       | Currency, including ALL/USD, can be imported from [tigeropen.common.consts.Currency](/docs/appendix-enum#currency)                                         |
+| sub_account | str         | No       | Sub-account (for institutional accounts only), if provided, returns assets for this sub-account                                                            |
 
 **Returns**
 
