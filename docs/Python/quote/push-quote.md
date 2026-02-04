@@ -590,7 +590,7 @@ push_client.disconnect()
 
 The `TradeTick` object is structured as follows:
 
-<Table>
+<Table align={["left","left","left"]}>
   <thead>
     <tr>
       <th>
@@ -1180,10 +1180,10 @@ Supported Markets & Indicators
 
 **Parameters**
 
-| Parameter  | Type                                                  | Required | Description                                                                                                                                             |
-| ---------- | ----------------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| market     | str or Market enum                                    | Yes      | Market identifier (e.g., US, HK)                                                                                                                        |
-| indicators | `list[tigeropen.common.consts.StockRankingIndicator]` | No       | List of stock ranking indicators to subscribe to. If not specified, all supported indicators are subscribed. See StockRankingIndicator for enum values. |
+| Parameter  | Type                                                  | Required | Description                                                                                                                            |
+| ---------- | ----------------------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| market     | str or Market enum                                    | Yes      | Market identifier (e.g., US, HK)                                                                                                       |
+| indicators | `list[tigeropen.common.consts.StockRankingIndicator]` | No       | List of stock ranking indicators to subscribe to. If not specified, all supported indicators are subscribed. See below for enum values |
 
 The following indicator values are supported:
 
