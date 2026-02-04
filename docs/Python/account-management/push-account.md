@@ -1,5 +1,5 @@
 ---
-title: Account Change Push Notifications
+title: Account Change Push Notifications ✔
 deprecated: false
 hidden: false
 link:
