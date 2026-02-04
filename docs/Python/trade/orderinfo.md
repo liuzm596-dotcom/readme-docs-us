@@ -304,7 +304,7 @@ This interface supports flexible filtering by security type, market, symbol, tim
 > * OrdersResponse.result — field containing list of Order objects
 > * OrdersResponse.next_page_token — field containing token for the next page (if available)
 
-Each element in the list is an Order object (tigeropen.trade.domain.order.Order). For detailed field descriptions, see [Order Object](/docs/appendix-object-detail#order)
+Each element in the result is an `Order` object (`tigeropen.trade.domain.order.Order`). For detailed field descriptions, see [Order Object](/docs/appendix-object-detail#order)
 
 **Example**
 
