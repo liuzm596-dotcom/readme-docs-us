@@ -1743,9 +1743,9 @@ push_client.unsubscribe_option_top("US", [OptionRankingIndicator.Amount])
 
 **Description**
 
-Query the list of subscribed symbols
+Query the list of currently subscribed symbols.
 
-This interface returns asynchronously. You need to use `PushClient.query_subscribed_callback` to respond to the return result.
+This interface is asynchronous. To receive the query result, implement the following callback handler: `PushClient.query_subscribed_callback`
 
 **Parameters**
 
@@ -1753,21 +1753,21 @@ None
 
 **Callback Data**
 
-Need to use `PushClient.query_subscribed_callback` to respond to the return result
+The callback returns a summary of subscription limits and currently subscribed symbols across different data types.
 
-The callback data structure is as follows:
+Callback Data Structure:
 
-| Field                      | Type | Description                                                           |
-| -------------------------- | ---- | --------------------------------------------------------------------- |
-| limit                      | int  | Maximum limit for subscribed quote symbols (stocks, options, futures) |
-| used                       | int  | Number of subscribed quote symbols (stocks, options, futures)         |
-| subscribedSymbols          | list | Subscribed quote symbols (stocks, options, futures)                   |
-| askBidLimit                | int  | Maximum limit for subscribed depth quote stocks                       |
-| askBidUsed                 | int  | Number of subscribed depth quote stocks                               |
-| subscribedAskBidSymbols    | list | Subscribed depth quote stock symbols                                  |
-| tradeTickLimit             | int  | Maximum limit for subscribed tick-by-tick stocks                      |
-| tradeTickUsed              | int  | Number of subscribed tick-by-tick stocks                              |
-| subscribedTradeTickSymbols | list | Subscribed tick-by-tick stock symbols                                 |
+| Field                      | Type | Description                                                                   |
+| -------------------------- | ---- | ----------------------------------------------------------------------------- |
+| limit                      | int  | Maximum allowed number of subscribed quote symbols (stocks, options, futures) |
+| used                       | int  | Number of subscribed quote symbols (stocks, options, futures)                 |
+| subscribedSymbols          | list | Subscribed quote symbols (stocks, options, futures)                           |
+| askBidLimit                | int  | Maximum limit for subscribed depth quote stocks                               |
+| askBidUsed                 | int  | Number of subscribed depth quote stocks                                       |
+| subscribedAskBidSymbols    | list | Subscribed depth quote stock symbols                                          |
+| tradeTickLimit             | int  | Maximum limit for subscribed tick-by-tick stocks                              |
+| tradeTickUsed              | int  | Number of subscribed tick-by-tick stocks                                      |
+| subscribedTradeTickSymbols | list | Subscribed tick-by-tick stock symbols                                         |
 
 **Example**
 
