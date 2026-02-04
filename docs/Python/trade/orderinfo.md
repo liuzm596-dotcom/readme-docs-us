@@ -265,7 +265,13 @@ This interface supports flexible filtering by security type, market, symbol, tim
       </td>
 
       <td>
-        Account segment. Available: SegmentType.SEC for securities; SegmentType.FUT for commodities. Can import from `tigeropen.common.consts.SegmentType`
+        Account segment.  
+        Examples:  
+
+        * SegmentType.SEC — securities
+        * SegmentType.FUT — commodities
+
+        Values from `tigeropen.common.consts.SegmentType`
       </td>
     </tr>
 
@@ -283,7 +289,7 @@ This interface supports flexible filtering by security type, market, symbol, tim
       </td>
 
       <td>
-        Page token. Note: If this field is set (pass empty string initially, then pass the next_page_token value from response), the return structure changes - instead of returning order list, returns OrdersResponse object with result and page_token fields
+        Pagination token. Pass an empty string on the first request, then pass the returned next_page_token to retrieve subsequent pages   
       </td>
     </tr>
   </tbody>
@@ -293,7 +299,10 @@ This interface supports flexible filtering by security type, market, symbol, tim
 
 `list` or `OrdersResponse`
 
-If page_token is not None in the request, returns OrdersResponse object (OrdersResponse.result field contains order list, OrdersResponse.next_page_token contains next page token). Otherwise returns order list.
+> Note: If `page_token` is not provided, a list of `Order` objects is returned. If `page_token` is provided, an `OrdersResponse` object is returned:   
+>
+> * OrdersResponse.result — field containing list of Order objects
+> * OrdersResponse.next_page_token — field containing token for the next page (if available)
 
 Each element in the list is an Order object (tigeropen.trade.domain.order.Order). For detailed field descriptions, see [Order Object](/docs/appendix-object-detail#order)
 
