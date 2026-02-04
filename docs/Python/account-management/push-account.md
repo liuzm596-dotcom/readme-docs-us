@@ -318,12 +318,12 @@ Stock order push example
 ```
 id: 40536123722044416
 account: "12345"
-symbol: "01810"
-identifier: "01810"
+symbol: "XYZ"
+identifier: "XYZ"
 multiplier: 1
 action: "SELL"
-market: "HK"
-currency: "HKD"
+market: "US"
+currency: "USD"
 segType: "S"
 secType: "STK"
 orderType: "LMT"
@@ -336,7 +336,7 @@ cancelStatus: "NONE"
 outsideRth: true
 canModify: true
 canCancel: true
-name: "XIAOMI-W"
+name: "XYZ"
 source: "OpenApi"
 openTime: 1758165280000
 timestamp: 1758165280758
@@ -390,25 +390,25 @@ pushClient.unsubscribe_transaction()
 
 You need to use `PushClient.transaction_changed` to respond to return results. Data type is tigeropen.push.pb.OrderTransactionData_pb2.OrderTransactionData. Field meanings in return results can be referenced against [get_transactions](/docs/orderinfo#/get_transactions) [Transaction](/docs/appendix-object-detail#transaction).
 
-| Field          | Type  | Description                                                                                                              |
-| -------------- | ----- | ------------------------------------------------------------------------------------------------------------------------ |
-| id             | int   | Order execution ID                                                                                                       |
-| orderId        | int   | Order number                                                                                                             |
-| account        | str   | Fund account number                                                                                                      |
-| symbol         | str   | Position symbol code, e.g., 'AAPL', '00700', 'ES', 'CN'                                                                  |
-| identifier     | str   | Symbol identifier. For stocks, identifier is the same as symbol. For futures, it includes contract month, e.g., 'CN2201' |
-| multiplier     | int   | Quantity per lot (options, futures specific)                                                                             |
-| action         | str   | Buy/sell direction. BUY for buy, SELL for sell                                                                           |
-| market         | str   | Market. US, HK                                                                                                           |
-| currency       | str   | Currency. USD for US Dollar, HKD for Hong Kong Dollar                                                                    |
-| segType        | str   | Classification by trading instrument. S for stocks, C for futures                                                        |
-| secType        | str   | Trading instrument, security type. STK for stocks, FUT for futures                                                       |
-| filledPrice    | float | Price                                                                                                                    |
-| filledQuantity | int   | Filled quantity                                                                                                          |
-| createTime     | int   | Create time                                                                                                              |
-| updateTime     | int   | Update time                                                                                                              |
-| transactTime   | int   | Transaction time                                                                                                         |
-| timestamp      | int   | Timestamp                                                                                                                |
+| Field          | Type  | Description                                                     |
+| -------------- | ----- | --------------------------------------------------------------- |
+| id             | int   | Order execution ID                                              |
+| orderId        | int   | Order number                                                    |
+| account        | str   | Fund account number                                             |
+| symbol         | str   | Position symbol code, e.g., 'AAPL'                              |
+| identifier     | str   | Symbol identifier. For stocks, identifier is the same as symbol |
+| multiplier     | int   | Quantity per lot (options specific)                             |
+| action         | str   | Buy/sell direction. BUY for buy, SELL for sell                  |
+| market         | str   | Market. US                                                      |
+| currency       | str   | Currency. USD for US Dollar                                     |
+| segType        | str   | Classification by trading instrument. S for stocks              |
+| secType        | str   | Trading instrument, security type. STK for stocks               |
+| filledPrice    | float | Price                                                           |
+| filledQuantity | int   | Filled quantity                                                 |
+| createTime     | int   | Create time                                                     |
+| updateTime     | int   | Update time                                                     |
+| transactTime   | int   | Transaction time                                                |
+| timestamp      | int   | Timestamp                                                       |
 
 **Callback Data Example**
 
@@ -416,14 +416,14 @@ You need to use `PushClient.transaction_changed` to respond to return results. D
 id: 2999543887211111111
 orderId: 29995438111111111
 account: "1111111"
-symbol: "ZC"
-identifier: "ZC2305"
+symbol: "XYZ"
+identifier: "XYZ"
 multiplier: 5000
 action: "BUY"
 market: "US"
 currency: "USD"
-segType: "C"
-secType: "FUT"
+segType: "S"
+secType: "SEC"
 filledPrice: 6.385
 filledQuantity: 1
 createTime: 1677746237303
