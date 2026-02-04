@@ -144,7 +144,10 @@ This interface supports flexible filtering by security type, market, symbol, tim
       </td>
 
       <td>
-        Start time (closed interval). Millisecond timestamp or date string, e.g. 1643346000000 or '2019-01-01' or '2019-01-01 12:00:00'. (When sort_by=LATEST_STATUS_UPDATED, filters by order status update time)
+        Start time (inclusive).   
+        Millisecond timestamp or date string, e.g. `1653346000000`, `2019-01-01`, or `2019-01-01 12:00:00`.  
+
+        When `sort_by=LATEST_STATUS_UPDATED`, this filters by order status update time
       </td>
     </tr>
 
@@ -162,7 +165,10 @@ This interface supports flexible filtering by security type, market, symbol, tim
       </td>
 
       <td>
-        End time (open interval). Millisecond timestamp or date string, e.g. 1653346000000 or '2019-11-01' or '2019-11-01 15:00:00'. (When sort_by=LATEST_STATUS_UPDATED, filters by order status update time)
+        End time (inclusive).   
+        Millisecond timestamp or date string, e.g. `1653346000000`, `2019-01-01`, or `2019-01-01 15:00:00`  
+
+        When `sort_by=LATEST_STATUS_UPDATED`, this filters by order status update time)
       </td>
     </tr>
 
