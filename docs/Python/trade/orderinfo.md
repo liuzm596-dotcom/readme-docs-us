@@ -186,7 +186,9 @@ This interface supports flexible filtering by security type, market, symbol, tim
       </td>
 
       <td>
-        Number of orders to retrieve per request. Default: 100, Maximum: 300
+        Number of orders to return per request.   
+        Default: 100
+        Maximum: 300
       </td>
     </tr>
 
