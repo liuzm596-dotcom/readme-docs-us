@@ -11,12 +11,27 @@ metadata:
 
 ## get_orders Get Order List
 
-`TradeClient.get_orders(account=None, sec_type=None, market=Market.ALL, symbol=None, start_time=None, end_time=None,
-                   limit=100, is_brief=False, states=None, sort_by=None, seg_type=None, page_token=None)`
+```python
+TradeClient.get_orders(
+    account=None,
+    sec_type=None,
+    market=Market.ALL,
+    symbol=None,
+    start_time=None,
+    end_time=None,
+    limit=100,
+    is_brief=False,
+    status=None,
+    sort_by=None,
+    seg_type=None,
+    page_token=None
+)
+```
 
 **Description**
 
-Get account order records, including all order statuses and orders of various security types. Parameters can be passed for filtering.
+Retrieve account order records, including all order statuses and multiple security types.
+This interface supports flexible filtering by security type, market, symbol, time range, order status, and sorting rules. Results can be returned either as a simple list or as a paginated response.
 
 **Parameters**
 
