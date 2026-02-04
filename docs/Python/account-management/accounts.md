@@ -730,18 +730,18 @@ Get fund details
 
 **Parameters**
 
-| Parameter  | Type                                     | Required | Description                                                                                                                                                                                                                                                       |
-| ---------- | ---------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| seg_types  | `list[str]`                              | Yes      | Account segment types, options: SegmentType.SEC for securities; SegmentType.FUT for futures, can be imported from [tigeropen.common.consts.SegmentType](/docs/appendix-enum#segmenttype). Available values: 'SEC', 'FUT', 'FUND'                                  |
-| account    | str                                      | No       | Account ID, if not provided, uses default account. Only supports prime accounts                                                                                                                                                                                   |
-| fund_type  | int                                      | No       | Fund type, including: ALL (all), DEPOSIT_WITHDRAW (deposits/withdrawals), TRADE (trading), FEE (fees), FUNDS_TRANSFER (fund transfers), FOREX (currency exchange), CORPORATE_ACTION (corporate actions), ACTIVITY_AWARD (activities), OTHER (others). Default ALL |
-| currency   | Currency                                 | No       | Currency, including USD/HKD/CNH etc., can be imported from [tigeropen.common.consts.Currency](/docs/appendix-enum#currency)                                                                                                                                       |
-| start      | int                                      | No       | Starting sequence number, starts from 0. For example, if each page has limit 50, and the first two pages returned 100 records, then for the 3rd page, start should be 100, continuing from the 101st record                                                       |
-| limit      | int                                      | No       | Maximum number of records to return, default 50, maximum 100                                                                                                                                                                                                      |
-| start_date | str                                      | No       | Start date, format 'yyyy-MM-dd'                                                                                                                                                                                                                                   |
-| end_date   | str                                      | No       | End date, format 'yyyy-MM-dd'                                                                                                                                                                                                                                     |
-| secret_key | str                                      | No       | Institutional secret key (individual developers don't need to fill this)                                                                                                                                                                                          |
-| lang       | [Language](/docs/appendix-enum#language) | No       | Supported language, can use enumeration constants provided in tigeropen.common.consts.Language, such as Language.zh_CN, **default is Language.en_US**, see enumeration parameter section                                                                          |
+| Parameter  | Type                                     | Required | Description                                                                                                                                                                                                                            |
+| ---------- | ---------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| seg_types  | `list[str]`                              | Yes      | Account segment types, options: SegmentType.SEC for securities; can be imported from [tigeropen.common.consts.SegmentType](/docs/appendix-enum#segmenttype). Available values: 'SEC'                                                   |
+| account    | str                                      | No       | Account ID, if not provided, uses default account. Only supports prime accounts                                                                                                                                                        |
+| fund_type  | int                                      | No       | Fund type, including: ALL (all), DEPOSIT_WITHDRAW (deposits/withdrawals), TRADE (trading), FEE (fees), FUNDS_TRANSFER (fund transfers), CORPORATE_ACTION (corporate actions), ACTIVITY_AWARD (activities), OTHER (others). Default ALL |
+| currency   | Currency                                 | No       | Currency, including USD, can be imported from [tigeropen.common.consts.Currency](/docs/appendix-enum#currency)                                                                                                                         |
+| start      | int                                      | No       | Starting sequence number, starts from 0. For example, if each page has limit 50, and the first two pages returned 100 records, then for the 3rd page, start should be 100, continuing from the 101st record                            |
+| limit      | int                                      | No       | Maximum number of records to return, default 50, maximum 100                                                                                                                                                                           |
+| start_date | str                                      | No       | Start date, format 'yyyy-MM-dd'                                                                                                                                                                                                        |
+| end_date   | str                                      | No       | End date, format 'yyyy-MM-dd'                                                                                                                                                                                                          |
+| secret_key | str                                      | No       | Institutional secret key (individual developers don't need to fill this)                                                                                                                                                               |
+| lang       | [Language](/docs/appendix-enum#language) | No       | Supported language, can use enumeration constants provided in tigeropen.common.consts.Language, such as Language.zh_CN, **default is Language.en_US**, see enumeration parameter section                                               |
 
 **Returns**
 pandas.DataFrame with the following fields:
@@ -773,7 +773,7 @@ client_config = TigerOpenClientConfig(props_path='/path/to/your/properties/file/
 
 trade_client = TradeClient(client_config)
 result = trade_client.get_fund_details(
-	seg_types=[SegmentType.SEC, SegmentType.FUT],
+	seg_types=[SegmentType.SEC],
 	start= 0,
 	limit = 50,
 	start_date='2025-03-28',
@@ -790,7 +790,7 @@ start = 0
 limit = 50
 final_result = pd.DataFrame()
 while True:
-    res = trade_client.get_fund_details(seg_types=[SegmentType.SEC, SegmentType.FUT], start=start, limit=limit,start_date='2025-01-01', end_date='2025-05-01')
+    res = trade_client.get_fund_details(seg_types=[SegmentType.SEC], start=start, limit=limit,start_date='2025-01-01', end_date='2025-05-01')
     if res.empty:
         break
     start += limit
