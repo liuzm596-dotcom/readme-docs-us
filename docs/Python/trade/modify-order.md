@@ -73,16 +73,186 @@ Modify an existing, submitted order.
 
 **Parameters**
 
-| Parameter        | Type  | Required | Description                                                                                                                                          |
-| ---------------- | ----- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| order            | Order | Yes      | The Order object to be modified (tigeropen.trade.domain.order.Order)                                                                                 |
-| quantity         | int   | No       | Modified order quantity                                                                                                                              |
-| limit_price      | float | No       | Modified limit price, **required when order_type is LMT, STP, STP_LMT**                                                                              |
-| aux_price        | float | No       | For stop limit orders, represents trigger price; for trailing stop orders, represents price difference. **Required when order_type is STP, STP_LMT** |
-| trail_stop_price | float | No       | **Required when order_type is TRAIL**, the price that triggers the stop loss order                                                                   |
-| trailing_percent | float | No       | Trailing stop order percentage, **when order_type is TRAIL, aux_price and trailing_percent are mutually exclusive**                                  |
-| time_in_force    | str   | No       | Order validity period, can only be 'DAY' (valid for the day) or 'GTC' (valid until canceled), defaults to 'DAY'                                      |
-| outside_rth      | bool  | No       | Whether to allow pre-market and after-hours trading (US stocks only)                                                                                 |
+<Table>
+  <thead>
+    <tr>
+      <th>
+        Parameter
+      </th>
+
+      <th>
+        Type
+      </th>
+
+      <th>
+        Required
+      </th>
+
+      <th>
+        Description
+      </th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr>
+      <td>
+        order
+      </td>
+
+      <td>
+        Order
+      </td>
+
+      <td>
+        Yes
+      </td>
+
+      <td>
+        The Order object to be modified (`tigeropen.trade.domain.order.Order`)
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        quantity
+      </td>
+
+      <td>
+        int
+      </td>
+
+      <td>
+        No
+      </td>
+
+      <td>
+        Updated order quantity
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        limit_price
+      </td>
+
+      <td>
+        float
+      </td>
+
+      <td>
+        No
+      </td>
+
+      <td>
+        Updated limit price.   
+        **Required when the order type is `LMT`, `STP_LMT`**
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        aux_price
+      </td>
+
+      <td>
+        float
+      </td>
+
+      <td>
+        No
+      </td>
+
+      <td>
+        Auxiliary price:   
+
+        * Trigger price for stop-limit orders
+        * Price difference for trailing-stop orders
+
+        **Required when the order type is `LMT`, `STP_LMT`**
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        trail_stop_price
+      </td>
+
+      <td>
+        float
+      </td>
+
+      <td>
+        No
+      </td>
+
+      <td>
+        Stop price that triggers a trailing stop order. 
+        **Required when order_type is `TRAIL`**
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        trailing_percent
+      </td>
+
+      <td>
+        float
+      </td>
+
+      <td>
+        No
+      </td>
+
+      <td>
+        Trailing stop percentage. Used only for `TRAIL `orders.
+        **Mutually exclusive with aux_price**
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        time_in_force
+      </td>
+
+      <td>
+        str
+      </td>
+
+      <td>
+        No
+      </td>
+
+      <td>
+        Order validity period  
+
+        * `DAY `— valid for the current trading day
+        * `GTC `— good until canceled
+
+        Defaults to `DAY`
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        outside_rth
+      </td>
+
+      <td>
+        bool
+      </td>
+
+      <td>
+        No
+      </td>
+
+      <td>
+        Whether to allow pre‑market and after‑hours trading (US stocks only)
+      </td>
+    </tr>
+  </tbody>
+</Table>
 
 **Example**
 
