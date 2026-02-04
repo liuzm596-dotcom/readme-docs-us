@@ -71,11 +71,11 @@ Get asset information, applicable to prime/paper trading accounts
 
 **Parameters**
 
-| Parameter     | Type | Required | Description                                                                                                                |
-| ------------- | ---- | -------- | -------------------------------------------------------------------------------------------------------------------------- |
-| account       | str  | No       | Account ID, **if not specified, uses the default account in client_config**                                                |
-| base_currency | str  | No       | Currency                                                                                                                   |
-| consolidated  | bool | No       | Whether to display aggregated Segment asset metrics, only SEC and FUND category assets will be aggregated. Default is true |
+| Parameter     | Type | Required | Description                                                                                              |
+| ------------- | ---- | -------- | -------------------------------------------------------------------------------------------------------- |
+| account       | str  | No       | Account ID, **if not specified, uses the default account in client_config**                              |
+| base_currency | str  | No       | Currency                                                                                                 |
+| consolidated  | bool | No       | Whether to display aggregated Segment asset metrics, only SEC assets will be aggregated. Default is true |
 
 **Returns**
 
