@@ -807,7 +807,7 @@ Pending orders include:
 
 **Returns**
 
-`list`
+`list[Order]`
 
 Each element in the list is an `Order` object (`tigeropen.trade.domain.order.Order`). 
 
