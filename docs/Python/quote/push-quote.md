@@ -590,13 +590,96 @@ push_client.disconnect()
 
 The `TradeTick` object is structured as follows:
 
-| Field      | Type                  | Description                                                                                                                   |
-| ---------- | --------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| symbol     | str                   | Stock symbol                                                                                                                  |
-| secType    | str                   | Security type: STK (stock)                                                                                                    |
-| quoteLevel | str                   | Quote permission level where the data originates (US stocks only). `USQuoteBasic` provides less tick data than `USStockQuote` |
-| timestamp  | int                   | Timestamp of tick data batch                                                                                                  |
-| ticks      | `list[TradeTickItem]` | Collection of tick-by-tick trade records                                                                                      |
+<Table>
+  <thead>
+    <tr>
+      <th>
+        Field
+      </th>
+
+      <th>
+        Type
+      </th>
+
+      <th>
+        Description
+      </th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr>
+      <td>
+        symbol
+      </td>
+
+      <td>
+        str
+      </td>
+
+      <td>
+        Stock or futures symbol
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        secType
+      </td>
+
+      <td>
+        str
+      </td>
+
+      <td>
+        Security type: STK (stock) or FUT (futures)
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        quoteLevel
+      </td>
+
+      <td>
+        str
+      </td>
+
+      <td>
+        Quote permission level where the data originates (US stocks only). `USQuoteBasic` provides less tick data than `USStockQuote`  
+        Futures do not distinguish quote levels
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        timestamp
+      </td>
+
+      <td>
+        int
+      </td>
+
+      <td>
+        Timestamp of tick data batch
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        ticks
+      </td>
+
+      <td>
+        `list[TradeTickItem]`
+      </td>
+
+      <td>
+        Collection of tick-by-tick trade records
+      </td>
+    </tr>
+  </tbody>
+</Table>
 
 Each element in `ticks` represents an individual trade and has the following structure:
 
@@ -661,6 +744,8 @@ Each element in `ticks` represents an individual trade and has the following str
         * empty = unchanged
         * += price up
         * -= price down
+
+        (Not available for futures)
       </td>
     </tr>
 
@@ -836,12 +921,12 @@ Full tick‑by‑tick trade updates are returned as TickData objects:
 
 TickData Structure:
 
-| Field     | Type         | Description                              |
-| --------- | ------------ | ---------------------------------------- |
-| symbol    | str          | Stock or futures symbol                  |
-| source    | str          | Security type: STK (stock)               |
-| timestamp | int          | Timestamp of the tick data batch         |
-| ticks     | `list[Tick]` | Collection of tick‑by‑tick trade records |
+| Field     | Type         | Description                                 |
+| --------- | ------------ | ------------------------------------------- |
+| symbol    | str          | Stock or futures symbol                     |
+| source    | str          | Security type: STK (stock) or FUT (futures) |
+| timestamp | int          | Timestamp of the tick data batch            |
+| ticks     | `list[Tick]` | Collection of tick‑by‑tick trade records    |
 
 Each element in `ticks` has the following data structure:
 
@@ -906,6 +991,8 @@ Each element in `ticks` has the following data structure:
         * empty = unchanged
         * += price up
         * -= price down
+
+        (Not available for futures)
       </td>
     </tr>
 
