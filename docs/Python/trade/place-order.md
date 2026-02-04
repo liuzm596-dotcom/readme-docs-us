@@ -83,22 +83,6 @@ You can use utility functions from `tigeropen.common.util.order_utils`, such as 
 | secret_key        | str   | Trader key, for institutional users only                                                                                                                                                                                                                                                                                                 | Optional                                            | Optional                                            | Optional                                            | Optional                                            | Optional                                            |
 | user_mark         | str   | Order note information, cannot be modified after placing order, returns userMark information when querying orders                                                                                                                                                                                                                        | Optional                                            | Optional                                            | Optional                                            | Optional                                            | Optional                                            |
 
-* TWAP/VWAP Order Parameters
-
-> TWAP/VWAP orders only support US stock symbols and can only be placed during market hours, pre-market orders are not supported
-
-| Parameter      | Type       | Algorithm Parameter | Description                                                                               | TWAP                                                  | VWAP                                             |
-| -------------- | ---------- | ------------------- | ----------------------------------------------------------------------------------------- | ----------------------------------------------------- | ------------------------------------------------ |
-| order_type     | str        |                     | Order type, TWAP/VWAP                                                                     | <span style={{color: '#0099ff'}}>Required</span>      | <span style={{color: '#0099ff'}}>Required</span> |
-| account        | str        |                     | Trading account                                                                           | <span style={{color: '#0099ff'}}>Required</span>      | <span style={{color: '#0099ff'}}>Required</span> |
-| symbol         | str        |                     | Stock symbol e.g.: AAPL                                                                   | <span style={{color: '#0099ff'}}>Required</span>      | <span style={{color: '#0099ff'}}>Required</span> |
-| sec_type       | str        |                     | Only supports STK                                                                         | <span style={{color: '#0099ff'}}>Required</span>      | <span style={{color: '#0099ff'}}>Required</span> |
-| total_quantity | int        |                     | Order quantity                                                                            | <span style={{color: '#0099ff'}}>Required</span>      | <span style={{color: '#0099ff'}}>Required</span> |
-| algo_params    | AlgoParams |                     | Algorithm parameters, generated via `tigeropen.common.util.order_utils.algo_order_params` | Optional                                              | Optional                                         |
-| -              | int        | start_time          | Strategy start time (timestamp)                                                           | Optional                                              | Optional                                         |
-| -              | int        | end_time            | Strategy end time (timestamp)                                                             | Optional                                              | Optional                                         |
-| -              | float      | participation_rate  | Maximum participation rate (maximum proportion of daily average volume, 0.01-0.5)         | <span style={{color: 'Tomato'}}>Not applicable</span> | Optional                                         |
-
 **Return**
 
 Returns order ID if successful, throws exception if failed.
@@ -254,29 +238,7 @@ oid = trade_client.place_order(order)
 
 ***
 
-## Algorithmic Orders
-
-```python
-from tigeropen.common.util.contract_utils import stock_contract
-from tigeropen.common.util.order_utils import limit_order, limit_order_with_legs, order_leg, algo_order_params, \
-    algo_order
-from tigeropen.trade.trade_client import TradeClient
-from tigeropen.tiger_open_config import TigerOpenClientConfig
-client_config = TigerOpenClientConfig(props_path='/path/to/your/properties/file/')
-
-trade_client = TradeClient(client_config)
-    
-# Algorithmic orders
-contract = stock_contract(symbol='AAPL', currency='USD')
-# TWAP does not support participation_rate parameter
-params = algo_order_params(start_time='2022-01-19 23:00:00', end_time='2022-11-19 23:50:00', participation_rate=0.1)
-order = algo_order(account, contract, 'BUY', 1000, 'VWAP', algo_params=params, limit_price=100.0)
-oid = trade_client.place_order(order)
-```
-
-***
-
-## Extended/Full Session Order
+## Overnight/Full Session Order
 
 Only supports US stocks
 
@@ -295,7 +257,7 @@ contract = stock_contract(symbol='AAPL', currency='USD')
 # Generate order object
 order = limit_order(account=client_config.account, contract=contract, action='BUY', limit_price=120, quantity=1)
 
-# Extended hours trading
+# Overnight hours trading
 # order.trading_session_type = TradingSessionType.OVERNIGHT
 
 # Full session trading
