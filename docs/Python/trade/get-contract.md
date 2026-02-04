@@ -1,5 +1,5 @@
 ---
-title: Get Contracts - EC in progress
+title: Get Contracts ✓
 deprecated: false
 hidden: false
 link:
