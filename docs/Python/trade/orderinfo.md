@@ -207,7 +207,7 @@ This interface supports flexible filtering by security type, market, symbol, tim
 
       <td>
         Whether to return brief order data  
-        <span style={{color:'#d3d3d3'}}>_Global accounts only_</span> 
+        <span style={{color:'#969696'}}>*Global accounts only*</span>
       </td>
     </tr>
 
