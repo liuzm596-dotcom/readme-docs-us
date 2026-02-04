@@ -418,13 +418,120 @@ Get a specific order by ID
 
 **Parameters**
 
-| Parameter Name | Type | Required | Description                                                                                    |
-| -------------- | ---- | -------- | ---------------------------------------------------------------------------------------------- |
-| account        | str  | No       | Account ID. If not provided, uses the default account from client_config                       |
-| id             | int  | Yes      | Global order ID returned after order submission                                                |
-| order_id       | int  | No       | <span style={{color:'#0099ff'}}>【Only supports Global accounts】</span> Local order ID          |
-| is_brief       | bool | No       | <span style={{color:'#0099ff'}}>【Only supports Global accounts】</span> Return brief order data |
-| show_charges   | bool | No       | Whether to display list of tigeropen.trade.domain.order.Charge                                 |
+<Table>
+  <thead>
+    <tr>
+      <th>
+        Parameter Name
+      </th>
+
+      <th>
+        Type
+      </th>
+
+      <th>
+        Required
+      </th>
+
+      <th>
+        Description
+      </th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr>
+      <td>
+        account
+      </td>
+
+      <td>
+        str
+      </td>
+
+      <td>
+        No
+      </td>
+
+      <td>
+        Account ID. If not provided, uses the default account from client_config
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        id
+      </td>
+
+      <td>
+        int
+      </td>
+
+      <td>
+        Yes
+      </td>
+
+      <td>
+        Global order ID returned after order submission
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        order_id
+      </td>
+
+      <td>
+        int
+      </td>
+
+      <td>
+        No
+      </td>
+
+      <td>
+        <span style={{color:'#0099ff'}}>【Global accounts only】</span>   
+        Local order ID
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        is_brief
+      </td>
+
+      <td>
+        bool
+      </td>
+
+      <td>
+        No
+      </td>
+
+      <td>
+        <span style={{color:'#0099ff'}}>【Global accounts only】</span> Return brief order data
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        show_charges
+      </td>
+
+      <td>
+        bool
+      </td>
+
+      <td>
+        No
+      </td>
+
+      <td>
+        Whether to display list of tigeropen.trade.domain.order.Charge
+      </td>
+    </tr>
+  </tbody>
+</Table>
 
 **Returns**
 
