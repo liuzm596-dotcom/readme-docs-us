@@ -794,7 +794,12 @@ Pending orders include:
       </td>
 
       <td>
-        Account segment. Available: SegmentType.SEC for securities; SegmentType.FUT for commodities. Can import from tigeropen.common.consts.SegmentType
+        Account segment:  
+
+        * `SegmentType.SEC` — securities
+        * `SegmentType.FUT` — commodities
+
+        Values from `tigeropen.common.consts.SegmentType`
       </td>
     </tr>
   </tbody>
@@ -804,7 +809,9 @@ Pending orders include:
 
 `list`
 
-Each element in the list is an Order object (tigeropen.trade.domain.order.Order). For detailed field descriptions, see [Order Object](/docs/appendix-object-detail#order)
+Each element in the list is an `Order` object (`tigeropen.trade.domain.order.Order`). 
+
+For detailed field definitions, see [Order Object](/docs/appendix-object-detail#order)
 
 **Example**
 
