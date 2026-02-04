@@ -413,11 +413,19 @@ Order({'account': '1', 'id': 152239266327625728, 'order_id': 230, 'parent_id': 0
 
 ## get_order Get Specific Order
 
-`TradeClient.get_order(account=None, id=None, order_id=None, is_brief=False, show_charges=None)`
+```python
+TradeClient.get_order(
+    account=None,
+    id=None,
+    order_id=None,
+    is_brief=False,
+    show_charges=None
+)
+```
 
 **Description**
 
-Get a specific order by ID
+Retrieve detailed information for an order using its global/local order id.
 
 **Parameters**
 
