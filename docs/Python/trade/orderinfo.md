@@ -1007,7 +1007,7 @@ The response may also include partially filled orders in which the remaining unf
 
       <td>
         Sorting rule and time reference for start_time and end_time. Accepts values from `tigeropen.common.consts`  
-        Supported values include:  
+        Supported values include: 
         `LATEST_CREATED`
         `LATEST_STATUS_UPDATED`
       </td>
@@ -1027,7 +1027,12 @@ The response may also include partially filled orders in which the remaining unf
       </td>
 
       <td>
-        Account segment. Available: SegmentType.SEC for securities; SegmentType.FUT for commodities. Can import from tigeropen.common.consts.SegmentType
+        Account segment:
+
+        * `SegmentType.SEC` — securities
+        * `SegmentType.FUT` — commodities
+
+        Values from `tigeropen.common.consts.SegmentType`
       </td>
     </tr>
   </tbody>
