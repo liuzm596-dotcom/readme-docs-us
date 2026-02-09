@@ -238,7 +238,7 @@ oid = trade_client.place_order(order)
 
 ***
 
-## Overnight/Full Session Order
+## Overnight Order
 
 Only supports US stocks
 
@@ -257,11 +257,8 @@ contract = stock_contract(symbol='AAPL', currency='USD')
 # Generate order object
 order = limit_order(account=client_config.account, contract=contract, action='BUY', limit_price=120, quantity=1)
 
-# Overnight hours trading
-# order.trading_session_type = TradingSessionType.OVERNIGHT
-
-# Full session trading
-order.trading_session_type = TradingSessionType.FULL
+# Overnight trading
+order.trading_session_type = TradingSessionType.OVERNIGHT
 
 # Place order
 trade_client.place_order(order)
