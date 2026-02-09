@@ -9,11 +9,11 @@ metadata:
 ---
 ## Momentum Strategy
 
-**Note: This strategy is only provided as an example for using the API, such as querying market data, placing orders, etc. The strategy itself has not been verified and does not constitute investment advice.**
+**Note: This strategy is provided only as an example for using the API interface, such as querying market data, placing orders, etc. The strategy itself has not been verified and does not constitute investment advice.**
 
-The basic idea of this strategy is that **assets with high returns over a past period will continue their original trend and may achieve high returns in the future**. The stock pool used for stock selection is the Nasdaq-100 index constituents.
+The basic idea of this strategy is that "assets with high returns over a past period will continue their original trend and may achieve high returns in the future." The stock pool used for stock selection consists of Nasdaq-100 index constituent stocks.
 
-The specific implementation process is: run the strategy periodically, each time selecting several stocks with the highest gains during the period from the stock pool as target stocks to buy and hold for this rebalancing, and close positions for previously held stocks that were not selected.
+The specific implementation process is: run the strategy periodically, select several stocks with the highest gains during the period from the stock pool as target stocks for this rebalancing, buy and hold them, and close positions for previously held stocks that were not selected.
 
 The code is as follows:
 
