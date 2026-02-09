@@ -1,5 +1,5 @@
 ---
-title: Other Examples - EC
+title: Other Examples ✔
 deprecated: false
 hidden: false
 link:
