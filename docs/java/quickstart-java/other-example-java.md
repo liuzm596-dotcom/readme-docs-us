@@ -9,7 +9,7 @@ metadata:
 ---
 ## Other Examples
 
-### Option Calculation Tool
+### Option Calculation Tools
 
 The option calculation tool can be used for calculating option Greeks, predicting option prices, and calculating implied volatility. Related algorithms are based on the `jquantlib` library.
 
@@ -161,7 +161,7 @@ vega: 0.13035018339603335
 rho: 0.026470369092588868
 ```
 
-In addition to the examples provided in this user documentation, we also offer usage examples involving other features of the Open API for user reference. This part of the code has been updated to our GitHub repository:
+In addition to the examples provided in this user documentation, we also offer usage examples involving other features of the OpenAPI for user reference. This part of the code has been updated to our GitHub repository:
 
 [https://github.com/tigerfintech/openapi-java-sdk-demo](https://github.com/tigerfintech/openapi-java-sdk-demo)
 
