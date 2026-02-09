@@ -1,5 +1,5 @@
 ---
-title: Basic Function Examples
+title: Basic Function Examples - EC
 deprecated: false
 hidden: false
 link:
