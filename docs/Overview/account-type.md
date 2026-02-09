@@ -65,9 +65,15 @@ After successfully registering developer information, only fund accounts and pap
 
 <Image border={false} src="https://files.readme.io/0ef9972508e88942399dd46b82a3dfb5bcec04f1e394664b0b09f5f899d3a742-image.png" />
 
+**ADD TradeUP ver SS**
+
 **Developer Information Page:** Tiger ID, live account, paper account, license and other information need to be used in OpenAPI.
 
 <Image border={false} src="https://files.readme.io/8166a8bad849e2f00579a5dd4760ad9b693118038af2a8d61182e439783cdeff-image.png" />
+
+<Image border={false} src="https://files.readme.io/98d5cd2011319aef316b4e71b24a75fd64d7d437993fa4306c73e39162f510ae-image.png" />
+
+<br />
 
 **Note: You need to save the private key part shown in the image below locally and keep it safe to prevent leakage. If leakage is discovered, please update it in time. The private key will not be saved on the Tiger server, and users need to save it properly before refreshing the page. After the page is refreshed, the private key will automatically disappear. If the private key is not saved properly, you can use the `Regenerate` button to replace it.**
 
@@ -109,6 +115,10 @@ After the account is opened and funds are injected, you can log in to the Tiger 
 
 <Image border={false} src="https://files.readme.io/379dc193f321a071fc0b47b3a66d6df0ae4d2e762a71cae4e77194578934c666-image.png" />
 
+<Image border={false} src="https://files.readme.io/804ab2a44bf7e82a26f43c8dd0e8e51aba1323722a0b5d77908ef04d753939ab-image.png" />
+
+<br />
+
 **You can obtain public and private keys on the basic configuration page**
 
 * When enabling or regenerating public and private keys, you only need to click "Get Public and Private Keys" to automatically generate the key information.
@@ -117,6 +127,10 @@ After the account is opened and funds are injected, you can log in to the Tiger 
 **Note**: You need to save the private key part locally and keep it properly to prevent leakage. If leakage is discovered, please update it promptly. The private key will not be saved on Tiger's servers, and clients need to save or download it themselves. If clients accidentally lose or forget the private key, they can regenerate it.
 
 <Image border={false} src="https://files.readme.io/2f3f43c83695379d41b9b3259138a713ffbd8a56ab9095020aacd8b5233abf1e-image.png" />
+
+<Image border={false} src="https://files.readme.io/1b3809d88f9442b62a10f08de5f06d3e5eb234b2cc7437208fe45a4b5d3bf381-image.png" />
+
+<br />
 
 **Private Key Format Instructions:**
 
@@ -149,7 +163,15 @@ secret_key=fcfca571-71db-35c1-9352-9a557cc8258d
 
 <Image border={false} src="https://files.readme.io/e3af30ca1a707f11bada5d80caad9a06c6c11a2e2ffb643df8ed777281565256-image.png" />
 
+<Image border={false} src="https://files.readme.io/35d252b65993690e6cd3400722107b8fca4cd15dd275a5b93578759405518544-image.png" />
+
+<br />
+
 <Image border={false} src="https://files.readme.io/4eaf0df3b8a13a963b8e3ddc66735d38019b62bad5155dd76abda638df66c56d-image.png" />
+
+<Image border={false} src="https://files.readme.io/216d84ad6f36217d860319e71115d63c46cb9b16c9aa012a0c34f09959835263-image.png" />
+
+<br />
 
 **Special Note**
 
@@ -157,8 +179,18 @@ Each User ID corresponds to one Tiger ID, and each Tiger ID can establish one lo
 
 <Image border={false} src="https://files.readme.io/322e9a5e37b079c5c30eb59892b382e2bea774d4ce1aa822e88fdf8a1fcd1cc7-image.png" />
 
+<Image border={false} src="https://files.readme.io/a60bd7d8113554d93f161d328c86cd9e3d60790372673a5fccec3ee09c634cfb-image.png" />
+
+<br />
+
 The API request permissions corresponding to each User ID are subject to the permission settings in the manage user permissions. You can limit the user's view, trading, assets and other permissions for each account according to roles.
 
 <Image border={false} src="https://files.readme.io/cba3b01fe6547044bcdd1b33d5805684f163ff844577e5c059b2eb6743691a8d-image.png" />
 
+<Image border={false} src="https://files.readme.io/a940b68742ef5a8bb8d0917fdf25b9cd73ab990990f222e391b130029299eae3-image.png" />
+
 <Image border={false} src="https://files.readme.io/f0da490c9164f98befb7301ef22967bfb1e1ac621145b905a7edd1f2d1dc3dbc-image.png" />
+
+<Image border={false} src="https://files.readme.io/78d9451970a999d113ce068d31bf6b84e655ffdc1c55619af48a4c31ab402d6d-image.png" />
+
+<br />
