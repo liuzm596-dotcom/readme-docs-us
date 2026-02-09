@@ -42,11 +42,6 @@ Once approved, you can refer to the quick start documentation for integration. I
 
 ## Installing IDE
 
-We recommend using IntelliJ IDEA as your integrated development environment.
-
-Official download link:
-[https://www.jetbrains.com/idea/download/](https://www.jetbrains.com/idea/download/)
-
 ## For Retail users, Register through Personal Center
 
 Before using the API, please first open permissions. Individual users should visit the API official website to [register developer identity](https://developer.itigerup.com/profile).
