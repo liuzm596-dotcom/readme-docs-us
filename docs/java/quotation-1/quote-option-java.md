@@ -888,8 +888,6 @@ if (response.isSuccess()) {
 
 ***
 
-<a id="option_kline_request" />
-
 ## Get Option K-line Data
 
 **Corresponding Request Class: OptionKlineQueryV2Request**
@@ -1085,8 +1083,6 @@ if (response.isSuccess()) {
 ```
 
 ***
-
-<a id="option-indicator-calculation" />
 
 ## Option Indicator Calculation
 
