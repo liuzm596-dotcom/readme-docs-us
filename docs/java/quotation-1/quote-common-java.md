@@ -1,5 +1,5 @@
 ---
-title: General - EC
+title: General ✓
 deprecated: false
 hidden: false
 link:
