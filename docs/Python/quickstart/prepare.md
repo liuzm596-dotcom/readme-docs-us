@@ -74,6 +74,8 @@ To install:
 
 We recommend using <Anchor label="PyCharm" target="_blank" href="https://www.jetbrains.com/pycharm/download/">PyCharm</Anchor> as your integrated development environment (IDE).
 
+For detailed instructions, please refer to the Installing IDE section in the overview.
+
 ## Developer Registration Information
 
 In order to access OpenAPI, you will need to open and fund your TradeUP account, and then [apply for OpenAPI]() permissions.
