@@ -65,3 +65,5 @@ You can choose to clone or download the source code from the code repository and
 ## Installing IDE
 
 We recommend using [IntelliJ IDEA](https://www.jetbrains.com/idea/) as your integrated development environment.
+
+For detailed instructions, please refer to the Installing IDE section in the overview.
