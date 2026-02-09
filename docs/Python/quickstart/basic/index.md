@@ -11,7 +11,7 @@ link:
 metadata:
   robots: index
 ---
-## Retrieve Quotes
+## Querying Market Data
 
 The following is a sample implementation that calls TradeUP OpenAPI to actively query stock market data. The subsequent examples demonstrate how to call OpenAPI for trading and subscribing to market data.
 
@@ -61,11 +61,70 @@ print(stock_price)
 0  1547516984730   2593802  325.00  326.80  323.20  NORMAL 
 ```
 
+## Execute Trades
+
+Trading is another core functionality of OpenAPI. This sample implementation demonstrates how to place a market order for US stock Tiger Brokers (TIGR).
+
+```python Trade API Sample
+from tigeropen.common.consts import (Language,        # Language
+                                    Market,           # Market
+                                    BarPeriod,        # K-line period
+                                    QuoteRight)       # Dividend adjustment type
+from tigeropen.tiger_open_config import TigerOpenClientConfig
+from tigeropen.common.util.signature_utils import read_private_key
+from tigeropen.trade.trade_client import TradeClient
+
+client_config = TigerOpenClientConfig(props_path='/path/to/your/properties/file/')
+
+
+# Then pass in the configuration parameter object to initialize TradeClient
+trade_client = TradeClient(client_config)
+
+from tigeropen.common.consts import Market, SecurityType, Currency
+from tigeropen.common.util.contract_utils import stock_contract
+
+# To place an order, you need to first initialize a contract object. The contract object stores contract information, see contract object for details. For methods to create contract objects, please refer to the documentation Basic Operations - Trading - Get Contract section, example as follows:
+# Method 1: Directly construct contract object locally. For futures contract construction methods, please refer to the documentation Basic Operations - Trading - Get Contract section
+contract = stock_contract(symbol='TIGR', currency='USD')
+
+# Method 2: Online method to get Contract object, this method is only for stocks
+stock_contract = trade_client.get_contracts(symbol='SPY')[0]
+
+# The following are currently supported order type objects
+from tigeropen.common.util.order_utils import (market_order,        # Market order
+                                                limit_order,         # Limit order
+                                                stop_order,          # Stop order
+                                                stop_limit_order,    # Stop limit order
+                                                trail_order,         # Trailing stop order
+                                                order_leg)           # Attached order
+
+# Create order object, the order object stores account, target contract and other information needed for placing orders, see order object for details. Here we use limit order as an example
+stock_order = limit_order(account=client_config.account,            # Trading account, can use standard, global, or paper trading account
+                            contract = stock_contract,                # Contract object obtained in step 1
+                            action = 'BUY',
+                            quantity = 100,
+                          limit_price = 100 )
+
+# Submit order. Note: Before submitting the order, the order object's id is None, after successful submission, the order object's id will become the global order id
+trade_client.place_order(stock_order)
+
+print(stock_order)
+```
+
+```Text Trade API Sample Return
+Order({'account': '164644', 'id': 14275856193552384, 'order_id': None, 'parent_id': None, 'order_time': None, 'reason': None, 'trade_time': None, 'action': 'BUY', 'quantity': 100, 'filled': 0, 'avg_fill_price': 0, 'commission': None, 'realized_pnl': None, 'trail_stop_price': None, 'limit_price': 100, 'aux_price': None, 'trailing_percent': None, 'percent_offset': None, 'order_type': 'LMT', 'time_in_force': None, 'outside_rth': None, 'contract': SPY/STK/USD, 'status': 'NEW', 'remaining': 100})
+```
+
 ## Subscribe to Market Data
 
-OpenAPI also supports a subscription-push method to receive market data and other information. Below is a sample implementation for subscribing to Apple and AMD stock market data, outputting market snapshots to the console, canceling subscription after 30 seconds, and then disconnecting from the server.
+OpenAPI also supports a subscription-push method to receive market data and other information. Below is a sample implementation for subscribing to Apple and AMD stock market data, outputting market snapshots to the console, canceling subscription after 30 seconds, and then disconnecting from the server. 
 
-Note that subscription push-related requests are all processed asynchronously, so users must define custom callback functions and bind them to intermediate functions. When an event occurs, or when the latest information update is pushed by the server, the program will automatically call the user-defined callback function and pass in the data returned by the interface, and the user-defined callback function will process the data.
+The usage is shown in the following example.
+
+* **Asynchronous processing mechanism**: All subscription requests are processed asynchronously.
+* **Callback functions**: You need to customize callback functions and bind them to specified events.
+* **Push trigger**: When events are triggered or the server pushes the latest information, the system will automatically call your callback function and pass in the returned data.
+* **Data processing**: Please implement the required data processing logic in your custom callback function.
 
 ```python Subscription API Sample
 import time
@@ -170,56 +229,4 @@ if __name__ == "__main__":
     push_client.disconnect()
 ```
 
-## Execute Trades
-
-Trading is another core functionality of OpenAPI. This sample implementation demonstrates how to place a market order for US stock Tiger Brokers (TIGR).
-
-```python Trade API Sample
-from tigeropen.common.consts import (Language,        # Language
-                                    Market,           # Market
-                                    BarPeriod,        # K-line period
-                                    QuoteRight)       # Dividend adjustment type
-from tigeropen.tiger_open_config import TigerOpenClientConfig
-from tigeropen.common.util.signature_utils import read_private_key
-from tigeropen.trade.trade_client import TradeClient
-
-client_config = TigerOpenClientConfig(props_path='/path/to/your/properties/file/')
-
-
-# Then pass in the configuration parameter object to initialize TradeClient
-trade_client = TradeClient(client_config)
-
-from tigeropen.common.consts import Market, SecurityType, Currency
-from tigeropen.common.util.contract_utils import stock_contract
-
-# To place an order, you need to first initialize a contract object. The contract object stores contract information, see contract object for details. For methods to create contract objects, please refer to the documentation Basic Operations - Trading - Get Contract section, example as follows:
-# Method 1: Directly construct contract object locally. For futures contract construction methods, please refer to the documentation Basic Operations - Trading - Get Contract section
-contract = stock_contract(symbol='TIGR', currency='USD')
-
-# Method 2: Online method to get Contract object, this method is only for stocks
-stock_contract = trade_client.get_contracts(symbol='SPY')[0]
-
-# The following are currently supported order type objects
-from tigeropen.common.util.order_utils import (market_order,        # Market order
-                                                limit_order,         # Limit order
-                                                stop_order,          # Stop order
-                                                stop_limit_order,    # Stop limit order
-                                                trail_order,         # Trailing stop order
-                                                order_leg)           # Attached order
-
-# Create order object, the order object stores account, target contract and other information needed for placing orders, see order object for details. Here we use limit order as an example
-stock_order = limit_order(account=client_config.account,            # Trading account, can use standard, global, or paper trading account
-                            contract = stock_contract,                # Contract object obtained in step 1
-                            action = 'BUY',
-                            quantity = 100,
-                          limit_price = 100 )
-
-# Submit order. Note: Before submitting the order, the order object's id is None, after successful submission, the order object's id will become the global order id
-trade_client.place_order(stock_order)
-
-print(stock_order)
-```
-
-```Text Trade API Sample Return
-Order({'account': '164644', 'id': 14275856193552384, 'order_id': None, 'parent_id': None, 'order_time': None, 'reason': None, 'trade_time': None, 'action': 'BUY', 'quantity': 100, 'filled': 0, 'avg_fill_price': 0, 'commission': None, 'realized_pnl': None, 'trail_stop_price': None, 'limit_price': 100, 'aux_price': None, 'trailing_percent': None, 'percent_offset': None, 'order_type': 'LMT', 'time_in_force': None, 'outside_rth': None, 'contract': SPY/STK/USD, 'status': 'NEW', 'remaining': 100})
-```
+<br />
