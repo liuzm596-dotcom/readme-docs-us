@@ -1,5 +1,5 @@
 ---
-title: Basic Functionality - EC
+title: Basic Functionality ✔
 excerpt: >-
   TradeUP OpenAPI provides a rich set of interfaces to call TradeUP's services.
   This section will demonstrate the core functions of TradeUP OpenAPI, including
