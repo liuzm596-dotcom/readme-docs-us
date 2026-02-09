@@ -1,5 +1,5 @@
 ---
-title: Preparation
+title: Preparation - EC
 deprecated: false
 hidden: false
 link:
