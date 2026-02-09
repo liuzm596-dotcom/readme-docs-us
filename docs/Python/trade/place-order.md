@@ -1,5 +1,5 @@
 ---
-title: Place Order - EC in progress
+title: Place Order ✓
 deprecated: false
 hidden: false
 link:
