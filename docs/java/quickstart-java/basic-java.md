@@ -1,5 +1,9 @@
 ---
-title: Basic Function Examples - EC
+title: Basic Functionality - EC
+excerpt: >-
+  TradeUP OpenAPI provides a rich set of interfaces to call TradeUP's services.
+  This section will demonstrate the core functions of TradeUP OpenAPI, including
+  querying quotes, subscribing to quotes, and executing trades.
 deprecated: false
 hidden: false
 link:
@@ -7,13 +11,11 @@ link:
 metadata:
   robots: index
 ---
-# Basic Function Examples
-
-The Tiger Open API SDK provides rich interfaces to call Tiger's services. This chapter will demonstrate the core functions of the Tiger API one by one: including querying market data, trading orders, and subscribing to market data.
-
 ## Querying Market Data
 
-The following is the simplest example of calling the Tiger API, demonstrating how to call the Open API to actively query stock market data. The following examples demonstrate how to call the Open API for trading and subscribing to market data respectively. In addition to the above basic functions, the Open API also supports querying and trading different underlying assets in multiple markets, as well as other complex requests. For other interfaces and requests supported by the Open API, please read the main documentation after the quick start to get the list and usage methods, and refer to the quick start and examples in the documentation for calling.
+The following is a sample implementation that calls TradeUP OpenAPI to actively query stock market data. The subsequent examples demonstrate how to call OpenAPI for trading and subscribing to market data.
+
+In addition to the basic functionalities mentioned above, OpenAPI also supports querying and trading different instruments in the US market, as well as other complex requests. For other interfaces and requests supported by TradeUP OpenAPI, please see the full-length documentation after this Quick Start guide.
 
 _For easy copying and running, the following instructions are in the form of comments_
 
@@ -63,7 +65,7 @@ public class QuoteDemo {
 
 ## Place Order
 
-Trading is another major function of the Open API. This example shows how to use the Open API to place a limit order for US stock AAPL:
+Trading is another major function of TradeUP OpenAPI. This sample implementation demonstrates how to place a limit order for US stock SPY:
 
 ```java
 import com.alibaba.fastjson.JSONObject;
@@ -91,7 +93,7 @@ public class TradeDemo {
   }
 
   public void placeUsStockOrder() {
-    ContractItem contract = ContractItem.buildStockContract("AAPL", "USD");
+    ContractItem contract = ContractItem.buildStockContract("SPY", "USD");
     TradeOrderRequest request =
         TradeOrderRequest.buildLimitOrder(contract, ActionType.BUY, 1, 100.0);
     TradeOrderResponse response = client.execute(request);
@@ -100,9 +102,9 @@ public class TradeDemo {
 }
 ```
 
-## Subscription
+## Subscribe to Market Data
 
-In addition to active queries, the Open API also supports obtaining market data and trading data in **subscription-push** mode. The usage is shown in the following example.
+In addition to active queries, TradeUP OpenAPI also supports obtaining market data and trading data in **subscription-push** mode. The usage is shown in the following example.
 
 * **Asynchronous processing mechanism**: All subscription requests are processed asynchronously.
 * **Callback functions**: You need to customize callback functions and bind them to specified events.
