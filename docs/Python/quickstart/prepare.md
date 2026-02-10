@@ -74,15 +74,15 @@ To install:
 
 We recommend using <Anchor label="PyCharm" target="_blank" href="https://www.jetbrains.com/pycharm/download/">PyCharm</Anchor> as your integrated development environment (IDE).
 
-For detailed instructions, see the [Authentication section](doc:api-setup#authentication) for more details.
+For detailed instructions, see the [Authentication section]() for more details.
 
 ## Developer Registration Information
 
 In order to access OpenAPI, you will need to open and fund your TradeUP account, and then [apply for OpenAPI]() permissions.
 
-For detailed instructions for individual investors, please refer to [Developer Registration Information](https://tradeupopenapi.readme.io/docs/account-type#for-retail-users-register-through-personal-center)
+For detailed instructions for individual investors, see the [Developer Registration Information](https://tradeupopenapi.readme.io/docs/account-type#for-retail-users-register-through-personal-center)
 
-For detailed instructions for institutional investors, please refer to [Developer Registration Information](https://tradeupopenapi.readme.io/docs/account-type#-for-institutional-user-register-through-institution-center)
+For detailed instructions for institutional investors, see the [Developer Registration Information](https://tradeupopenapi.readme.io/docs/account-type#-for-institutional-user-register-through-institution-center)
 
 ## RSA Keys
 
