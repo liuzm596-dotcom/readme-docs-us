@@ -89,5 +89,5 @@ OpenAPI uses RSA encryption for authentication. The RSA bidirectional signature 
 <Callout icon="⚠️" theme="warn">
   **Attention:**
 
-  The Python SDK private key format is different from that used by the Java SDK. The Python private key uses PKCS#1. Please ensure your private key is in the correct format.
+  The Java SDK private key format is different from that used by the Python SDK. The Java private key uses PKCS#8. Please ensure your private key is in the correct format.
 </Callout>
