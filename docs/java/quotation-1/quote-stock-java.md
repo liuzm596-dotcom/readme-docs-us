@@ -1482,7 +1482,7 @@ Get stock capital net inflow data, including real-time minute data for the most 
 | ---------- | ------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | symbol     | string  | Yes      | Stock symbol                                                                                                                                                                                                                                                                        |
 | period     | string  | Yes      | Data type, value range (intraday: real-time, day: daily, week: weekly, month: monthly, year: yearly, quarter: quarterly, 6month: half-yearly)                                                                                                                                       |
-| market     | string  | Yes      | US for US stocks, HK for Hong Kong stocks, CN for A-shares (real-time capital flow does not support A-shares)                                                                                                                                                                       |
+| market     | string  | Yes      | US for US stocks                                                                                                                                                                                                                                                                    |
 | begin_time | long    | No       | Start time, default: -1, unit: milliseconds (ms), closed-open interval, query results will include start time data, when querying weekly/monthly/yearly K-line, will return data including the current period (e.g.: if start time is Wednesday, will return data from this Monday) |
 | end_time   | long    | No       | End time, default: -1, unit: milliseconds (ms)                                                                                                                                                                                                                                      |
 | limit      | integer | No       | Number of records returned per request, default is 200 if not provided, limit cannot exceed 1200, if limit is set greater than 1200, only 1200 records will be returned                                                                                                             |
@@ -1626,11 +1626,11 @@ Get stock capital distribution.
 
 **Parameters**
 
-| Parameter | Type   | Required | Description                                                |
-| --------- | ------ | -------- | ---------------------------------------------------------- |
-| symbol    | string | Yes      | Stock symbol                                               |
-| market    | string | Yes      | US for US stocks, HK for Hong Kong stocks, CN for A-shares |
-| lang      | string | No       | Language support: zh_CN, zh_TW, en_US; default: en_US      |
+| Parameter | Type   | Required | Description                                           |
+| --------- | ------ | -------- | ----------------------------------------------------- |
+| symbol    | string | Yes      | Stock symbol                                          |
+| market    | string | Yes      | US for US stocks                                      |
+| lang      | string | No       | Language support: zh_CN, zh_TW, en_US; default: en_US |
 
 **Response**
 
@@ -1992,10 +1992,10 @@ Get stock hot trading rankings, data is updated approximately every 20 seconds.
 
 **Parameters**
 
-| Parameter | Type   | Required | Description                                                                                                      |
-| --------- | ------ | -------- | ---------------------------------------------------------------------------------------------------------------- |
-| market    | Market | Yes      | Market, optional values: Market.US for US stocks, Market.HK for Hong Kong stocks, Market.SG for Singapore stocks |
-| lang      | string | No       | Language, optional values: en_US, zh_CN, zh_TW, default: en_US                                                   |
+| Parameter | Type   | Required | Description                                                    |
+| --------- | ------ | -------- | -------------------------------------------------------------- |
+| market    | Market | Yes      | Market, optional values: Market.US for US stocks               |
+| lang      | string | No       | Language, optional values: en_US, zh_CN, zh_TW, default: en_US |
 
 **Response**
 
