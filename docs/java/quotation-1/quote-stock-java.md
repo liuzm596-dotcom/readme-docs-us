@@ -13,7 +13,7 @@ metadata:
 
 **Description**
 
-Get the trading status of a specified market (such as open, pre-market trading, after-hours trading, etc.), and get the most recent opening time of that market.
+Get the trading status of a specified market (such as intraday, pre-market trading, after-hours trading, etc.), and get the most recent opening time of that market.
 
 **Parameters**
 
@@ -300,7 +300,7 @@ if (response.isSuccess()) {
   "code": 0,
   "message": "success",
   "timestamp": 1525938835697,
-  "data": [{"name":"CKH Holdings","symbol":"00001"},{"name":"CLP","symbol":"00002"}]
+  "data": [{"name":"XYZ Corp","symbol":"XYZ"},{"name":"YZX Holdings","symbol":"YZX"}]
 }
 ```
 
@@ -390,7 +390,7 @@ if (response.isSuccess()) {
         {
             "askPrice":174.8,
             "latestPrice":175.08,
-            "symbol":"AAPL",
+            "symbol":"XYZ",
             "bidSize":200,
             "bidPrice":174.71,
             "volume":116803357,
@@ -1315,9 +1315,9 @@ This interface is a free delayed quote interface that does not require purchasin
 
 **Parameters**
 
-| Parameter | Type  | Required | Description                                                                                                  |
-| --------- | ----- | -------- | ------------------------------------------------------------------------------------------------------------ |
-| symbols   | array | Yes      | Stock symbols (limit 50 per request), currently only supports US stock delayed quotes. e.g. ['AAPL', 'MSFT'] |
+| Parameter | Type  | Required | Description                                                                           |
+| --------- | ----- | -------- | ------------------------------------------------------------------------------------- |
+| symbols   | array | Yes      | Stock symbols (limit 50 per request), currently only supports US stock delayed quotes |
 
 **Example**
 
@@ -1454,12 +1454,12 @@ if (response.isSuccess()) {
     "lotSize": 100,
     "minTick": 0.2,
     "spreadScale": 0,
-    "symbol": "00700"
+    "symbol": "XYZ"
   }, {
     "lotSize": 6000,
     "minTick": 0.001,
     "spreadScale": 0,
-    "symbol": "00810"
+    "symbol": "YZX"
   }],
   "message": "success",
   "timestamp": 1546853907390
@@ -1540,7 +1540,7 @@ if (response.isSuccess()) {
 ```json
 // Real-time data
 {
-  "symbol": "AAPL",
+  "symbol": "XYZ",
   "items": [
     {
       "netInflow": -109057032.2042,
@@ -1557,7 +1557,7 @@ if (response.isSuccess()) {
 
 // Last 10 days capital net inflow data
 {
-  "symbol": "00700",
+  "symbol": "XYZ",
   "period": "day",
   "items": [
     {
@@ -1658,7 +1658,7 @@ TigerHttpClient client = TigerHttpClient.getInstance().clientConfig(
       ClientConfig.DEFAULT_CONFIG);
 
 QuoteCapitalDistributionRequest request = QuoteCapitalDistributionRequest.newRequest(
-    "00700", Market.HK);
+    "XYZ", Market.US);
 QuoteCapitalDistributionResponse response = client.execute(request);
 if (response.isSuccess()) {
   System.out.println(JSONObject.toJSON(response.getCapitalDistributionItem()));
@@ -1673,7 +1673,7 @@ if (response.isSuccess()) {
 {
   "inBig": 721190520,
   "netInflow": 481406280,
-  "symbol": "00700",
+  "symbol": "XYZ",
   "outBig": 464624440,
   "outAll": 3639820460,
   "inAll": 4121226740,
@@ -1681,302 +1681,6 @@ if (response.isSuccess()) {
   "inSmall": 2795117700,
   "outMid": 572017220,
   "outSmall": 2603178800
-}
-```
-
-***
-
-## Get HK Broker Trading Seats
-
-**Corresponding Request Class: QuoteStockBrokerRequest**
-
-**Description**
-
-Get Hong Kong broker buy/sell seats.
-
-**Parameters**
-
-| Parameter | Type    | Required | Description                                                                                                                                                             |
-| --------- | ------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| symbol    | string  | Yes      | Stock symbol                                                                                                                                                            |
-| limit     | integer | No       | Number of buy/sell seats returned per request, default is 40 if not provided, limit cannot exceed 60, if limit is set greater than 60, only 60 records will be returned |
-| lang      | string  | No       | Language support: en_US, zh_CN, zh_TW, default: en_US                                                                                                                   |
-
-**Response**
-
-`com.tigerbrokers.stock.openapi.client.https.response.quote.QuoteStockBrokerResponse`[source](https://github.com/tigerfintech/openapi-java-sdk/blob/master/src/main/java/com/tigerbrokers/stock/openapi/client/https/response/quote/QuoteStockBrokerResponse.java)
-
-Response data can be accessed through `QuoteStockBrokerResponse.getStockBrokerItem()` method, returning `StockBrokerItem` objects, where `com.tigerbrokers.stock.openapi.client.https.domain.quote.item.StockBrokerItem` properties are as follows:
-
-| Field     | Type   | Description                                                                     |
-| --------- | ------ | ------------------------------------------------------------------------------- |
-| symbol    | string | Stock symbol                                                                    |
-| bidBroker | array  | Buy side different price level arrays, fields refer to LevelBroker description  |
-| askBroker | array  | Sell side different price level arrays, fields refer to LevelBroker description |
-
-Where LevelBroker properties are as follows:
-
-| Field       | Type    | Description               |
-| ----------- | ------- | ------------------------- |
-| level       | integer | Price level               |
-| price       | double  | Price                     |
-| brokerCount | integer | Number of seats           |
-| broker      | array   | Broker buy/sell seat list |
-
-**Example**
-
-```java
-TigerHttpClient client = TigerHttpClient.getInstance().clientConfig(
-      ClientConfig.DEFAULT_CONFIG);
-
-QuoteStockBrokerRequest request = QuoteStockBrokerRequest.newRequest("00700", 10, Language.zh_CN);
-QuoteStockBrokerResponse response = client.execute(request);
-if (response.isSuccess()) {
-  System.out.println(JSONObject.toJSON(response.getStockBrokerItem()));
-} else {
-  System.out.println("response error:" + response.getMessage());
-}
-```
-
-**Response Example**
-
-```json
-{
-    "bidBroker":[
-        {
-            "level":1,
-            "price":287.8,
-            "brokerCount":7,
-            "broker":[
-                {
-                    "name":"CHINA INVESTMENT",
-                    "id":"6997"
-                },
-                {
-                    "name":"CHINA INVESTMENT",
-                    "id":"6998"
-                },
-                {
-                    "name":"BOC",
-                    "id":"8134"
-                },
-                {
-                    "name":"CHINA INVESTMENT",
-                    "id":"6998"
-                },
-                {
-                    "name":"CHINA CHUANGYING",
-                    "id":"5999"
-                },
-                {
-                    "name":"CHINA INVESTMENT",
-                    "id":"6996"
-                },
-                {
-                    "name":"J.P. Morgan",
-                    "id":"5342"
-                }
-            ]
-        },
-        {
-            "level":2,
-            "price":287.6,
-            "brokerCount":3,
-            "broker":[
-                {
-                    "name":"CHINA INVESTMENT",
-                    "id":"6998"
-                },
-                {
-                    "name":"CHINA INVESTMENT",
-                    "id":"6999"
-                },
-                {
-                    "name":"CHINA CHUANGYING",
-                    "id":"5998"
-                }
-            ]
-        }
-    ],
-    "symbol":"00700",
-    "askBroker":[
-        {
-            "level":1,
-            "price":288,
-            "brokerCount":10,
-            "broker":[
-                {
-                    "name":"FUTU Securities",
-                    "id":"8461"
-                },
-                {
-                    "name":"CHINA CHUANGYING",
-                    "id":"5998"
-                },
-                {
-                    "name":"ICBC ASIA",
-                    "id":"8117"
-                },
-                {
-                    "name":"CHINA CHUANGYING",
-                    "id":"5998"
-                },
-                {
-                    "name":"CHINA INVESTMENT",
-                    "id":"6999"
-                },
-                {
-                    "name":"HSBC",
-                    "id":"8577"
-                },
-                {
-                    "name":"CHINA INVESTMENT",
-                    "id":"6996"
-                },
-                {
-                    "name":"CHINA INVESTMENT",
-                    "id":"6999"
-                },
-                {
-                    "name":"FUTU Securities",
-                    "id":"8462"
-                },
-                {
-                    "name":"HSBC",
-                    "id":"8575"
-                }
-            ]
-        }
-    ]
-}
-```
-
-***
-
-## Get Market Value of HK Broker Holdings
-
-**Corresponding Request Class: QuoteBrokerHoldRequest**
-
-**Description**
-
-Get Hong Kong stock broker holdings market value.
-
-**Parameters**
-
-| Parameter | Type     | Required | Description                                                                                                                                   |
-| --------- | -------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| market    | Market   | Yes      | Common market enum values: only supports HK for Hong Kong stocks. For enum values see: [Market Enum](/docs/appendix-enum-java#market)         |
-| limit     | Integer  | No       | Records per page, default is 50 if not provided, limit cannot exceed 500, if limit is set greater than 500, only 500 records will be returned |
-| page      | Integer  | No       | Page number, starting from 0, default 0                                                                                                       |
-| orderBy   | String   | No       | Sort field, default `marketValue`, optional values marketValue/sharesHold/buyAmount/buyAmount5/buyAmount20/buyAmount60                        |
-| direction | String   | No       | Sort direction, DESC descending / ASC ascending, default DESC                                                                                 |
-| lang      | Language | No       | Language support: en_US, zh_CN, zh_TW, default: en_US                                                                                         |
-
-**Response**
-
-`com.tigerbrokers.stock.openapi.client.https.response.quote.QuoteBrokerHoldResponse`
-
-Response data can be accessed through `QuoteBrokerHoldResponse.getBrokerHoldPageItem()` method, returning `BrokerHoldPageItem` objects, where `com.tigerbrokers.stock.openapi.client.https.domain.quote.item.BrokerHoldItem` properties are as follows:
-
-| Field       | Type   | Description           |
-| ----------- | ------ | --------------------- |
-| ortId       | String | Broker ID             |
-| orgName     | String | Broker name           |
-| date        | String | Latest trading day    |
-| sharesHold  | Long   | Holdings quantity     |
-| marketValue | Double | Holdings market value |
-| buyAmount   | Long   | 1-day net buying      |
-| buyAmount5  | Long   | 5-day net buying      |
-| buyAmount20 | Long   | 20-day net buying     |
-| buyAmount60 | Long   | 60-day net buying     |
-| market      | String | Market                |
-
-**Example**
-
-```java
-import com.tigerbrokers.stock.openapi.client.struct.enums.Market;
-
-TigerHttpClient client = TigerHttpClient.getInstance().clientConfig(
-      ClientConfig.DEFAULT_CONFIG);
-
-QuoteBrokerHoldResponse response = client.execute(QuoteBrokerHoldRequest.newRequest(Market.HK, 50, 0, "buyAmount", "DESC"));
-
-if (response.isSuccess()) {
-  System.out.println(JSONObject.toJSON(response.getBrokerHoldPageItem()));
-} else {
-  System.out.println("response error:" + response.getMessage());
-}
-```
-
-**Response Example**
-
-```json
-{
-  "items": [
-    {
-      "buyAmount": -664008615,
-      "buyAmount20": -7689110984,
-      "buyAmount5": -3624382900,
-      "buyAmount60": -32074599790,
-      "date": "2025-04-14",
-      "market": "HK",
-      "marketValue": 9.194317557765623E12,
-      "orgId": "C00019",
-      "orgName": "HONGKONG SHANGHAI BANKING",
-      "sharesHold": 696720677628
-    },
-    {
-      "buyAmount": -141033766,
-      "buyAmount20": 10883985046,
-      "buyAmount5": 4542732770,
-      "buyAmount60": 17917177125,
-      "date": "2025-04-14",
-      "market": "HK",
-      "marketValue": 2.604522670544478E12,
-      "orgId": "A00003",
-      "orgName": "(SH)-HK Stock Connect",
-      "sharesHold": 294896574932
-    },
-    {
-      "buyAmount": 92657497,
-      "buyAmount20": -120870931,
-      "buyAmount5": -209014086,
-      "buyAmount60": -5366617605,
-      "date": "2025-04-14",
-      "market": "HK",
-      "marketValue": 1.9825098585195176E12,
-      "orgId": "C00010",
-      "orgName": "CITIBANK N.A.",
-      "sharesHold": 206374851472
-    },
-    {
-      "buyAmount": 220232675,
-      "buyAmount20": 5542004542,
-      "buyAmount5": 2942019847,
-      "buyAmount60": 4379764988,
-      "date": "2025-04-14",
-      "market": "HK",
-      "marketValue": 1.7997280891850354E12,
-      "orgId": "A00004",
-      "orgName": "(SZ)-HK Stock Connect",
-      "sharesHold": 199832572853
-    },
-    {
-      "buyAmount": 48566660,
-      "buyAmount20": -3485972222,
-      "buyAmount5": 1044767966,
-      "buyAmount60": -1685601977,
-      "date": "2025-04-14",
-      "market": "HK",
-      "marketValue": 1.0904056485834637E12,
-      "orgId": "B01161",
-      "orgName": "UBS",
-      "sharesHold": 156347776229
-    }
-  ],
-  "page": 0,
-  "totalCount": 672,
-  "totalPage": 135
 }
 ```
 
