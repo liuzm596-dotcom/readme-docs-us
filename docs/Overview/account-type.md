@@ -94,22 +94,7 @@ license=TBHK
 env=PROD
 ```
 
-### Token (Optional)
-
-**TBHK License (users with other licenses can ignore this), you need to generate a token. After the token expires, you need to regenerate it and download the tiger_openapi_token.properties file locally. Copy the tiger_openapi_token.properties file to the directory configured by ClientConfig.DEFAULT_CONFIG.configFilePath.**
-
-![](https://files.readme.io/b6367adc6a363ca3a9689f6312119a9a81bf8a354590f7646fba5c08c8c6914e-image.png)
-
-The token is valid for 30 days. If it expires, you need to go to the developer information page to regenerate and export a new token file. Before expiration, you can renew it through the token refresh API interface. The SDK does not automatically refresh by default. If you configure `clientConfig.isAutoRefreshToken = true`, the default mechanism is: refresh the token every 5 days. After successful refresh, the local `tiger_openapi_token.properties` file will be updated simultaneously. You can configure the automatic refresh cycle days (refreshTokenIntervalDays) and specific time (refreshTokenTime). If you need to refresh the token yourself, please configure `clientConfig.isAutoRefreshToken = false`.
-
-**Additional Configuration (Optional):**
-
-| Information  | Required | Description                                                                                                                                                                                                                               |
-| ------------ | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| IP Whitelist | No       | Only IPs in the whitelist can access API interfaces. Multiple IPs are separated by ";". Optional                                                                                                                                          |
-| Callback URL | No       | The callback address of the user application, which can be used to receive order, position, and asset change messages. Optional, users can also directly receive callback messages through the subscription interface provided by the SDK |
-
-## For Institutional user, Register through Institution Center
+### ## For Institutional user, Register through Institution Center
 
 Institutional users please visit [Institution Account Center](/docs/contact#institution_link)
 
