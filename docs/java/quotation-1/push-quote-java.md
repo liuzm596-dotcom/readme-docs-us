@@ -22,9 +22,9 @@ The callback interface returns result types as basic quote `QuoteBasicData` obje
 
 **Input Parameters**
 
-| Parameter | Type         | Required | Description                                                   |
-| --------- | ------------ | -------- | ------------------------------------------------------------- |
-| symbols   | Set\<String> | Yes      | Stock symbol list, stock symbol format: e.g., `AAPL`, `00700` |
+| Parameter | Type         | Required | Description                                          |
+| --------- | ------------ | -------- | ---------------------------------------------------- |
+| symbols   | Set\<String> | Yes      | Stock symbol list, stock symbol format: e.g., `AAPL` |
 
 **Return Value**
 
@@ -83,17 +83,6 @@ public class DefaultApiComposeCallback implements ApiComposeCallback {
   @Override
   public void optionAskBidChange(QuoteBBOData data) {
     ApiLogger.info("optionAskBidChange:" + ProtoMessageUtil.toJson(data));
-  }
-
-  /*Future quote callback*/
-  @Override
-  public void futureChange(QuoteBasicData data) {
-    ApiLogger.info("futureChange:" + ProtoMessageUtil.toJson(data));
-  }
-  /*Future best bid/ask quote callback*/
-  @Override
-  public void futureAskBidChange(QuoteBBOData data) {
-    ApiLogger.info("futureAskBidChange:" + ProtoMessageUtil.toJson(data));
   }
 
   /*Depth quote callback*/
@@ -195,11 +184,11 @@ public class WebSocketDemo {
     //Cancel subscription
     client.cancelSubscribeQuote(symbols);
     client.cancelSubscribeDepthQuote(symbols);
-    //Cancel all symbol (stock, option, future) quote subscriptions
+    //Cancel all symbol (stock, option) quote subscriptions
     client.cancelSubscribeQuote(new HashSet<>());
-    //Cancel all symbol (stock, future) depth quote subscriptions
+    //Cancel all symbol (stock) depth quote subscriptions
     client.cancelSubscribeDepthQuote(new HashSet<>());
-    //Cancel all symbol (stock, future) tick-by-tick quote subscriptions
+    //Cancel all symbol (stock) tick-by-tick quote subscriptions
     client.cancelSubscribeTradeTick(new HashSet<>());
 
     //Note: Actively disconnecting will clear all subscription data
@@ -217,53 +206,6 @@ For all fields in stock quote callback data, refer to: [Quote Push Data](../../d
 
   Stock quote callback data has two types: basic quote `QuoteBasicData` and best bid/offer `QuoteBBOData`. The two data types return different fields.
 </Callout>
-
-Hong Kong stock quote data example:
-
-```json
-{
-    "symbol":"00700",
-    "type":"BASIC",
-    "timestamp":"1684721758123",
-    "serverTimestamp":"1684721758228",
-    "avgPrice":330.493,
-    "latestPrice":332.2,
-    "latestPriceTimestamp":"1684721758103",
-    "latestTime":"05-22 10:15:58",
-    "preClose":333.2,
-    "volume":"4400026",
-    "amount":1454057948,
-    "open":331.8,
-    "high":334.2,
-    "low":328.2,
-    "marketStatus":"Trading",
-    "mi":{
-        "p":332.2,
-        "a":330.493,
-        "t":"1684721700000",
-        "v":"75400",
-        "o":331.6,
-        "h":332.2,
-        "l":331.4
-    }
-}
-```
-
-Hong Kong stock best bid/ask quote data example:
-
-```json
-{
-    "symbol":"00700",
-    "type":"BBO",
-    "timestamp":"1684721757927",
-    "askPrice":332.2,
-    "askSize":"32100",
-    "askTimestamp":"1684721757344",
-    "bidPrice":332,
-    "bidSize":"3500",
-    "bidTimestamp":"1684721757773"
-}
-```
 
 US stock quote data example:
 
@@ -356,7 +298,7 @@ US stock pre-market trading data example:
 
 **Description**
 
-Subscribe to option quotes (supports US and Hong Kong market options).
+Subscribe to option quotes (supports US market options).
 The quote subscription push interface is an asynchronous interface. By implementing the `ApiComposeCallback` interface, you can obtain asynchronous request results.
 The callback interface returns result types as basic quote `QuoteBasicData` objects and best bid/offer `QuoteBBOData` objects.
 
@@ -368,8 +310,8 @@ The callback interface returns result types as basic quote `QuoteBasicData` obje
 
 Option symbol format: Option symbols support 2 formats
 
-* One format is symbol name + expiration date + strike price + direction, separated by spaces. E.g., (AAPL 20190329 182.5 PUT).
-* The other format is identifier, which is returned when querying option quotes. E.g., (SPY   190508C00290000)
+* One format is symbol name + expiration date + strike price + direction, separated by spaces. e.g., (AAPL 20190329 182.5 PUT).
+* The other format is identifier, which is returned when querying option quotes. e.g., (SPY   190508C00290000)
 
 **Return Value**
 
@@ -441,104 +383,6 @@ Option order book data example:
 
 ***
 
-## Subscribe to Futures Quotes
-
-`subscribeFuture(Set<String> symbols)`
-
-<br />**Cancellation Method**<br />
-`cancelSubscribeFuture(Set<String> symbols)`
-
-**Description**
-
-Subscribe to future quotes.
-The quote subscription push interface is an asynchronous interface. By implementing the `ApiComposeCallback` interface, you can obtain asynchronous request results.
-The callback interface returns result types as basic quote `QuoteBasicData` objects and best bid/offer `QuoteBBOData` objects.
-
-**Request Parameters**
-
-| Parameter | Type         | Required | Description        |
-| --------- | ------------ | -------- | ------------------ |
-| symbols   | Set\<String> | Yes      | Future symbol list |
-
-**Return Value**
-
-| Field | Type   | Description                                                                                                                                                                                                                       |
-| ----- | ------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| id    | string | ID generated locally by the SDK when making a subscription request, incrementally sequential. Returns the request ID and subscription success result in the `subscribeEnd(int id, String subject, String result)` callback method |
-
-**Example**
-
-```java
-Set<String> symbols = new HashSet<>();
-//Future subscription
-symbols.add("ESmain");
-symbols.add("ES2306");
-
-client.subscribeFuture(symbols);
-
-//Wait to receive the data
-TimeUnit.SECONDS.sleep(120000);
-// Cancel subscription
-client.cancelSubscribeFuture(symbols);
-```
-
-**Corresponding Callback Interfaces**
-
-* `void futureChange(QuoteBasicData data)`
-* `void futureAskBidChange(QuoteBBOData data)`
-
-**Return Example**
-
-Future quote data example:
-
-```json
-{
-    "symbol":"ESmain",
-    "type":"BASIC",
-    "timestamp":"1684766824130",
-    "avgPrice":4206.476,
-    "latestPrice":4202.5,
-    "latestPriceTimestamp":"1684766824000",
-    "latestTime":"05-22 09:47:04 -0500",
-    "preClose":4204.75,
-    "volume":"557570",
-    "open":4189,
-    "high":4221.75,
-    "low":4186.5,
-    "marketStatus":"Trading",
-    "tradeTime":"1684766824000",
-    "preSettlement":4204.75,
-    "minTick":0.25,
-    "mi":{
-        "p":4202.25,
-        "a":4206.476,
-        "t":"1684766820000",
-        "v":"96",
-        "o":4202.25,
-        "h":4202.5,
-        "l":4202.0
-    }
-}
-```
-
-Future order book data example:
-
-```json
-{
-    "symbol":"ESmain",
-    "type":"BBO",
-    "timestamp":"1684766824130",
-    "askPrice":4202.75,
-    "askSize":"70",
-    "askTimestamp":"1684766824129",
-    "bidPrice":4202.5,
-    "bidSize":"2",
-    "bidTimestamp":"1684766824130"
-}
-```
-
-***
-
 ## Subscribe to Market Depth Quotes
 
 `subscribeDepthQuote(Set<String> symbols)`
@@ -548,15 +392,15 @@ Future order book data example:
 
 **Description**
 
-Subscribe to multi-level depth quotes, supporting stocks (US/HK), options (US/HK), and futures. **US stock depth quotes push frequency is 300ms, Hong Kong stock depth quotes push frequency is 2s, returning up to 40 levels of bid/ask order data (Hong Kong stocks only have 10 levels)**.
+Subscribe to multi-level depth quotes, supporting stocks (US), and options (US). **US stock depth quotes push frequency is 300ms, returning up to 40 levels of bid/ask order data**.
 The quote subscription push interface is an asynchronous interface. By implementing the `ApiComposeCallback` interface, you can obtain asynchronous request results.
 The callback interface returns result type as `QuoteDepthData` objects.
 
 **Request Parameters**
 
-| Parameter | Type         | Required | Description                       |
-| --------- | ------------ | -------- | --------------------------------- |
-| symbols   | Set\<String> | Yes      | Stock, option, future symbol list |
+| Parameter | Type         | Required | Description               |
+| --------- | ------------ | -------- | ------------------------- |
+| symbols   | Set\<String> | Yes      | Stock, option symbol list |
 
 **Return Value**
 
@@ -598,13 +442,12 @@ Data structure as follows:
 
 OrderBook data structure as follows:
 
-| Field      | Type   | Description                                                                                                                                                                                                       |
-| ---------- | ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| price      | double | Price for each level                                                                                                                                                                                              |
-| volume     | long   | Order volume                                                                                                                                                                                                      |
-| orderCount | int    | Number of orders (only available for Hong Kong stocks)                                                                                                                                                            |
-| exchange   | string | Option data source (only available for options). If price or volume is 0, it means the quote from this data source is invalid. For enum values, see: [Option Exchanges](/docs/appendix-enum-java#future-exchange) |
-| time       | long   | Option exchange order timestamp (only available for options)                                                                                                                                                      |
+| Field    | Type   | Description                                                                                                                                                                                                       |
+| -------- | ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| price    | double | Price for each level                                                                                                                                                                                              |
+| volume   | long   | Order volume                                                                                                                                                                                                      |
+| exchange | string | Option data source (only available for options). If price or volume is 0, it means the quote from this data source is invalid. For enum values, see: [Option Exchanges](/docs/appendix-enum-java#future-exchange) |
+| time     | long   | Option exchange order timestamp (only available for options)                                                                                                                                                      |
 
 **Callback Result Example**
 
@@ -885,13 +728,13 @@ Subscribe to stock trade tick data. **Trade tick push interval is 200ms, using s
 The trade tick subscription push interface is asynchronous. You can get asynchronous request results by implementing the `ApiComposeCallback` interface.
 The callback interface returns results of type `TradeTick` object.
 
-Supports subscription for US and Hong Kong market stocks and futures
+Supports subscription for US market stocks
 
 **Request Parameters**
 
-| Parameter | Type         | Required | Description                 |
-| --------- | ------------ | -------- | --------------------------- |
-| symbols   | Set\<String> | Yes      | Stock and futures code list |
+| Parameter | Type         | Required | Description     |
+| --------- | ------------ | -------- | --------------- |
+| symbols   | Set\<String> | Yes      | Stock code list |
 
 **Return Value**
 
@@ -922,13 +765,13 @@ client.cancelSubscribeTradeTick(symbols);
 
 TradeTick data structure is as follows:
 
-| Field      | Type         | Description                                                                                                                                              |
-| ---------- | ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| symbol     | string       | Stock symbol, futures symbol                                                                                                                             |
-| secType    | SecType      | STK/FUT                                                                                                                                                  |
-| quoteLevel | string       | Quote permission level from which data comes (for US stocks, usQuoteBasic has less trade tick data than usStockQuote); futures have no level distinction |
-| timestamp  | long         | Data timestamp                                                                                                                                           |
-| ticks      | `List<Tick>` | Trade tick data collection                                                                                                                               |
+| Field      | Type         | Description                                                                                                           |
+| ---------- | ------------ | --------------------------------------------------------------------------------------------------------------------- |
+| symbol     | string       | Stock symbol                                                                                                          |
+| secType    | SecType      | STK                                                                                                                   |
+| quoteLevel | string       | Quote permission level from which data comes (for US stocks, usQuoteBasic has less trade tick data than usStockQuote) |
+| timestamp  | long         | Data timestamp                                                                                                        |
+| ticks      | `List<Tick>` | Trade tick data collection                                                                                            |
 
 ticks data structure is as follows:
 
@@ -988,7 +831,7 @@ ticks data structure is as follows:
       </td>
 
       <td>
-        * indicates neutral, + indicates active buy, - indicates active sell (futures trade ticks don't have this)
+        * indicates neutral, + indicates active buy, - indicates active sell
       </td>
     </tr>
 
@@ -1030,7 +873,7 @@ ticks data structure is as follows:
       </td>
 
       <td>
-        Trade condition list for each tick. Empty array indicates automatic matching trades for current batch (futures trade ticks don't have this)
+        Trade condition list for each tick. Empty array indicates automatic matching trades for current batch
       </td>
     </tr>
 
@@ -1109,64 +952,6 @@ ticks data structure is as follows:
   ]
 }
 
-// Hong Kong Stock
-{
-  "symbol": "00700",
-  "secType": "STK",
-  "quoteLevel": "hkStockQuoteLv2",
-  "timestamp": 1669345639970,
-  "ticks": [
-    {
-      "sn": 35115,
-      "volume": 300,
-      "tickType": "+",
-      "price": 269.2,
-      "time": 1669345639496,
-      "cond": "HK_AUTOMATCH_NORMAL"
-    },
-    {
-      "sn": 35116,
-      "volume": 200,
-      "tickType": "+",
-      "price": 269.2,
-      "time": 1669345639610,
-      "cond": "HK_AUTOMATCH_NORMAL"
-    }
-  ]
-}
-
-// Futures trade tick
-{
-  "symbol": "HSImain",
-  "secType": "FUT",
-  "timestamp": 1669345640575,
-  "ticks": [
-    {
-      "sn": 261560,
-      "volume": 1,
-      "price": 17465.0,
-      "time": 1669345639000
-    },
-    {
-      "sn": 261561,
-      "volume": 1,
-      "price": 17465.0,
-      "time": 1669345639000
-    },
-    {
-      "sn": 261562,
-      "volume": 1,
-      "price": 17465.0,
-      "time": 1669345639000
-    },
-    {
-      "sn": 261563,
-      "volume": 1,
-      "price": 17465.0,
-      "time": 1669345639000
-    }
-  ]
-}
 ```
 
 ***
@@ -1184,7 +969,7 @@ Subscribe to full trade tick data for stocks. **You need to apply for permission
 The trade tick subscription push interface is asynchronous. You can get asynchronous request results by implementing the `ApiComposeCallback` interface.
 The callback interface returns results of type `TickData` object.
 
-Supports subscription for US and Hong Kong market stocks
+Supports subscription for US market stocks
 
 **Request Parameters**
 
@@ -1369,7 +1154,7 @@ Subscribe to minute kline data for stocks. **You need to apply for permission fr
 The minute kline subscription push interface is asynchronous. You can get asynchronous request results by implementing the `ApiComposeCallback` interface.
 The callback interface returns results of type `KlineData` object.
 
-Supports subscription for US and Hong Kong market stocks
+Supports subscription for US market stocks
 
 **Request Parameters**
 
@@ -1452,13 +1237,13 @@ Subscribe to stock ranking data. **No push during non-trading hours, push interv
 The push interface is asynchronous callback. You can get asynchronous request results by implementing the `ApiComposeCallback` interface.
 The callback interface returns results of type `StockTopData` object. Each indicator data is sorted in descending order by indicator value.
 
-Supports subscription for US and Hong Kong market stock indicators. During trading hours, ranking data has all indicators from StockRankingIndicator. For US stocks pre-market and after-hours, only change rate (changeRate) and 5-minute change rate (changeRate5Min) ranking data are available.
+Supports subscription for US market stock indicators. During trading hours, ranking data has all indicators from StockRankingIndicator. For US stocks pre-market and after-hours, only change rate (changeRate) and 5-minute change rate (changeRate5Min) ranking data are available.
 
 **Request Parameters**
 
 | Parameter  | Type             | Required | Description                                                                                                                                                                                                                                                                          |
 | ---------- | ---------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| market     | Market           | Yes      | Market, supports US, HK                                                                                                                                                                                                                                                              |
+| market     | Market           | Yes      | Market, supports US                                                                                                                                                                                                                                                                  |
 | indicators | `Set<Indicator>` | No       | Stock ranking indicators, defaults to all indicators, refer to StockRankingIndicator enum values (changeRate: daily change rate, changeRate5Min: 5-minute change rate, turnoverRate: turnover rate, amount: daily turnover amount, volume: daily volume, amplitude: daily amplitude) |
 
 **Return Value**
@@ -1493,7 +1278,7 @@ StockTopData data structure is as follows:
 
 | Field     | Type            | Description                          |
 | --------- | --------------- | ------------------------------------ |
-| market    | string          | Market: US/HK                        |
+| market    | string          | Market: US                           |
 | timestamp | long            | Timestamp                            |
 | topData   | `List<TopData>` | Ranking data list for each indicator |
 
@@ -2103,17 +1888,17 @@ public void getSubscribedSymbolEnd(SubscribedSymbol subscribedSymbol) {
 
 Callback data structure is as follows:
 
-| Field                      | Type  | Description                                                                 |
-| -------------------------- | ----- | --------------------------------------------------------------------------- |
-| limit                      | int   | Maximum limit for subscribed market data symbols (stocks, options, futures) |
-| used                       | int   | Number of subscribed market data symbols (stocks, options, futures) used    |
-| subscribedSymbols          | array | Subscribed market data symbols (stocks, options, futures)                   |
-| askBidLimit                | int   | Maximum limit for subscribed depth market data stocks                       |
-| askBidUsed                 | int   | Number of subscribed depth market data stocks used                          |
-| subscribedAskBidSymbols    | array | Subscribed depth market data stock symbols                                  |
-| tradeTickLimit             | int   | Maximum limit for subscribed trade tick stocks                              |
-| tradeTickUsed              | int   | Number of subscribed trade tick stocks used                                 |
-| subscribedTradeTickSymbols | array | Subscribed trade tick stock symbols                                         |
+| Field                      | Type  | Description                                                        |
+| -------------------------- | ----- | ------------------------------------------------------------------ |
+| limit                      | int   | Maximum limit for subscribed market data symbols (stocks, options) |
+| used                       | int   | Number of subscribed market data symbols (stocks, options) used    |
+| subscribedSymbols          | array | Subscribed market data symbols (stocks, options)                   |
+| askBidLimit                | int   | Maximum limit for subscribed depth market data stocks              |
+| askBidUsed                 | int   | Number of subscribed depth market data stocks used                 |
+| subscribedAskBidSymbols    | array | Subscribed depth market data stock symbols                         |
+| tradeTickLimit             | int   | Maximum limit for subscribed trade tick stocks                     |
+| tradeTickUsed              | int   | Number of subscribed trade tick stocks used                        |
+| subscribedTradeTickSymbols | array | Subscribed trade tick stock symbols                                |
 
 **Callback Result Example**
 
