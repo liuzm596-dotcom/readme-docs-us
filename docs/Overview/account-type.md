@@ -108,7 +108,7 @@ Only active accounts with a balance will be displayed in your Developer Platform
 
 ## For Retail users
 
-Retail users please visit <Anchor label="Developer Platform" target="_blank" href="https://www.tradeup.com/login?next=https%3A%2F%2Fdeveloper.tradeup.com%2Fprofile&lang=en_US">Developer Platform</Anchor>*
+Retail users please visit the <Anchor label="Developer Platform" target="_blank" href="https://www.tradeup.com/login?next=https%3A%2F%2Fdeveloper.tradeup.com%2Fprofile&lang=en_US">Developer Platform</Anchor>*
 
 Developer Registration Page:** You can register with your mobile phone number and verification code.
 
@@ -141,7 +141,7 @@ env=PROD
 
 ### ## For Institutional user
 
-Institutional users please visit [Institution Account Center](\(https://www.tradeup.com/acct/auth/login?next=%2F)
+Institutional users please visit the [Institution Account Center](\(https://www.tradeup.com/acct/auth/login?next=%2F)
 
 After the account is opened and funds are injected, you can log in to the Tiger account in the institution account center and go to "Trade Setting > OpenAPI Authority" to complete the opening process.
 
