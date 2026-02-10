@@ -729,7 +729,7 @@ if (response.isSuccess()) {
 
 **Description**
 
-Supports getting Hong Kong and US stock K-line data, including: daily, weekly, monthly, yearly, as well as minute, 5-minute, 15-minute, 30-minute, 60-minute and other levels. Each request returns a maximum of 1200 records. It's recommended to use loop calls to obtain historical data for longer time ranges to ensure interface performance and stability. The interface supports querying by date range or specified date.
+Supports getting US stock K-line data, including: daily, weekly, monthly, yearly, as well as minute, 5-minute, 15-minute, 30-minute, 60-minute and other levels. Each request returns a maximum of 1200 records. It's recommended to use loop calls to obtain historical data for longer time ranges to ensure interface performance and stability. The interface supports querying by date range or specified date.
 
 * Minute-level K-lines (1/5/15/30/60 minutes): Supports historical data from the past 10 years
 * Daily K-lines and above (daily/weekly/monthly/yearly): Provides complete historical data
