@@ -179,13 +179,6 @@ After the account is opened and funds are injected, you can log in to the Tiger 
 
 <br />
 
-**Private Key Format Instructions:**
-
-* Java SDK: Requires PKCS#8 format private key
-* Python SDK: Requires PKCS#1 format private key
-
-**Note:** When SDK calls encounter exceptions, please first check private key format compatibility
-
 ![](https://files.readme.io/ec59db56747d96435d3b01173e0102c7e858bb109eaf6551e5de825be7c9a105-image.png)
 
 <br />
