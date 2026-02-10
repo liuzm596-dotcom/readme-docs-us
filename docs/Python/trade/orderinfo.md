@@ -602,14 +602,14 @@ TradeClient.get_open_orders(
 
 Retrieve a list of pending orders.
 
-Pending orders include: 
+Pending orders include:
 
 * Orders that are submitted but not yet filled
 * Orders that are partially filled, where the remaining quantity is still open
 
 **Parameters**
 
-<Table>
+<Table align={["left","left","left","left"]}>
   <thead>
     <tr>
       <th>
@@ -663,7 +663,7 @@ Pending orders include:
       </td>
 
       <td>
-        Security type.   
+        Security type.  
         Values from `tigeropen.common.consts.SecurityType`
       </td>
     </tr>
@@ -719,7 +719,7 @@ Pending orders include:
       </td>
 
       <td>
-        Start time (inclusive).   
+        Start time (inclusive).  
         Millisecond timestamp or date string, e.g. `1639836000000`, `2019-06-07`, or `2019-06-07 23:00:00`
       </td>
     </tr>
@@ -794,7 +794,7 @@ Pending orders include:
       </td>
 
       <td>
-        Account segment:  
+        Account segment:
 
         * `SegmentType.SEC` — securities
         * `SegmentType.FUT` — commodities
@@ -809,7 +809,7 @@ Pending orders include:
 
 `list[Order]`
 
-Each element in the list is an `Order` object (`tigeropen.trade.domain.order.Order`). 
+Each element in the list is an `Order` object (`tigeropen.trade.domain.order.Order`).
 
 For detailed field definitions, see [Order Object](/docs/appendix-object-detail#order)
 
@@ -852,13 +852,13 @@ TradeClient.get_cancelled_orders(
 
 **Description**
 
-Retrieve a list of canceled orders, including manually canceled orders, system-canceled orders, expired orders, and similar cases. 
+Retrieve a list of canceled orders, including manually canceled orders, system-canceled orders, expired orders, and similar cases.
 
 The response may also include partially filled orders in which the remaining unfilled portion was canceled.
 
 **Parameters**
 
-<Table>
+<Table align={["left","left","left","left"]}>
   <thead>
     <tr>
       <th>
@@ -912,7 +912,7 @@ The response may also include partially filled orders in which the remaining unf
       </td>
 
       <td>
-        Security type.   
+        Security type.  
         Accepts constants from `tigeropen.common.consts.SecurityType`.
       </td>
     </tr>
@@ -931,7 +931,7 @@ The response may also include partially filled orders in which the remaining unf
       </td>
 
       <td>
-        Market identifier.   
+        Market identifier.  
         Accepts constants from `tigeropen.common.consts.Market`, e.g., `Market.US`.
       </td>
     </tr>
@@ -1006,7 +1006,7 @@ The response may also include partially filled orders in which the remaining unf
 
       <td>
         Sorting rule and time reference for start_time and end_time. Accepts values from `tigeropen.common.consts`  
-        Supported values include: 
+        Supported values include:
         `LATEST_CREATED`
         `LATEST_STATUS_UPDATED`
       </td>
@@ -1082,8 +1082,6 @@ TradeClient.get_filled_orders(
 Retrieve a list of filled orders.
 
 Orders may be partially filled. In this case the order status may be `HELD`, `CANCELLED`, `EXPIRED`, or `REJECTED`.
-
-# CONTINUE
 
 **Parameters**
 
