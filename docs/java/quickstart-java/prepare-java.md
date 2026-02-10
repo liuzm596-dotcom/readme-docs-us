@@ -66,8 +66,6 @@ You can choose to clone or download the source code from the code repository and
 
 We recommend using [IntelliJ IDEA](https://www.jetbrains.com/idea/) as your integrated development environment.
 
-For detailed instructions, please see the Installing IDE
-
 ## Developer Registration Information
 
 In order to access OpenAPI, you will need to open and fund your TradeUP account, and then [apply for OpenAPI]() permissions.
