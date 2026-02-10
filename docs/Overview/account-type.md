@@ -42,8 +42,6 @@ Institutional users will be required to enter a `secret_key` in the properties c
 
 <br />
 
-Once approved, you can refer to the quick start documentation for integration. If you encounter any issues during the setup process, please contact us at **[service@tradeup.com](mailto:service@tradeup.com)**.
-
 ## Developer Registration Information
 
 During the OpenAPI registration process, you will be asked to sign an API authorization agreement. You will then be prompted to fill in your preferred account configuration and click “update”:
