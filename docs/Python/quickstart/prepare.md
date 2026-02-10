@@ -74,71 +74,15 @@ To install:
 
 We recommend using <Anchor label="PyCharm" target="_blank" href="https://www.jetbrains.com/pycharm/download/">PyCharm</Anchor> as your integrated development environment (IDE).
 
-For detailed instructions, please refer to the Installing IDE section in the overview.
+For detailed instructions, see the [Authentication section](doc:api-setup#authentication) for more details.
 
 ## Developer Registration Information
 
 In order to access OpenAPI, you will need to open and fund your TradeUP account, and then [apply for OpenAPI]() permissions.
 
-During the OpenAPI registration process, you will be asked to sign an API authorization agreement. You will then be prompted to fill in your preferred account configuration and click “update”:
+For detailed instructions for individual investors, please refer to [Developer Registration Information](https://tradeupopenapi.readme.io/docs/account-type#for-retail-users-register-through-personal-center)
 
-<Table align={["left","left"]}>
-  <thead>
-    <tr>
-      <th>
-        Name
-      </th>
-
-      <th>
-        Description
-      </th>
-    </tr>
-  </thead>
-
-  <tbody>
-    <tr>
-      <td>
-        RSA public key
-      </td>
-
-      <td>
-        Auto-generated. The RSA public key ensures the security of your account.
-      </td>
-    </tr>
-
-    <tr>
-      <td>
-        IP Whitelist
-      </td>
-
-      <td>
-        Optional. If populated, only IP addresses in the whitelist will be able to access OpenAPI. Use  
-        “;" to separate multiple IP addresses.
-      </td>
-    </tr>
-
-    <tr>
-      <td>
-        Callback URL
-      </td>
-
-      <td>
-        Optional. A customized callback URL for the user’s program, used to receive updates on order and account statuses. Users may also use the callback function provided in the SDK in order to receive callback messages.
-      </td>
-    </tr>
-  </tbody>
-</Table>
-
-**Upon successful registration, you will obtain the following:**
-
-**TigerID:** A unique Developer ID assigned by the OpenAPI platform. Used to identify each developer; you must input your TigerID when implementing OpenAPI in order to access OpenAPI services.
-
-**Account:** Account number, you must pass in your account number when calling trade-related APIs. There are 2 types of accounts: Prime Account and Paper Account.
-
-* **Prime Account:** 5 - 10 digit number (e.g. 51230321)
-* **Paper Account:** 17 digit number (e.g. 20191106192858300)
-
-Only active accounts with a balance will be displayed in your Developer Platform or Institutional Hub OpenAPI Authority. If a user has both an active Prime Account and a Paper Account, they will both be shown on the OpenAPI Dashboard.
+For detailed instructions for institutional investors, please refer to [Developer Registration Information](https://tradeupopenapi.readme.io/docs/account-type#-for-institutional-user-register-through-institution-center)
 
 ## RSA Keys
 
