@@ -18,8 +18,6 @@ OpenAPI is suitable for quantitative investors with a basic understanding in qua
 
 Simply open and fund your TradeUP account in order to apply for OpenAPI access. Login to your TradeUP account on the <Anchor label="Developer Platform" target="_blank" href="https://www.tradeup.com/login?next=https%3A%2F%2Fdeveloper.tradeup.com%2Fprofile&lang=en_US">Developer Platform</Anchor> to complete the onboarding process. Please note your OpenAPI Account ID circled below, which differs from your TradeUP Account ID.
 
-<Image align="center" border={false} width="700px" src="https://files.readme.io/8c831ae69660843b2b556b1a30297b44eb36d4dacf9de1cb7bbfea5b5542c54a-image.png" />
-
 <Image border={false} src="https://files.readme.io/df72b246187c879a9e422a602c2b1a10aa441e5db25316c7f10d0495854b5895-image.png" />
 
 <br />
@@ -28,23 +26,17 @@ Simply open and fund your TradeUP account in order to apply for OpenAPI access. 
 
 Once your account has been opened and funded, you can log in to your TradeUP account on the <Anchor label="Institutional Hub" target="_blank" href="https://www.tradeup.com/acct/auth/login?next=%2F">Institutional Hub</Anchor>. Head to Trade Setting > OpenAPI Authority to complete the onboarding process.
 
-<Image align="center" border={false} width="400px" src="https://files.readme.io/29dd470ad238d5897dd6568d78f573071a798cf328041736522482eb5ce4f98e-image.png" />
-
 <Image border={false} src="https://files.readme.io/6d0a8197a12a67a78caafc556de0b3d67cb2a204c5310951b21bbcb445f71728-image.png" />
 
 <br />
 
 Please find your OpenAPI Account ID on the User Data tab by clicking the edit button. Note that this is different from       your TradeUP Account ID.
 
-<Image align="center" border={false} src="https://files.readme.io/20fcaa70af13df6e2d53ec3fe815c6839e108301d55fce1f7745217f628762af-image.png" />
-
 <Image border={false} src="https://files.readme.io/7547b08e4a36004b6659b904c6c2d1807b72968431f9e95f4acdfe73f69a4db8-image.png" />
 
 <br />
 
 Institutional users will be required to enter a `secret_key` in the properties configuration file, which you can find circled below.
-
-<Image border={false} src="https://files.readme.io/d4c01bc13397d08cd0188ba0a81a027d94ac849b6787d389457746da063f8aaf-image.png" />
 
 <Image border={false} src="https://files.readme.io/c5c7960487bb0f987712844cc444c7907d0e08341acc319efcd05fa0a3c9fbab-image.png" />
 
@@ -77,15 +69,11 @@ After successfully registering developer information, only fund accounts and pap
 
 **Developer Registration Page:** You can register with your mobile phone number and verification code.
 
-<Image border={false} src="https://files.readme.io/0ef9972508e88942399dd46b82a3dfb5bcec04f1e394664b0b09f5f899d3a742-image.png" />
-
 <Image border={false} src="https://files.readme.io/cab92e8cb72cae990a66b7875d50181a32fbe6b7d396d8aeea1029b0d0a31a5f-image.png" />
 
 <br />
 
 **Developer Information Page:** Tiger ID, live account, paper account, license and other information need to be used in OpenAPI.
-
-<Image border={false} src="https://files.readme.io/8166a8bad849e2f00579a5dd4760ad9b693118038af2a8d61182e439783cdeff-image.png" />
 
 <Image border={false} src="https://files.readme.io/98d5cd2011319aef316b4e71b24a75fd64d7d437993fa4306c73e39162f510ae-image.png" />
 
@@ -129,8 +117,6 @@ Institutional users please visit [Institution Account Center](/docs/contact#inst
 
 After the account is opened and funds are injected, you can log in to the Tiger account in the institution account center and go to "Trade Setting > OpenAPI Authority" to complete the opening process.
 
-<Image border={false} src="https://files.readme.io/379dc193f321a071fc0b47b3a66d6df0ae4d2e762a71cae4e77194578934c666-image.png" />
-
 <Image border={false} src="https://files.readme.io/4f79eaf77c3e4f94b6e6b31c2dbf175a9261c115d2a383f9f5cf89a4dcda6095-image.png" />
 
 <br />
@@ -142,8 +128,6 @@ After the account is opened and funds are injected, you can log in to the Tiger 
 
 **Note**: You need to save the private key part locally and keep it properly to prevent leakage. If leakage is discovered, please update it promptly. The private key will not be saved on Tiger's servers, and clients need to save or download it themselves. If clients accidentally lose or forget the private key, they can regenerate it.
 
-<Image border={false} src="https://files.readme.io/2f3f43c83695379d41b9b3259138a713ffbd8a56ab9095020aacd8b5233abf1e-image.png" />
-
 <Image border={false} src="https://files.readme.io/4904b113d93aeb3cc70fa623550e40c9bd8a4a272708c164804678973cbcc69a-image.png" />
 
 <br />
@@ -154,8 +138,6 @@ After the account is opened and funds are injected, you can log in to the Tiger 
 * Python SDK: Requires PKCS#1 format private key
 
 **Note:** When SDK calls encounter exceptions, please first check private key format compatibility
-
-<Image border={false} src="https://files.readme.io/760d83bba3a5bfe403e11a58f750eeeaf425f59aa0062884ee2063054cf7e17f-image.png" />
 
 <Image border={false} src="https://files.readme.io/ec59db56747d96435d3b01173e0102c7e858bb109eaf6551e5de825be7c9a105-image.png" />
 
@@ -181,13 +163,9 @@ secret_key=fcfca571-71db-35c1-9352-9a557cc8258d
 * **Secret Key**: Trader key, institutional users need to set this key in the config.properties configuration file for secure authentication of API requests
 * **Account ID**: User's fund account ID, which needs to be used when requesting trading-related interfaces. Click the "Edit" button on the page to view the corresponding Account ID under the user
 
-<Image border={false} src="https://files.readme.io/e3af30ca1a707f11bada5d80caad9a06c6c11a2e2ffb643df8ed777281565256-image.png" />
-
 <Image border={false} src="https://files.readme.io/afe588cf7ad3ae11030db71f2f7cd00e4e0d7016bcc4843b26e438c8b6afe5dc-image.png" />
 
 <br />
-
-<Image border={false} src="https://files.readme.io/4eaf0df3b8a13a963b8e3ddc66735d38019b62bad5155dd76abda638df66c56d-image.png" />
 
 <Image border={false} src="https://files.readme.io/35f68be677604137c21c4ec10d820d889c6c7fbef35d8b3a95cff934069dab88-image.png" />
 
@@ -197,19 +175,13 @@ secret_key=fcfca571-71db-35c1-9352-9a557cc8258d
 
 Each User ID corresponds to one Tiger ID, and each Tiger ID can establish one long connection. If multiple long connections are needed, you can achieve this by creating multiple Users. You can go to **User Management** - **Manage User Permissions** to add new users, then go to the API permissions interface and click **Add New User Profile** to add new users.
 
-<Image border={false} src="https://files.readme.io/322e9a5e37b079c5c30eb59892b382e2bea774d4ce1aa822e88fdf8a1fcd1cc7-image.png" />
-
 <Image border={false} src="https://files.readme.io/f0acd0e79bd2447be025336bab3f3d754b3930ebfd56771090ac401557c16a3e-image.png" />
 
 <br />
 
 The API request permissions corresponding to each User ID are subject to the permission settings in the manage user permissions. You can limit the user's view, trading, assets and other permissions for each account according to roles.
 
-<Image border={false} src="https://files.readme.io/cba3b01fe6547044bcdd1b33d5805684f163ff844577e5c059b2eb6743691a8d-image.png" />
-
 <Image border={false} src="https://files.readme.io/cd71a6a920a077b4aeb9701836cf9924960a0fb77ec4e8f00f9d7a172a066947-image.png" />
-
-<Image border={false} src="https://files.readme.io/f0da490c9164f98befb7301ef22967bfb1e1ac621145b905a7edd1f2d1dc3dbc-image.png" />
 
 <Image border={false} src="https://files.readme.io/78d9451970a999d113ce068d31bf6b84e655ffdc1c55619af48a4c31ab402d6d-image.png" />
 
