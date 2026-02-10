@@ -625,7 +625,7 @@ Note that Global accounts and Prime accounts return different `ContractItem` fie
 | ---------- | -------------- | -------- | -------------------------------------------------------- |
 | account    | string         | Yes      | User authorized account e.g.: 572386                     |
 | symbols    | `List<String>` | Yes      | Stock symbol list e.g.: 00700 / AAPL, max 50 per request |
-| sec_type   | string         | Yes      | STK/FUT                                                  |
+| sec_type   | string         | Yes      | STK                                                      |
 | currency   | string         | No       | USD/HKD/CNH                                              |
 | secret_key | string         | No       | Trader secret key, for institutional users only          |
 
@@ -692,7 +692,7 @@ Data item fields:
       </td>
 
       <td>
-        STK stock/OPT option/FUT futures/WAR warrant/IOPT bull bear certificate etc., default STK
+        STK stock/OPT option, default STK
       </td>
     </tr>
 
@@ -712,20 +712,6 @@ Data item fields:
 
     <tr>
       <td>
-        localSymbol
-      </td>
-
-      <td>
-        1033
-      </td>
-
-      <td>
-        **Global account only**, HK stocks used to identify warrants and bull bear certificates
-      </td>
-    </tr>
-
-    <tr>
-      <td>
         currency
       </td>
 
@@ -734,7 +720,7 @@ Data item fields:
       </td>
 
       <td>
-        USD/HKD/CNH
+        USD
       </td>
     </tr>
 
@@ -776,7 +762,7 @@ Data item fields:
       </td>
 
       <td>
-        Market /US/HK/CN
+        Market, US
       </td>
     </tr>
 
@@ -790,21 +776,7 @@ Data item fields:
       </td>
 
       <td>
-        **Options and futures only**, expiration date for options or futures
-      </td>
-    </tr>
-
-    <tr>
-      <td>
-        contractMonth
-      </td>
-
-      <td>
-        201804
-      </td>
-
-      <td>
-        **Futures only**, contract delivery month
+        **Options only**, expiration date for options or futures
       </td>
     </tr>
 
@@ -846,7 +818,7 @@ Data item fields:
       </td>
 
       <td>
-        **Options and futures only**, multiplier, quantity per contract
+        **Options only**, multiplier, quantity per contract
       </td>
     </tr>
 
@@ -1017,62 +989,6 @@ Data item fields:
 
       <td>
         Whether tradeable (STK only)
-      </td>
-    </tr>
-
-    <tr>
-      <td>
-        continuous
-      </td>
-
-      <td>
-        false
-      </td>
-
-      <td>
-        **Futures only**, whether continuous contract
-      </td>
-    </tr>
-
-    <tr>
-      <td>
-        lastTradingDate
-      </td>
-
-      <td>
-        2019-01-01
-      </td>
-
-      <td>
-        **Futures only**, last trading date
-      </td>
-    </tr>
-
-    <tr>
-      <td>
-        firstNoticeDate
-      </td>
-
-      <td>
-        2019-01-01
-      </td>
-
-      <td>
-        **Futures only**, first notice date. Long positions cannot be opened after first notice date. Existing long positions will be forcibly closed before first notice date (usually three trading days prior).
-      </td>
-    </tr>
-
-    <tr>
-      <td>
-        lastBiddingCloseTime
-      </td>
-
-      <td>
-        0
-      </td>
-
-      <td>
-        **Futures only**, bidding close time
       </td>
     </tr>
 
