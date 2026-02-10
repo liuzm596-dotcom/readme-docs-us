@@ -1,5 +1,5 @@
 ---
-title: Get Contract
+title: Get Contract - EC
 deprecated: false
 hidden: false
 link:
