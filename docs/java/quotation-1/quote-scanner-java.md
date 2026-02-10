@@ -1,5 +1,5 @@
 ---
-title: Stock Screener
+title: Stock Screener - EC
 deprecated: false
 hidden: false
 link:
