@@ -1,5 +1,5 @@
 ---
-title: Securities - EC
+title: Stocks - EC
 deprecated: false
 hidden: false
 link:
