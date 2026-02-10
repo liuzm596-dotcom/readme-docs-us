@@ -70,7 +70,7 @@ For detailed instructions, please see the Installing IDE
 
 ## Developer Registration Information
 
-In order to access OpenAPI, you will need to open and fund your TradeUP account, and then [apply for OpenAPI]() permissions.
+In order to access OpenAPI, you will need to open and fund your TradeUP account, and then apply for OpenAPI permissions.
 
 For detailed instructions for individual investors, see the [Developer Registration Information](https://tradeupopenapi.readme.io/docs/account-type#for-retail-users-register-through-personal-center)
 
