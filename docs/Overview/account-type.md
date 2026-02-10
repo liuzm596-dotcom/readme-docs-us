@@ -106,6 +106,24 @@ During the OpenAPI registration process, you will be asked to sign an API author
 
 Only active accounts with a balance will be displayed in your Developer Platform or Institutional Hub OpenAPI Authority. If a user has both an active Prime Account and a Paper Account, they will both be shown on the OpenAPI Dashboard.
 
+<br />
+
+<br />
+
+OpenAPI uses RSA encryption for authentication. The RSA bidirectional signature authentication mechanism is used to prevent interface requests from being maliciously tampered with. _Users must save their private keys locally._
+
+<Callout icon="❗️" theme="error">
+  **Please​ store your private key in a local and secure place to prevent unauthorized exposure or loss of personal information.**
+
+  Your private key will not be stored on TradeUP’s server and will disappear automatically when the page is refreshed. If you fail to save your private key, it may be replaced by clicking the ​​re-generate​ button.​
+</Callout>
+
+<Callout icon="⚠️" theme="warn">
+  **Attention:**
+
+  The Python SDK private key format is different from that used by the Java SDK. The Python private key uses PKCS#1. Please ensure your private key is in the correct format.
+</Callout>
+
 ## For Retail users
 
 Retail users please visit the <Anchor label="Developer Platform" target="_blank" href="https://www.tradeup.com/login?next=https%3A%2F%2Fdeveloper.tradeup.com%2Fprofile&lang=en_US">Developer Platform</Anchor>*
