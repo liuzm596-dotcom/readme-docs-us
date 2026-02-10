@@ -46,7 +46,7 @@ Once approved, you can refer to the quick start documentation for integration. I
 
 ## Developer Registration Information
 
-In order to access OpenAPI, you will need to open and fund your TradeUP account, and then [apply for OpenAPI]() permissions.
+In order to access OpenAPI, you will need to open and fund your TradeUP account, and then [apply for OpenAPI](https://tradeupopenapi.readme.io/docs/account-type) permissions.
 
 During the OpenAPI registration process, you will be asked to sign an API authorization agreement. You will then be prompted to fill in your preferred account configuration and click “update”:
 
@@ -110,7 +110,7 @@ Only active accounts with a balance will be displayed in your Developer Platform
 
 ## For Retail users, Register through Personal Center
 
-Before using the API, please first open permissions. Individual users should visit the API official website to [register developer identity](https://developer.itigerup.com/profile).
+Before using the API, please first open permissions. Individual users should visit the API official website to <Anchor label="register developer identity" target="_blank" href="https://www.tradeup.com/login?next=https%3A%2F%2Fdeveloper.tradeup.com%2Fprofile&lang=en_US">register developer identity</Anchor>.
 **We recommend using Chrome browser to open.**
 
 **Note: Opening Open API requires opening an account with Tiger and making a deposit, and the developer and user will be required to sign an API authorization agreement.**
@@ -158,7 +158,7 @@ env=PROD
 
 ### ## For Institutional user, Register through Institution Center
 
-Institutional users please visit [Institution Account Center](/docs/contact#institution_link)
+Institutional users please visit <Anchor label="Institution Account Center" target="_blank" href="https://www.tradeup.com/acct/auth/login?next=%2F">Institution Account Center</Anchor>
 
 After the account is opened and funds are injected, you can log in to the Tiger account in the institution account center and go to "Trade Setting > OpenAPI Authority" to complete the opening process.
 
