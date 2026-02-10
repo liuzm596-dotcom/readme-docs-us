@@ -65,7 +65,9 @@ After successfully registering developer information, only fund accounts and pap
 
 <Image border={false} src="https://files.readme.io/0ef9972508e88942399dd46b82a3dfb5bcec04f1e394664b0b09f5f899d3a742-image.png" />
 
-**ADD TradeUP ver SS**
+<Image border={false} src="https://files.readme.io/cab92e8cb72cae990a66b7875d50181a32fbe6b7d396d8aeea1029b0d0a31a5f-image.png" />
+
+<br />
 
 **Developer Information Page:** Tiger ID, live account, paper account, license and other information need to be used in OpenAPI.
 
@@ -111,7 +113,7 @@ The token is valid for 30 days. If it expires, you need to go to the developer i
 
 Institutional users please visit [Institution Account Center](/docs/contact#institution_link)
 
-After the account is opened and funds are injected, you can log in to the Tiger account in the institution account center and go to "Trading Settings > Open OpenAPI" to complete the opening process.
+After the account is opened and funds are injected, you can log in to the Tiger account in the institution account center and go to "Trade Setting > OpenAPI Authority" to complete the opening process.
 
 <Image border={false} src="https://files.readme.io/379dc193f321a071fc0b47b3a66d6df0ae4d2e762a71cae4e77194578934c666-image.png" />
 
