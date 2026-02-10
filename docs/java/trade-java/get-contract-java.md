@@ -45,7 +45,7 @@ Tiger API's option contracts support **two** methods:
   * Option type, value is P or C, representing put or call
   * Option strike price, value is price x 1000, fixed at 8 digits, with insufficient leading digits filled with 0
 
-    <Image border={false} src="https://files.readme.io/ebadb11286d530457a6c827b58dec5213b36c103e5a2b3ccc7aa876aa63653ed-image.png" />
+    ![](https://files.readme.io/ebadb11286d530457a6c827b58dec5213b36c103e5a2b3ccc7aa876aa63653ed-image.png)
 
 ```java
 ContractItem contract = new ContractItem();
@@ -57,26 +57,6 @@ contract.setStrike(30D);
 contract.setRight("CALL");
 contract.setMultiplier(100.0D);
 contract.setMarket("US"); //Optional
-```
-
-**Futures**
-
-```java
-ContractItem contract = new ContractItem();
-contract.setSymbol("CL1901");
-contract.setSecType("FUT");
-contract.setExchange("SGX");
-contract.setCurrency("USD");
-contract.setExpiry("20190328");
-contract.setMultiplier(1.0D);
-```
-
-**Fund**
-
-```java
-ContractItem contract = new ContractItem();
-contract.setSymbol("IE00B11XZ988.USD");
-contract.setSecType("FUND");
 ```
 
 ***
@@ -94,17 +74,17 @@ Note that global accounts and prime accounts return different numbers of `Contra
 
 `com.tigerbrokers.stock.openapi.client.https.request.contract.ContractRequest`
 
-| Parameter  | Type   | Required | Description                                                                                               |
-| ---------- | ------ | -------- | --------------------------------------------------------------------------------------------------------- |
-| account    | string | Yes      | User authorized account, e.g.: 572386                                                                     |
-| symbol     | string | Yes      | Stock code, e.g.: 00700/AAPL                                                                              |
-| sec_type   | string | Yes      | STK/OPT/FUT                                                                                               |
-| currency   | string | No       | USD/HKD/CNH                                                                                               |
-| expiry     | string | No       | Expiration date, required for options, format: yyyyMMdd                                                   |
-| strike     | double | No       | Strike price, required for options                                                                        |
-| right      | string | No       | CALL/PUT, required for options                                                                            |
-| exchange   | string | No       | Exchange (US stocks: SMART, HK stocks: SEHK, Shanghai-HK Connect: SEHKNTL, Shenzhen-HK Connect: SEHKSZSE) |
-| secret_key | string | No       | Trader secret key, for institutional users only                                                           |
+| Parameter  | Type   | Required | Description                                             |
+| ---------- | ------ | -------- | ------------------------------------------------------- |
+| account    | string | Yes      | User authorized account, e.g.: 572386                   |
+| symbol     | string | Yes      | Stock code, e.g.: 00700/AAPL                            |
+| sec_type   | string | Yes      | STK/OPT                                                 |
+| currency   | string | No       | USD                                                     |
+| expiry     | string | No       | Expiration date, required for options, format: yyyyMMdd |
+| strike     | double | No       | Strike price, required for options                      |
+| right      | string | No       | CALL/PUT, required for options                          |
+| exchange   | string | No       | Exchange (US stocks: SMART)                             |
+| secret_key | string | No       | Trader secret key, for institutional users only         |
 
 **Response**
 
@@ -169,7 +149,7 @@ The data item fields are as follows:
       </td>
 
       <td>
-        STK (stock)/OPT (option)/FUT (futures)/WAR (warrant)/IOPT (CBBC), etc., default STK
+        STK (stock)/OPT (option), default STK
       </td>
     </tr>
 
@@ -189,20 +169,6 @@ The data item fields are as follows:
 
     <tr>
       <td>
-        localSymbol
-      </td>
-
-      <td>
-        1033
-      </td>
-
-      <td>
-        **Global account specific**, used for identifying warrants and CBBCs in Hong Kong stocks
-      </td>
-    </tr>
-
-    <tr>
-      <td>
         currency
       </td>
 
@@ -211,7 +177,7 @@ The data item fields are as follows:
       </td>
 
       <td>
-        USD/HKD/CNH
+        USD
       </td>
     </tr>
 
@@ -253,7 +219,7 @@ The data item fields are as follows:
       </td>
 
       <td>
-        Market, e.g.: US/HK/CN
+        Market, e.g.: US
       </td>
     </tr>
 
@@ -267,21 +233,7 @@ The data item fields are as follows:
       </td>
 
       <td>
-        **Options and futures specific**, option or futures expiration date
-      </td>
-    </tr>
-
-    <tr>
-      <td>
-        contractMonth
-      </td>
-
-      <td>
-        201804
-      </td>
-
-      <td>
-        **Futures specific**, contract delivery month
+        **Options specific**, option or futures expiration date
       </td>
     </tr>
 
@@ -323,7 +275,7 @@ The data item fields are as follows:
       </td>
 
       <td>
-        **Options and futures specific**, multiplier, quantity per lot
+        **Options specific**, multiplier, quantity per lot
       </td>
     </tr>
 
@@ -362,8 +314,8 @@ The data item fields are as follows:
 
       <td>
         `[{"begin":"0","end":"1",
-                                                                                "tickSize":1.0E-4,"type":"CLOSED"},{"begin":"1","end":"Infinity",
-                                                                                "tickSize":0.01,"type":"OPEN"}]`
+                                                                                        "tickSize":1.0E-4,"type":"CLOSED"},{"begin":"1","end":"Infinity",
+                                                                                        "tickSize":0.01,"type":"OPEN"}]`
       </td>
 
       <td>
@@ -513,62 +465,6 @@ The data item fields are as follows:
 
     <tr>
       <td>
-        continuous
-      </td>
-
-      <td>
-        false
-      </td>
-
-      <td>
-        **Futures specific**, whether it's a continuous contract
-      </td>
-    </tr>
-
-    <tr>
-      <td>
-        lastTradingDate
-      </td>
-
-      <td>
-        2019-01-01
-      </td>
-
-      <td>
-        **Futures specific**, last trading date
-      </td>
-    </tr>
-
-    <tr>
-      <td>
-        firstNoticeDate
-      </td>
-
-      <td>
-        2019-01-01
-      </td>
-
-      <td>
-        **Futures specific**, first notice date. Contracts cannot open long positions after the first notice date. Existing long positions will be forcibly closed before the first notice date (usually three trading days prior).
-      </td>
-    </tr>
-
-    <tr>
-      <td>
-        lastBiddingCloseTime
-      </td>
-
-      <td>
-        0
-      </td>
-
-      <td>
-        **Futures specific**, bidding close time
-      </td>
-    </tr>
-
-    <tr>
-      <td>
         isEtf
       </td>
 
@@ -592,76 +488,6 @@ The data item fields are as follows:
 
       <td>
         ETF leverage multiple, only exists when the contract is an ETF
-      </td>
-    </tr>
-
-    <tr>
-      <td>
-        discountedDayInitialMargin
-      </td>
-
-      <td>
-        3069.0
-      </td>
-
-      <td>
-        **Futures specific**, intraday discounted initial margin ratio
-      </td>
-    </tr>
-
-    <tr>
-      <td>
-        discountedDayMaintenanceMargin
-      </td>
-
-      <td>
-        2790.0
-      </td>
-
-      <td>
-        **Futures specific**, intraday discounted maintenance margin ratio
-      </td>
-    </tr>
-
-    <tr>
-      <td>
-        discountedTimeZoneCode
-      </td>
-
-      <td>
-        CDT
-      </td>
-
-      <td>
-        **Futures specific**, intraday discount time zone
-      </td>
-    </tr>
-
-    <tr>
-      <td>
-        discountedStartAt
-      </td>
-
-      <td>
-        17:30:00
-      </td>
-
-      <td>
-        **Futures specific**, intraday discount start time
-      </td>
-    </tr>
-
-    <tr>
-      <td>
-        discountedEndAt
-      </td>
-
-      <td>
-        14:30:00
-      </td>
-
-      <td>
-        **Futures specific**, intraday discount end time
       </td>
     </tr>
 
@@ -783,7 +609,7 @@ System.out.println("return future contract:" + JSONObject.toJSONString(contractR
 
 **Description**
 
-Get contract information required for trading, only supports STK and FUT.
+Get contract information required for trading, only supports STK.
 Note that Global accounts and Prime accounts return different `ContractItem` fields. It's recommended to use the same account for getting contracts and placing orders.
 
 <Callout icon="⚠️" theme="warn">
@@ -1045,8 +871,8 @@ Data item fields:
 
       <td>
         `[{"begin":"0","end":"1",
-                                                                        "tickSize":1.0E-4,"type":"CLOSED"},{"begin":"1","end":"Infinity",
-                                                                        "tickSize":0.01,"type":"OPEN"}]`
+                                                                                "tickSize":1.0E-4,"type":"CLOSED"},{"begin":"1","end":"Infinity",
+                                                                                "tickSize":0.01,"type":"OPEN"}]`
       </td>
 
       <td>
