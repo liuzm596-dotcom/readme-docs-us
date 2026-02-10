@@ -17,10 +17,10 @@ Get the trading status of a specified market (such as open, pre-market trading, 
 
 **Parameters**
 
-| Parameter | Type     | Required | Description                                                                                                                                                                      |
-| --------- | -------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| market    | Market   | Yes      | Common market enum values: US for US stocks, HK for Hong Kong stocks, CN for A-shares, ALL for all markets. For enum values, see: [Market Enum](/docs/appendix-enum-java#market) |
-| lang      | Language | No       | Language enum values: zh_CN, zh_TW, en_US. Default: en_US. For enum values, see: [Language Enum](/docs/appendix-enum-java#lang)                                                  |
+| Parameter | Type     | Required | Description                                                                                                                            |
+| --------- | -------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| market    | Market   | Yes      | Common market enum values: US for US stocks, ALL for all markets. For enum values, see: [Market Enum](/docs/appendix-enum-java#market) |
+| lang      | Language | No       | Language enum values: zh_CN, zh_TW, en_US. Default: en_US. For enum values, see: [Language Enum](/docs/appendix-enum-java#lang)        |
 
 **Response**
 
@@ -39,12 +39,12 @@ public class QuoteMarketResponse extends TigerResponse {
 
 Response data can be accessed using the `QuoteMarketResponse.getMarketItems()` method, which returns a list of `marketItem` objects. The `com.tigerbrokers.stock.openapi.client.https.domain.quote.item.MarketItem` properties are as follows:
 
-| Field        | Type   | Description                                                                                                                                                                                                                                                                                 |
-| ------------ | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| market       | string | Market code (US: US stocks, HK: Hong Kong stocks, CN: Shanghai and Shenzhen stocks)                                                                                                                                                                                                         |
-| marketStatus | string | Market status description, non-fixed value, includes holiday information, such as: "Not Yet Opened", "Closed", "Trading", "Closed Independence Day". Differentiated by lang parameter for Chinese/English text. This field can be used for market status reminder display.                  |
-| status       | string | Market status (NOT_YET_OPEN: Not yet open, PRE_HOUR_TRADING: Pre-market trading, TRADING: Trading, MIDDLE_CLOSE: Midday break, POST_HOUR_TRADING: After-hours trading, CLOSING: Closed, EARLY_CLOSED: Early close, MARKET_CLOSED: Market closed)                                            |
-| openTime     | string | Most recent opening/trading time MM-dd HH:mm:ss format, e.g.: when market=US, openTime="07-04 09:30:00 EDT", where EDT is Eastern Time. When market is CN or HK, openTime="01-13 09:30:00", openTime doesn't return timezone. For other markets, corresponding market timezone is returned. |
+| Field        | Type   | Description                                                                                                                                                                                                                                                                |
+| ------------ | ------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| market       | string | Market code (US: US stocks)                                                                                                                                                                                                                                                |
+| marketStatus | string | Market status description, non-fixed value, includes holiday information, such as: "Not Yet Opened", "Closed", "Trading", "Closed Independence Day". Differentiated by lang parameter for Chinese/English text. This field can be used for market status reminder display. |
+| status       | string | Market status (NOT_YET_OPEN: Not yet open, PRE_HOUR_TRADING: Pre-market trading, TRADING: Trading, POST_HOUR_TRADING: After-hours trading, CLOSING: Closed, EARLY_CLOSED: Early close, MARKET_CLOSED: Market closed)                                                       |
+| openTime     | string | Most recent opening/trading time MM-dd HH:mm:ss format, e.g.: when market=US, openTime="07-04 09:30:00 EDT", where EDT is Eastern Time.                                                                                                                                    |
 
 Specific fields of `MarketItem` can be accessed through object get methods, such as `getMarket()`, or converted to string format through the `toString()` method.
 
@@ -93,7 +93,7 @@ Provides market trading calendar from 2015 to the end of the current year (exclu
 
 | Parameter  | Type   | Required | Description                                                           |
 | ---------- | ------ | -------- | --------------------------------------------------------------------- |
-| market     | string | Yes      | US for US stocks, HK for Hong Kong stocks, CN for A-shares            |
+| market     | string | Yes      | US for US stocks                                                      |
 | begin_date | string | No       | Calendar start date (inclusive). yyyy-MM-dd format, e.g. '2022-06-01' |
 | end_date   | string | No       | Calendar end date (exclusive). yyyy-MM-dd format                      |
 
@@ -191,11 +191,11 @@ Get a list of all security symbols for a specified market, including delisted or
 
 **Parameters**
 
-| Parameter   | Type    | Required | Description                                                |
-| ----------- | ------- | -------- | ---------------------------------------------------------- |
-| market      | string  | Yes      | US for US stocks, HK for Hong Kong stocks, CN for A-shares |
-| include_otc | boolean | No       | Whether to include OTC securities, default: false          |
-| lang        | string  | No       | Language support: zh_CN, zh_TW, en_US; default: en_US      |
+| Parameter   | Type    | Required | Description                                           |
+| ----------- | ------- | -------- | ----------------------------------------------------- |
+| market      | string  | Yes      | US for US stocks                                      |
+| include_otc | boolean | No       | Whether to include OTC securities, default: false     |
+| lang        | string  | No       | Language support: zh_CN, zh_TW, en_US; default: en_US |
 
 **Response**
 
@@ -250,11 +250,11 @@ Get all security symbols and corresponding names for a specified market.
 
 **Parameters**
 
-| Parameter   | Type    | Required | Description                                                |
-| ----------- | ------- | -------- | ---------------------------------------------------------- |
-| market      | string  | Yes      | US for US stocks, HK for Hong Kong stocks, CN for A-shares |
-| include_otc | boolean | No       | Whether to include OTC securities, default: false          |
-| lang        | string  | No       | Language support: zh_CN, zh_TW, en_US; default: en_US      |
+| Parameter   | Type    | Required | Description                                           |
+| ----------- | ------- | -------- | ----------------------------------------------------- |
+| market      | string  | Yes      | US for US stocks                                      |
+| include_otc | boolean | No       | Whether to include OTC securities, default: false     |
+| lang        | string  | No       | Language support: zh_CN, zh_TW, en_US; default: en_US |
 
 **Response**
 
@@ -443,10 +443,10 @@ For frequency limits, please refer to: [Request Rate Limits](../../docs/ratelimi
 
 **Parameters**
 
-| Parameter | Type   | Required | Description                                                                                                  |
-| --------- | ------ | -------- | ------------------------------------------------------------------------------------------------------------ |
-| symbols   | array  | Yes      | List of stock symbols (maximum 50 per request)                                                               |
-| market    | string | Yes      | US for US stocks, HK for Hong Kong stocks, CN for A-shares, ALL for all markets (refer to Market enum class) |
+| Parameter | Type   | Required | Description                                                        |
+| --------- | ------ | -------- | ------------------------------------------------------------------ |
+| symbols   | array  | Yes      | List of stock symbols (maximum 50 per request)                     |
+| market    | string | Yes      | US for US stocks, ALL for all markets (refer to Market enum class) |
 
 **Response**
 
@@ -473,11 +473,10 @@ Response data can be accessed through the `QuoteDepthResponse.getQuoteDepthItems
 
 The detailed fields for bid/ask levels are as follows:
 
-| Field  | Type   | Description                                                                                     |
-| ------ | ------ | ----------------------------------------------------------------------------------------------- |
-| price  | double | Order price                                                                                     |
-| volume | long   | Order volume                                                                                    |
-| count  | int    | Number of orders (only available for Hong Kong stock market, not available for US stock market) |
+| Field  | Type   | Description  |
+| ------ | ------ | ------------ |
+| price  | double | Order price  |
+| volume | long   | Order volume |
 
 **Example**
 
@@ -574,7 +573,7 @@ Get tick-by-tick trade data. This interface supports both querying full tick rec
 
 | Parameter     | Type    | Required | Description                                                                                                                                                                                                                                                                                                                                                                            |
 | ------------- | ------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| symbols       | array   | Yes      | List of stock symbols, supports China Connect stocks, Hong Kong stocks, and US stocks                                                                                                                                                                                                                                                                                                  |
+| symbols       | array   | Yes      | List of stock symbols, supports US stocks                                                                                                                                                                                                                                                                                                                                              |
 | trade_session | String  | No       | TradeSession enum object, Pre-market: PreMarket, Regular: Regular, After-hours: AfterHours. Default is Regular                                                                                                                                                                                                                                                                         |
 | beginIndex    | long    | Yes      | Starting index, daily index starts from 0. If both beginIndex and endIndex are set to -1, returns the latest tick data. **For subsequent queries, use the endIndex from the previous query as beginIndex for continuous querying**. Returns data as a half-open interval, e.g., beginIndex=1, endIndex=100 returns records 1 to 99, next query should set beginIndex=100, endIndex=200 |
 | endIndex      | long    | Yes      | Ending index. **The difference between ending index and starting index cannot exceed 2000, when greater than 2000, it defaults to returning 200 records starting from the starting index**. When the limit parameter is less than the difference between start and end indices, only returns limit number of tick data starting from the start index                                   |
