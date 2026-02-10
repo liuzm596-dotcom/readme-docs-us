@@ -16,7 +16,7 @@ OpenAPI is suitable for quantitative investors with a basic understanding in qua
 
 ## For Individual Investors:
 
-Simply open and fund your TradeUP account in order to apply for OpenAPI access. Login to your TradeUP account on the <Anchor label="Developer Platform" target="_blank" href="https://www.tradeup.com/login?next=https%3A%2F%2Fdeveloper.tradeup.com%2Fprofile&lang=en_US">Developer Platform</Anchor> to complete the onboarding process. Please note your OpenAPI Account ID circled below, which differs from your TradeUP Account ID.
+Simply open and fund your TradeUP account in order to apply for OpenAPI access. Login to your TradeUP account on the <Anchor label="Developer Platform" target="_blank" href="https://www.tradeup.com/login?next=https%3A%2F%2Fdeveloper.tradeup.com%2Fprofile&lang=en_US">Developer Platform</Anchor> to complete the onboarding process. We recommend using Chrome browser to open.**Please note your OpenAPI Account ID circled below, which differs from your TradeUP Account ID.
 
 ![](https://files.readme.io/f9696a725bf41222d8c1a6521cf800ab09633578a511575cecd17c8decd35020-image.png)
 
@@ -45,8 +45,6 @@ Institutional users will be required to enter a `secret_key` in the properties c
 Once approved, you can refer to the quick start documentation for integration. If you encounter any issues during the setup process, please contact us at **[service@tradeup.com](mailto:service@tradeup.com)**.
 
 ## Developer Registration Information
-
-In order to access OpenAPI, you will need to open and fund your TradeUP account, and then [apply for OpenAPI](https://tradeupopenapi.readme.io/docs/account-type) permissions.
 
 During the OpenAPI registration process, you will be asked to sign an API authorization agreement. You will then be prompted to fill in your preferred account configuration and click “update”:
 
@@ -108,26 +106,11 @@ During the OpenAPI registration process, you will be asked to sign an API author
 
 Only active accounts with a balance will be displayed in your Developer Platform or Institutional Hub OpenAPI Authority. If a user has both an active Prime Account and a Paper Account, they will both be shown on the OpenAPI Dashboard.
 
-## For Retail users, Register through Personal Center
+## For Retail users
 
-Before using the API, please first open permissions. Individual users should visit the API official website to <Anchor label="register developer identity" target="_blank" href="https://www.tradeup.com/login?next=https%3A%2F%2Fdeveloper.tradeup.com%2Fprofile&lang=en_US">register developer identity</Anchor>.
-**We recommend using Chrome browser to open.**
+Retail users please visit <Anchor label="Developer Platform" target="_blank" href="https://www.tradeup.com/login?next=https%3A%2F%2Fdeveloper.tradeup.com%2Fprofile&lang=en_US">Developer Platform</Anchor>*
 
-**Note: Opening Open API requires opening an account with Tiger and making a deposit, and the developer and user will be required to sign an API authorization agreement.**
-
-You will then need to complete the registration of developer information on this page. Please fill in and submit your information.
-
-**After successful registration, you can obtain the following information on this page:**
-
-* **tigerId:** A unique ID assigned by the open platform to each developer, used to identify a developer. All API interface calls will use tigerId.
-* **account:** The user's fund account, which needs to be used when requesting trading-related interfaces. Specifically divided into Global Account, Prime Account, and Paper Account:
-  * **Global Account**: Starts with uppercase letter U, such as: U12300123,
-  * **Prime Account**: A shorter string of numbers (5 to 10 digits), such as: 51230321,
-  * **Paper Trading Account**: 17 digits, such as: 20191106192858300,
-
-After successfully registering developer information, only fund accounts and paper accounts that have been successfully deposited will be returned. If both the user's Global Account and Prime Account have been successfully deposited, both will be returned.
-
-**Developer Registration Page:** You can register with your mobile phone number and verification code.
+Developer Registration Page:** You can register with your mobile phone number and verification code.
 
 ![](https://files.readme.io/cab92e8cb72cae990a66b7875d50181a32fbe6b7d396d8aeea1029b0d0a31a5f-image.png)
 
@@ -156,9 +139,9 @@ license=TBHK
 env=PROD
 ```
 
-### ## For Institutional user, Register through Institution Center
+### ## For Institutional user
 
-Institutional users please visit <Anchor label="Institution Account Center" target="_blank" href="https://www.tradeup.com/acct/auth/login?next=%2F">Institution Account Center</Anchor>
+Institutional users please visit [Institution Account Center](\(https://www.tradeup.com/acct/auth/login?next=%2F)
 
 After the account is opened and funds are injected, you can log in to the Tiger account in the institution account center and go to "Trade Setting > OpenAPI Authority" to complete the opening process.
 
