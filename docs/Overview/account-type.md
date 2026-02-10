@@ -106,9 +106,7 @@ During the OpenAPI registration process, you will be asked to sign an API author
 
 Only active accounts with a balance will be displayed in your Developer Platform or Institutional Hub OpenAPI Authority. If a user has both an active Prime Account and a Paper Account, they will both be shown on the OpenAPI Dashboard.
 
-<br />
-
-<br />
+## RSA Keys**
 
 OpenAPI uses RSA encryption for authentication. The RSA bidirectional signature authentication mechanism is used to prevent interface requests from being maliciously tampered with. _Users must save their private keys locally._
 
@@ -121,7 +119,10 @@ OpenAPI uses RSA encryption for authentication. The RSA bidirectional signature 
 <Callout icon="⚠️" theme="warn">
   **Attention:**
 
-  The Python SDK private key format is different from that used by the Java SDK. The Python private key uses PKCS#1. Please ensure your private key is in the correct format.
+  * Java SDK: Requires PKCS#8 format private key
+  * Python SDK: Requires PKCS#1 format private key
+
+  **Note:** When SDK calls encounter exceptions, please first check private key format compatibility
 </Callout>
 
 ## For Retail users
