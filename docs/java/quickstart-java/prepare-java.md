@@ -70,11 +70,11 @@ For detailed instructions, please see the Installing IDE
 
 ## Developer Registration Information
 
-In order to access OpenAPI, you will need to open and fund your TradeUP account, and then apply for OpenAPI permissions.
+In order to access OpenAPI, you will need to open and fund your TradeUP account, and then [apply for OpenAPI]() permissions.
 
-For detailed instructions for individual investors, see the [Developer Registration Information](https://tradeupopenapi.readme.io/docs/account-type#for-retail-users-register-through-personal-center)
+For detailed instructions for individual investors, see the <Anchor label="Developer Registration Information" target="_blank" href="https://tradeupopenapi.readme.io/docs/account-type#for-individual-investors">Developer Registration Information</Anchor>
 
-For detailed instructions for institutional investors, see the [Developer Registration Information](https://tradeupopenapi.readme.io/docs/account-type#-for-institutional-user-register-through-institution-center)
+For detailed instructions for institutional investors, see the <Anchor label="Developer Registration Information" target="_blank" href="https://tradeupopenapi.readme.io/docs/account-type#for-institutional-investors">Developer Registration Information</Anchor>
 
 ## RSA Keys
 
