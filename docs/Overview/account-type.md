@@ -20,19 +20,33 @@ Simply open and fund your TradeUP account in order to apply for OpenAPI access. 
 
 <Image align="center" border={false} width="700px" src="https://files.readme.io/8c831ae69660843b2b556b1a30297b44eb36d4dacf9de1cb7bbfea5b5542c54a-image.png" />
 
+<Image border={false} src="https://files.readme.io/df72b246187c879a9e422a602c2b1a10aa441e5db25316c7f10d0495854b5895-image.png" />
+
+<br />
+
 ## For Institutional Investors:
 
 Once your account has been opened and funded, you can log in to your TradeUP account on the <Anchor label="Institutional Hub" target="_blank" href="https://www.tradeup.com/acct/auth/login?next=%2F">Institutional Hub</Anchor>. Head to Trade Setting > OpenAPI Authority to complete the onboarding process.
 
 <Image align="center" border={false} width="400px" src="https://files.readme.io/29dd470ad238d5897dd6568d78f573071a798cf328041736522482eb5ce4f98e-image.png" />
 
+<Image border={false} src="https://files.readme.io/6d0a8197a12a67a78caafc556de0b3d67cb2a204c5310951b21bbcb445f71728-image.png" />
+
+<br />
+
 Please find your OpenAPI Account ID on the User Data tab by clicking the edit button. Note that this is different from       your TradeUP Account ID.
 
 <Image align="center" border={false} src="https://files.readme.io/20fcaa70af13df6e2d53ec3fe815c6839e108301d55fce1f7745217f628762af-image.png" />
 
+<Image border={false} src="https://files.readme.io/7547b08e4a36004b6659b904c6c2d1807b72968431f9e95f4acdfe73f69a4db8-image.png" />
+
+<br />
+
 Institutional users will be required to enter a `secret_key` in the properties configuration file, which you can find circled below.
 
 <Image border={false} src="https://files.readme.io/d4c01bc13397d08cd0188ba0a81a027d94ac849b6787d389457746da063f8aaf-image.png" />
+
+<Image border={false} src="https://files.readme.io/c5c7960487bb0f987712844cc444c7907d0e08341acc319efcd05fa0a3c9fbab-image.png" />
 
 <br />
 
@@ -117,7 +131,7 @@ After the account is opened and funds are injected, you can log in to the Tiger 
 
 <Image border={false} src="https://files.readme.io/379dc193f321a071fc0b47b3a66d6df0ae4d2e762a71cae4e77194578934c666-image.png" />
 
-<Image border={false} src="https://files.readme.io/804ab2a44bf7e82a26f43c8dd0e8e51aba1323722a0b5d77908ef04d753939ab-image.png" />
+<Image border={false} src="https://files.readme.io/4f79eaf77c3e4f94b6e6b31c2dbf175a9261c115d2a383f9f5cf89a4dcda6095-image.png" />
 
 <br />
 
@@ -130,7 +144,7 @@ After the account is opened and funds are injected, you can log in to the Tiger 
 
 <Image border={false} src="https://files.readme.io/2f3f43c83695379d41b9b3259138a713ffbd8a56ab9095020aacd8b5233abf1e-image.png" />
 
-<Image border={false} src="https://files.readme.io/1b3809d88f9442b62a10f08de5f06d3e5eb234b2cc7437208fe45a4b5d3bf381-image.png" />
+<Image border={false} src="https://files.readme.io/4904b113d93aeb3cc70fa623550e40c9bd8a4a272708c164804678973cbcc69a-image.png" />
 
 <br />
 
@@ -142,6 +156,10 @@ After the account is opened and funds are injected, you can log in to the Tiger 
 **Note:** When SDK calls encounter exceptions, please first check private key format compatibility
 
 <Image border={false} src="https://files.readme.io/760d83bba3a5bfe403e11a58f750eeeaf425f59aa0062884ee2063054cf7e17f-image.png" />
+
+<Image border={false} src="https://files.readme.io/ec59db56747d96435d3b01173e0102c7e858bb109eaf6551e5de825be7c9a105-image.png" />
+
+<br />
 
 The generated configuration file tiger_openapi_config.properties has the following format. The account is the default account, which can be switched between live trading account and paper trading account. For institutional accounts, you also need to configure `secret_key` (obtain from the institutional center).
 
@@ -165,13 +183,13 @@ secret_key=fcfca571-71db-35c1-9352-9a557cc8258d
 
 <Image border={false} src="https://files.readme.io/e3af30ca1a707f11bada5d80caad9a06c6c11a2e2ffb643df8ed777281565256-image.png" />
 
-<Image border={false} src="https://files.readme.io/35d252b65993690e6cd3400722107b8fca4cd15dd275a5b93578759405518544-image.png" />
+<Image border={false} src="https://files.readme.io/afe588cf7ad3ae11030db71f2f7cd00e4e0d7016bcc4843b26e438c8b6afe5dc-image.png" />
 
 <br />
 
 <Image border={false} src="https://files.readme.io/4eaf0df3b8a13a963b8e3ddc66735d38019b62bad5155dd76abda638df66c56d-image.png" />
 
-<Image border={false} src="https://files.readme.io/216d84ad6f36217d860319e71115d63c46cb9b16c9aa012a0c34f09959835263-image.png" />
+<Image border={false} src="https://files.readme.io/35f68be677604137c21c4ec10d820d889c6c7fbef35d8b3a95cff934069dab88-image.png" />
 
 <br />
 
@@ -181,7 +199,7 @@ Each User ID corresponds to one Tiger ID, and each Tiger ID can establish one lo
 
 <Image border={false} src="https://files.readme.io/322e9a5e37b079c5c30eb59892b382e2bea774d4ce1aa822e88fdf8a1fcd1cc7-image.png" />
 
-<Image border={false} src="https://files.readme.io/a60bd7d8113554d93f161d328c86cd9e3d60790372673a5fccec3ee09c634cfb-image.png" />
+<Image border={false} src="https://files.readme.io/f0acd0e79bd2447be025336bab3f3d754b3930ebfd56771090ac401557c16a3e-image.png" />
 
 <br />
 
@@ -189,7 +207,7 @@ The API request permissions corresponding to each User ID are subject to the per
 
 <Image border={false} src="https://files.readme.io/cba3b01fe6547044bcdd1b33d5805684f163ff844577e5c059b2eb6743691a8d-image.png" />
 
-<Image border={false} src="https://files.readme.io/a940b68742ef5a8bb8d0917fdf25b9cd73ab990990f222e391b130029299eae3-image.png" />
+<Image border={false} src="https://files.readme.io/cd71a6a920a077b4aeb9701836cf9924960a0fb77ec4e8f00f9d7a172a066947-image.png" />
 
 <Image border={false} src="https://files.readme.io/f0da490c9164f98befb7301ef22967bfb1e1ac621145b905a7edd1f2d1dc3dbc-image.png" />
 
