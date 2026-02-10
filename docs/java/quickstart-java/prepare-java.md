@@ -66,4 +66,28 @@ You can choose to clone or download the source code from the code repository and
 
 We recommend using [IntelliJ IDEA](https://www.jetbrains.com/idea/) as your integrated development environment.
 
-For detailed instructions, please refer to the Installing IDE section in the overview.
+For detailed instructions, please see the Installing IDE
+
+## Developer Registration Information
+
+In order to access OpenAPI, you will need to open and fund your TradeUP account, and then [apply for OpenAPI]() permissions.
+
+For detailed instructions for individual investors, see the [Developer Registration Information](https://tradeupopenapi.readme.io/docs/account-type#for-retail-users-register-through-personal-center)
+
+For detailed instructions for institutional investors, see the [Developer Registration Information](https://tradeupopenapi.readme.io/docs/account-type#-for-institutional-user-register-through-institution-center)
+
+## RSA Keys
+
+OpenAPI uses RSA encryption for authentication. The RSA bidirectional signature authentication mechanism is used to prevent interface requests from being maliciously tampered with. _Users must save their private keys locally._
+
+<Callout icon="❗️" theme="error">
+  **Please​ store your private key in a local and secure place to prevent unauthorized exposure or loss of personal information.**
+
+  Your private key will not be stored on TradeUP’s server and will disappear automatically when the page is refreshed. If you fail to save your private key, it may be replaced by clicking the ​​re-generate​ button.​
+</Callout>
+
+<Callout icon="⚠️" theme="warn">
+  **Attention:**
+
+  The Python SDK private key format is different from that used by the Java SDK. The Python private key uses PKCS#1. Please ensure your private key is in the correct format.
+</Callout>
