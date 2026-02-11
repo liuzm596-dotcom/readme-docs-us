@@ -21,18 +21,18 @@ Preview an order, returns whether the order can be submitted (i.e., whether the 
 | ---------------- | ------- | -------- | ----------------------------------------------------------------------------------------------------------------------- |
 | account          | string  | Yes      | User authorized account                                                                                                 |
 | symbol           | string  | Yes      | Stock code, e.g., AAPL                                                                                                  |
-| sec_type         | string  | Yes      | Contract type (STK stocks, OPT US stock options, IOPT HK bull/bear certificates)                                        |
+| sec_type         | string  | Yes      | Contract type (STK stocks, OPT US stock options, IOPT)                                                                  |
 | action           | string  | Yes      | Trade direction BUY/SELL                                                                                                |
 | order_type       | string  | Yes      | Order type MKT(market order), LMT(limit order), STP(stop order), STP_LMT(stop limit order), TRAIL(trailing stop order)  |
-| total_quantity   | int     | Yes      | Order quantity (HK stocks, Shanghai-HK Stock Connect, bull/bear certificates have minimum quantity limits)              |
+| total_quantity   | int     | Yes      | Order quantity (bull/bear certificates have minimum quantity limits)                                                    |
 | limit_price      | double  | No       | Limit price, required when order_type is LMT, STP, STP_LMT                                                              |
 | aux_price        | double  | No       | Stock stop price. Required when order_type is STP, STP_LMT; when order_type is TRAIL, this is the trailing amount       |
 | trailing_percent | double  | No       | Trailing stop order percentage, when order_type is TRAIL, aux_price and trailing_percent are mutually exclusive         |
 | outside_rth      | boolean | No       | true: Allow pre-market and after-hours trading (US stocks only), false: Not allowed, default allows                     |
-| market           | string  | No       | Market (US stocks US, HK stocks HK, Shanghai-HK Stock Connect CN)                                                       |
-| currency         | string  | No       | Currency (US stocks USD, HK stocks HKD, Shanghai-HK Stock Connect CNH)                                                  |
+| market           | string  | No       | Market (US stocks US)                                                                                                   |
+| currency         | string  | No       | Currency (US stocks USD)                                                                                                |
 | time_in_force    | string  | No       | Order validity period, can only be DAY (valid for the day) and GTC (valid until cancelled), default is DAY              |
-| exchange         | string  | No       | Exchange (US stocks SMART, HK stocks SEHK, Shanghai-HK Stock Connect SEHKNTL, Shenzhen-HK Stock Connect SEHKSZSE)       |
+| exchange         | string  | No       | Exchange (US stocks SMART)                                                                                              |
 | expiry           | string  | No       | Expiry date (options,  bull/bear certificates only)                                                                     |
 | strike           | string  | No       | Strike price (options,  bull/bear certificates only)                                                                    |
 | right            | string  | No       | Option direction PUT/CALL (options, bull/bear certificates only)                                                        |
@@ -127,7 +127,7 @@ Get order list
 | account    | string      | Yes      | User authorized account: 572386                                                                                                                                                                             |
 | seg_type   | SegmentType | No       | Account segment type, optional values: SegmentType.SEC for securities; SegmentType. SegmentType.FUND for funds, SegmentType.ALL: represents securities Default is SegmentType.SEC                           |
 | sec_type   | string      | No       | ALL/STK/OPT/FUT/FOP/CASH default ALL                                                                                                                                                                        |
-| market     | string      | No       | ALL/US/HK/CN default ALL                                                                                                                                                                                    |
+| market     | string      | No       | ALL/US default ALL                                                                                                                                                                                          |
 | symbol     | string      | No       | Stock code                                                                                                                                                                                                  |
 | expiry     | string      | No       | Expiry date (options, bull/bear certificates only)                                                                                                                                                          |
 | strike     | string      | No       | Strike price (options, bull/bear certificates only)                                                                                                                                                         |
