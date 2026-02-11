@@ -59,7 +59,6 @@ Technical indicator conditions include the following categories: basic indicator
         Market identifier.
         Supported values include:  
         US — U.S. stocks  
-        HK — Hong Kong stocks
       </td>
     </tr>
 
@@ -424,7 +423,7 @@ StockFilter field has the following enum types (import path: `tigeropen.common.c
   </tbody>
 </Table>
 
-> Note: The currency used for price-related filter parameters is determined> by the market of the underlying asset. For example, U.S. stocks would use USD; Hong Kong stocks, HKD, etc.
+> Note: The currency used for price-related filter parameters is determined> by the market of the underlying asset. For example, U.S. stocks would use USD
 
 **Returns**
 
@@ -733,7 +732,7 @@ Get tag values for multi-label association filter fields. Currently only support
 
 **Parameters**
 
-<Table>
+<Table align={["left","left","left","left"]}>
   <thead>
     <tr>
       <th>
@@ -772,7 +771,6 @@ Get tag values for multi-label association filter fields. Currently only support
         Market identifier.
         Supported values include:  
         US — U.S. stocks  
-        HK — Hong Kong stocks
       </td>
     </tr>
 
@@ -803,11 +801,11 @@ Get tag values for multi-label association filter fields. Currently only support
 
 list. Each item as follows:
 
-| Field           | Type        | Description                                                     |
-| --------------- | ----------- | --------------------------------------------------------------- |
-| market          | str         | Market code (e.g., US for U.S. stocks, HK for Hong Kong stocks) |
-| multi_tag_field | str         | Multi‑tag field type (e.g., industry or concept)                |
-| tag_list        | `list[str]` | Set of tags that can be used to filter multi-tag fields         |
+| Field           | Type        | Description                                             |
+| --------------- | ----------- | ------------------------------------------------------- |
+| market          | str         | Market code (e.g., US for U.S. stocks)                  |
+| multi_tag_field | str         | Multi‑tag field type (e.g., industry or concept)        |
+| tag_list        | `list[str]` | Set of tags that can be used to filter multi-tag fields |
 
 **Example**
 
