@@ -41,24 +41,24 @@ Preview an order, returns whether the order can be submitted (i.e., whether the 
 
 **Response**
 
-| Field                | Type    | Description                                                       |
-| -------------------- | ------- | ----------------------------------------------------------------- |
-| account              | String  | Account ID                                                        |
-| initMargin           | Double  | Initial margin after placing order, does not support futures      |
-| maintMargin          | Double  | Maintenance margin after placing order, does not support futures  |
-| equityWithLoan       | Double  | Loanable assets after placing order, does not support futures     |
-| initMarginBefore     | Double  | Initial margin before placing order, does not support futures     |
-| maintMarginBefore    | Double  | Maintenance margin before placing order, does not support futures |
-| equityWithLoanBefore | Double  | Loanable assets before placing order, does not support futures    |
-| marginCurrency       | String  | Margin currency                                                   |
-| commission           | Double  | Estimated commission                                              |
-| gst                  | Double  | Estimated goods and services tax                                  |
-| commissionCurrency   | String  | Estimated commission currency                                     |
-| availableEe          | Double  | Available remaining assets, does not support futures              |
-| excessLiquidity      | Double  | Excess liquidity, does not support futures                        |
-| overnightLiquidation | Double  | Overnight excess liquidity, does not support futures              |
-| isPass               | Boolean | Whether the order can be submitted                                |
-| message              | String  | Error reason for non-submittable order                            |
+| Field                | Type    | Description                             |
+| -------------------- | ------- | --------------------------------------- |
+| account              | String  | Account ID                              |
+| initMargin           | Double  | Initial margin after placing order      |
+| maintMargin          | Double  | Maintenance margin after placing order  |
+| equityWithLoan       | Double  | Loanable assets after placing order     |
+| initMarginBefore     | Double  | Initial margin before placing order     |
+| maintMarginBefore    | Double  | Maintenance margin before placing order |
+| equityWithLoanBefore | Double  | Loanable assets before placing order    |
+| marginCurrency       | String  | Margin currency                         |
+| commission           | Double  | Estimated commission                    |
+| gst                  | Double  | Estimated goods and services tax        |
+| commissionCurrency   | String  | Estimated commission currency           |
+| availableEe          | Double  | Available remaining assets              |
+| excessLiquidity      | Double  | Excess liquidity                        |
+| overnightLiquidation | Double  | Overnight excess liquidity              |
+| isPass               | Boolean | Whether the order can be submitted      |
+| message              | String  | Error reason for non-submittable order  |
 
 **Example**
 
@@ -122,25 +122,25 @@ Get a specific single order
 
 Get order list
 
-| Parameter  | Type        | Required | Description                                                                                                                                                                                                      |
-| ---------- | ----------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| account    | string      | Yes      | User authorized account: 572386                                                                                                                                                                                  |
-| seg_type   | SegmentType | No       | Account segment type, optional values: SegmentType.SEC for securities; SegmentType.FUT for futures; SegmentType.FUND for funds, SegmentType.ALL: represents securities+futures+funds. Default is SegmentType.SEC |
-| sec_type   | string      | No       | ALL/STK/OPT/FUT/FOP/CASH default ALL                                                                                                                                                                             |
-| market     | string      | No       | ALL/US/HK/CN default ALL                                                                                                                                                                                         |
-| symbol     | string      | No       | Stock code                                                                                                                                                                                                       |
-| expiry     | string      | No       | Expiry date (options, warrants, bull/bear certificates only)                                                                                                                                                     |
-| strike     | string      | No       | Strike price (options, warrants, bull/bear certificates only)                                                                                                                                                    |
-| right      | string      | No       | Option direction PUT/CALL (options, warrants, bull/bear certificates only)                                                                                                                                       |
-| start_date | string      | No       | Start time of order placement (when sort_by=LATEST_STATUS_UPDATED, filter by order status update time), format '2018-05-01' or "2018-05-01 10:00:00" (default GMT+8, can specify timezone), closed interval      |
-| end_date   | string      | No       | End time of order placement (when sort_by=LATEST_STATUS_UPDATED, filter by order status update time), format '2018-05-15' or "2018-05-01 10:00:00" (default GMT+8, can specify timezone), open interval          |
-| states     | array       | No       | <span style={{color: '#0099ff'}}>Only supports global accounts</span> Order status, default queries valid orders, reference: Order Status (hyperlink)                                                            |
-| isBrief    | boolean     | No       | <span style={{color: '#0099ff'}}>Only supports global accounts</span> Whether to return simplified order information                                                                                             |
-| limit      | integer     | No       | Default is 100, maximum limit is 300                                                                                                                                                                             |
-| sort_by    | OrderSortBy | No       | <span style={{color: 'Tomato'}}>Only supports omnibus accounts</span> Sort and start/end time action field, LATEST_CREATED/LATEST_STATUS_UPDATED; default: LATEST_CREATED                                        |
-| secret_key | string      | No       | Trader secret key, for institutional users only                                                                                                                                                                  |
-| lang       | string      | No       | Language support (Language enum): zh_CN, zh_TW, en_US, default: en_US                                                                                                                                            |
-| page_token | string      | No       | Pagination query token, other query conditions cannot change when using pageToken for pagination                                                                                                                 |
+| Parameter  | Type        | Required | Description                                                                                                                                                                                                 |
+| ---------- | ----------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| account    | string      | Yes      | User authorized account: 572386                                                                                                                                                                             |
+| seg_type   | SegmentType | No       | Account segment type, optional values: SegmentType.SEC for securities; SegmentType. SegmentType.FUND for funds, SegmentType.ALL: represents securities Default is SegmentType.SEC                           |
+| sec_type   | string      | No       | ALL/STK/OPT/FUT/FOP/CASH default ALL                                                                                                                                                                        |
+| market     | string      | No       | ALL/US/HK/CN default ALL                                                                                                                                                                                    |
+| symbol     | string      | No       | Stock code                                                                                                                                                                                                  |
+| expiry     | string      | No       | Expiry date (options, warrants, bull/bear certificates only)                                                                                                                                                |
+| strike     | string      | No       | Strike price (options, warrants, bull/bear certificates only)                                                                                                                                               |
+| right      | string      | No       | Option direction PUT/CALL (options, warrants, bull/bear certificates only)                                                                                                                                  |
+| start_date | string      | No       | Start time of order placement (when sort_by=LATEST_STATUS_UPDATED, filter by order status update time), format '2018-05-01' or "2018-05-01 10:00:00" (default GMT+8, can specify timezone), closed interval |
+| end_date   | string      | No       | End time of order placement (when sort_by=LATEST_STATUS_UPDATED, filter by order status update time), format '2018-05-15' or "2018-05-01 10:00:00" (default GMT+8, can specify timezone), open interval     |
+| states     | array       | No       | <span style={{color: '#0099ff'}}>Only supports global accounts</span> Order status, default queries valid orders, reference: Order Status (hyperlink)                                                       |
+| isBrief    | boolean     | No       | <span style={{color: '#0099ff'}}>Only supports global accounts</span> Whether to return simplified order information                                                                                        |
+| limit      | integer     | No       | Default is 100, maximum limit is 300                                                                                                                                                                        |
+| sort_by    | OrderSortBy | No       | <span style={{color: 'Tomato'}}>Only supports omnibus accounts</span> Sort and start/end time action field, LATEST_CREATED/LATEST_STATUS_UPDATED; default: LATEST_CREATED                                   |
+| secret_key | string      | No       | Trader secret key, for institutional users only                                                                                                                                                             |
+| lang       | string      | No       | Language support (Language enum): zh_CN, zh_TW, en_US, default: en_US                                                                                                                                       |
+| page_token | string      | No       | Pagination query token, other query conditions cannot change when using pageToken for pagination                                                                                                            |
 
 **Response**
 
@@ -752,7 +752,7 @@ Get transaction records of orders
 | account    | String | Yes                                         | Account, currently only supports prime accounts                                                                                                                                |
 | order_id   | long   | Yes                                         | Global order ID returned after successful order placement, not local order ID. Either order_id or symbol is required. When using orderId, symbol parameter doesn't take effect |
 | symbol     | String | Yes                                         | Stock symbol. Either order_id or symbol is required.                                                                                                                           |
-| sec_type   | String | No, required when querying by symbol        | STK:Stock/FUT:Futures/OPT:Options/WAR:Warrants/IOPT:Bull/Bear Certificates, query all if not specified.                                                                        |
+| sec_type   | String | No, required when querying by symbol        | STK:Stock/OPT:Options/WAR:Warrants/IOPT:Bull/Bear Certificates, query all if not specified.                                                                                    |
 | expiry     | String | No, required when sect_type is OPT/WAR/IOPT | Expiry date                                                                                                                                                                    |
 | right      | String | No, required when sect_type is OPT/WAR/IOPT | CALL/PUT                                                                                                                                                                       |
 | start_date | long   | No                                          | Start time (yyyy-MM-dd HH-mm-ss format needs to be converted to millisecond timestamp)                                                                                         |
