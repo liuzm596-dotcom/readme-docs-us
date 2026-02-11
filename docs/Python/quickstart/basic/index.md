@@ -84,7 +84,7 @@ from tigeropen.common.consts import Market, SecurityType, Currency
 from tigeropen.common.util.contract_utils import stock_contract
 
 # To place an order, you need to first initialize a contract object. The contract object stores contract information, see contract object for details. For methods to create contract objects, please refer to the documentation Basic Operations - Trading - Get Contract section, example as follows:
-# Method 1: Directly construct contract object locally. For futures contract construction methods, please refer to the documentation Basic Operations - Trading - Get Contract section
+# Method 1: Directly construct contract object locally. 
 contract = stock_contract(symbol='TIGR', currency='USD')
 
 # Method 2: Online method to get Contract object, this method is only for stocks
@@ -117,7 +117,7 @@ Order({'account': '164644', 'id': 14275856193552384, 'order_id': None, 'parent_i
 
 ## Subscribe to Market Data
 
-OpenAPI also supports a subscription-push method to receive market data and other information. Below is a sample implementation for subscribing to Apple and AMD stock market data, outputting market snapshots to the console, canceling subscription after 30 seconds, and then disconnecting from the server. 
+OpenAPI also supports a subscription-push method to receive market data and other information. Below is a sample implementation for subscribing to Apple and AMD stock market data, outputting market snapshots to the console, canceling subscription after 30 seconds, and then disconnecting from the server.
 
 The usage is shown in the following example.
 
