@@ -134,20 +134,6 @@ The status of partially filled orders is complex. When the order status is not F
 | STP_LMT | Stop limit order    |
 | TRAIL   | Trailing stop order |
 
-<a id="attach-type" />
-
-### Attached Order Type
-
-`com.tigerbrokers.stock.openapi.client.struct.enums.AttachType`
-
-| Type     | Description              |
-| -------- | ------------------------ |
-| PROFIT   | Attached profit order    |
-| LOSS     | Attached stop loss order |
-| BRACKETS | Attached bracket order   |
-
-<a id="trading-session-type" />
-
 ### Trading Session
 
 `com.tigerbrokers.stock.openapi.client.struct.enums.TradingSessionType`
