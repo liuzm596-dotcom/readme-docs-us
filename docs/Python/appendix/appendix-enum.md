@@ -133,13 +133,12 @@ class Order:
 
 # Order Type
 
-| Type    | Description         |
-| ------- | ------------------- |
-| MKT     | Market Order        |
-| LMT     | Limit Order         |
-| STP     | Stop Order          |
-| STP_LMT | Stop Limit Order    |
-| TRAIL   | Trailing Stop Order |
+| Type    | Description      |
+| ------- | ---------------- |
+| MKT     | Market Order     |
+| LMT     | Limit Order      |
+| STP     | Stop Order       |
+| STP_LMT | Stop Limit Order |
 
 ## Additional Order Types
 
