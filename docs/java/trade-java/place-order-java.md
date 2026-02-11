@@ -80,50 +80,6 @@ Trading order placement interface. For information on how to select underlying a
 
 <br />
 
-* Attached Order Parameters
-
-  > Attached Orders are orders that can achieve profit-taking or stop-loss effects on the main order through attached sub-orders. The types of sub-orders that can be attached include limit orders (can be used for profit-taking) and stop limit orders/stop orders (can be used for stop-loss). Attached orders can be implemented by adding the following parameters
-
-  | Parameter                  | Type    | Description                                                                                                                                                                                                                                                | Attached Stop Loss                                  | Attached Profit Taking                              | Attached Trailing Stop                              | Attached Bracket                                 |
-  | -------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------- | --------------------------------------------------- | --------------------------------------------------- | ------------------------------------------------ |
-  | attach_type                | string  | Attached order type, required when placing attached orders. (order_type should be LMT): PROFIT-profit taking order, LOSS-stop loss order, BRACKETS-bracket order (includes attached profit taking and stop loss orders)                                    | <span style={{color: '#0099ff'}}>Required</span>    | <span style={{color: '#0099ff'}}>Required</span>    | <span style={{color: '#0099ff'}}>Required</span>    | <span style={{color: '#0099ff'}}>Required</span> |
-  | profit_taker_orderId       | int     | Profit taking order ID, can be obtained through the order ID interface. If 0 is passed, the server will automatically generate a profit taking order ID                                                                                                    | <span style={{color: 'Tomato'}}>Not Required</span> | Optional                                            | Optional                                            | Optional                                         |
-  | profit_taker_price         | double  | Profit taking order price, required when placing profit taking orders                                                                                                                                                                                      | <span style={{color: 'Tomato'}}>Not Required</span> | <span style={{color: '#0099ff'}}>Required</span>    | <span style={{color: 'Tomato'}}>Not Required</span> | <span style={{color: '#0099ff'}}>Required</span> |
-  | profit_taker_tif           | string  | Same as time_in_force field, order validity period, can only be DAY (valid for the day) and GTC (valid until cancelled), required when placing profit taking orders                                                                                        | <span style={{color: 'Tomato'}}>Not Required</span> | <span style={{color: '#0099ff'}}>Required</span>    | <span style={{color: 'Tomato'}}>Not Required</span> | <span style={{color: '#0099ff'}}>Required</span> |
-  | profit_taker_rth           | boolean | Same as outside_rth field                                                                                                                                                                                                                                  | <span style={{color: 'Tomato'}}>Not Required</span> | <span style={{color: '#0099ff'}}>Required</span>    | <span style={{color: 'Tomato'}}>Not Required</span> | <span style={{color: '#0099ff'}}>Required</span> |
-  | stop_loss_orderId          | int     | Stop loss order ID, can be obtained through the order ID interface. If 0 is passed, the server will automatically generate a stop loss order ID                                                                                                            | <span style={{color: '#0099ff'}}>Required</span>    | <span style={{color: 'Tomato'}}>Not Required</span> | <span style={{color: 'Tomato'}}>Not Required</span> | <span style={{color: '#0099ff'}}>Required</span> |
-  | stop_loss_price            | double  | Stop loss order price (stop loss order trigger price), required when placing stop loss orders                                                                                                                                                              | <span style={{color: '#0099ff'}}>Required</span>    | <span style={{color: 'Tomato'}}>Not Required</span> | <span style={{color: 'Tomato'}}>Not Required</span> | <span style={{color: '#0099ff'}}>Required</span> |
-  | stop_loss_limit_price      | double  | Stop loss order execution limit price (currently only valid for prime accounts). When the stop loss order limit price is not filled, it's an attached stop loss market order                                                                               | Optional                                            | <span style={{color: 'Tomato'}}>Not Required</span> | <span style={{color: 'Tomato'}}>Not Required</span> | Optional                                         |
-  | stop_loss_tif              | string  | Same as time_in_force field, order validity period, can only be DAY (valid for the day) and GTC (valid until cancelled), required when placing stop loss orders                                                                                            | <span style={{color: '#0099ff'}}>Required</span>    | <span style={{color: 'Tomato'}}>Not Required</span> | <span style={{color: '#0099ff'}}>Required</span>    | <span style={{color: '#0099ff'}}>Required</span> |
-  | stop_loss_trailing_percent | double  | Trailing stop order - stop percentage. When placing trailing stop orders, one of stop percentage (stopLossTrailingPercent) and stop amount (stopLossTrailingAmount) must be filled. If both are filled, the stop percentage will be used as the parameter. | Optional                                            | <span style={{color: 'Tomato'}}>Not Required</span> | <span style={{color: '#0099ff'}}>Choose One</span>  | Optional                                         |
-  | stop_loss_trailing_amount  | double  | Trailing stop order - stop amount. When placing trailing stop orders, one of stop percentage (stopLossTrailingPercent) and stop amount (stopLossTrailingAmount) must be filled. If both are filled, the stop percentage will be used as the parameter.     | Optional                                            | <span style={{color: 'Tomato'}}>Not Required</span> | <span style={{color: '#0099ff'}}>Choose One</span>  | Optional                                         |
-
-  <br />
-* TWAP/VWAP Order Parameters
-
-  > TWAP/VWAP orders only support US stock underlying assets, can only be placed during market hours, do not support pre-market orders
-
-  | Parameter      | Type             | Algorithm Parameter | Description                                                                                 | TWAP                                                | VWAP                                             |
-  | -------------- | ---------------- | ------------------- | ------------------------------------------------------------------------------------------- | --------------------------------------------------- | ------------------------------------------------ |
-  | order_type     | string           |                     | Order type, TWAP/VWAP                                                                       | <span style={{color: '#0099ff'}}>Required</span>    | <span style={{color: '#0099ff'}}>Required</span> |
-  | account        | string           |                     | Capital account                                                                             | <span style={{color: '#0099ff'}}>Required</span>    | <span style={{color: '#0099ff'}}>Required</span> |
-  | symbol         | string           |                     | Stock code e.g.: AAPL                                                                       | <span style={{color: '#0099ff'}}>Required</span>    | <span style={{color: '#0099ff'}}>Required</span> |
-  | sec_type       | string           |                     | Only supports STK                                                                           | <span style={{color: '#0099ff'}}>Required</span>    | <span style={{color: '#0099ff'}}>Required</span> |
-  | total_quantity | boolean          |                     | Order quantity                                                                              | <span style={{color: '#0099ff'}}>Required</span>    | <span style={{color: '#0099ff'}}>Required</span> |
-  | algo_params    | `List<TagValue>` |                     | Algorithm parameters                                                                        | Optional                                            | Optional                                         |
-  | -              | long             | start_time          | Strategy start time (timestamp)                                                             | Optional                                            | Optional                                         |
-  | -              | long             | end_time            | Strategy end time (timestamp)                                                               | Optional                                            | Optional                                         |
-  | -              | string           | participation_rate  | Maximum participation rate (volume as maximum proportion of daily average volume, 0.01-0.5) | <span style={{color: 'Tomato'}}>Not Required</span> | Optional                                         |
-
-  <br />
-* **Return**
-
-  | Name   | Type               | Description                                                |
-  | ------ | ------------------ | ---------------------------------------------------------- |
-  | id     | long               | Unique order ID, can be used to query/modify/cancel orders |
-  | subIds | `List<Long>`       | When attached orders, returns list of sub-order IDs        |
-  | orders | `List<TradeOrder>` | Returns detailed order information                         |
-
 ***
 
 ## Build Contract Object
@@ -348,44 +304,6 @@ System.out.println(JSONObject.toJSONString(response));
     } else {
       System.out.println(response.getMessage());
     }
-```
-
-### TWAP/VWAP Orders
-
-Only supports US stocks, only supports intraday orders. Cannot be modified, but can be cancelled.
-
-```java
-// TWAP order
-TradeOrderRequest twapRequest = TradeOrderRequest.buildTWAPOrder(
-    "572386", "DM", ActionType.BUY, 500,
-    DateUtils.getTimestamp("2023-06-20 09:30:00", TimeZoneId.NewYork),
-    DateUtils.getTimestamp("2023-06-20 11:00:00", TimeZoneId.NewYork),
-     1.5D)
-  .setUserMark("testTWAP001")
-  .setLang(Language.en_US);
-
-TradeOrderResponse twapResponse = client.execute(twapRequest);
-if (twapResponse.isSuccess()) {
-  System.out.println(JSONObject.toJSONString(twapResponse));
-} else {
-  System.out.println(twapResponse.getMessage());
-}
-
-// VWAP order
-TradeOrderRequest vwapRequest = TradeOrderRequest.buildVWAPOrder(
-    "572386", "DM", ActionType.BUY, 500,
-    DateUtils.getTimestamp("2023-06-20 09:30:00", TimeZoneId.NewYork),
-    DateUtils.getTimestamp("2023-06-20 11:00:00", TimeZoneId.NewYork),
-    0.5D, 1.5D)
-  .setUserMark("testVWAP001")
-  .setLang(Language.en_US);
-
-TradeOrderResponse vwapResponse = client.execute(vwapRequest);
-if (vwapResponse.isSuccess()) {
-  System.out.println(JSONObject.toJSONString(vwapResponse));
-} else {
-  System.out.println(vwapResponse.getMessage());
-}
 ```
 
 ### Options Multi-Leg Orders
