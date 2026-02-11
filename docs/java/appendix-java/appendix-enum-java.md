@@ -45,7 +45,6 @@ metadata:
 | ---------- | -------------- |
 | STK        | Stock          |
 | OPT        | US Options     |
-| WAR        | HK Warrants    |
 | IOPT       | HK CBBC        |
 | CASH       | Forex          |
 | FOP        | Future Options |
@@ -245,16 +244,16 @@ Quote subscription subjects: `com.tigerbrokers.stock.openapi.client.struct.enums
 | id                  | Order ID                                                                                                                 |
 | account             | Account number                                                                                                           |
 | symbol              | Underlying symbol, e.g., 'AAPL', '00700', 'ES', 'CN'                                                                     |
-| expiry              | Only for options, warrants, CBBC                                                                                         |
-| strike              | Only for options, warrants, CBBC                                                                                         |
-| right               | Only for options, warrants, CBBC                                                                                         |
+| expiry              | Only for options, CBBC                                                                                                   |
+| strike              | Only for options, CBBC                                                                                                   |
+| right               | Only for options, CBBC                                                                                                   |
 | identifier          | Underlying identifier. For stocks, identifier is the same as symbol.                                                     |
-| multiplier          | Units per lot, only for options, warrants, CBBC                                                                          |
+| multiplier          | Units per lot, only for options, CBBC                                                                                    |
 | action              | Buy/sell direction. BUY means buy, SELL means sell                                                                       |
 | market              | Market. US, HK                                                                                                           |
 | currency            | Currency. USD for US Dollar, HKD for Hong Kong Dollar                                                                    |
 | segType             | Classification by trading type. S for stocks,                                                                            |
-| secType             | STK Stocks, OPT Options, WAR Warrants, IOPT CBBC, CASH FOREX,  FOP Future Options                                        |
+| secType             | STK Stocks, OPT Options, IOPT CBBC, CASH FOREX,  FOP Future Options                                                      |
 | orderType           | Order type. 'MKT' market order/'LMT' limit order/'STP' stop order/'STP_LMT' stop limit order/'TRAIL' trailing stop order |
 | isLong              | Whether it's a long position                                                                                             |
 | totalQuantity       | Order quantity                                                                                                           |
@@ -287,27 +286,27 @@ Quote subscription subjects: `com.tigerbrokers.stock.openapi.client.struct.enums
 
 ### Position Change
 
-| Field         | Description                                                     |
-| ------------- | --------------------------------------------------------------- |
-| account       | User account                                                    |
-| symbol        | Stock symbol                                                    |
-| expiry        | Expiry date - specific to options, warrants, CBBC               |
-| strike        | Strike price - specific to options, warrants, CBBC              |
-| right         | Option direction PUT/CALL - specific to options, warrants, CBBC |
-| identifier    | Underlying identifier                                           |
-| multiplier    | Units per lot - specific to options, warrants, CBBC             |
-| market        | Trading market                                                  |
-| currency      | Currency type                                                   |
-| segType       | Classification by trading type. S for stocks,                   |
-| secType       | Security type                                                   |
-| position      | Position                                                        |
-| positionScale | Position quantity scale factor                                  |
-| averageCost   | Average cost                                                    |
-| latestPrice   | Latest price                                                    |
-| marketValue   | Market value                                                    |
-| unrealizedPnl | Unrealized P&L                                                  |
-| name          | Underlying name                                                 |
-| timestamp     | Server time                                                     |
+| Field         | Description                                            |
+| ------------- | ------------------------------------------------------ |
+| account       | User account                                           |
+| symbol        | Stock symbol                                           |
+| expiry        | Expiry date - specific to options, CBBC                |
+| strike        | Strike price - specific to options, CBBC               |
+| right         | Option direction PUT/CALL - specific to options,  CBBC |
+| identifier    | Underlying identifier                                  |
+| multiplier    | Units per lot - specific to options, CBBC              |
+| market        | Trading market                                         |
+| currency      | Currency type                                          |
+| segType       | Classification by trading type. S for stocks,          |
+| secType       | Security type                                          |
+| position      | Position                                               |
+| positionScale | Position quantity scale factor                         |
+| averageCost   | Average cost                                           |
+| latestPrice   | Latest price                                           |
+| marketValue   | Market value                                           |
+| unrealizedPnl | Unrealized P&L                                         |
+| name          | Underlying name                                        |
+| timestamp     | Server time                                            |
 
 <a id="asset-change" />
 
