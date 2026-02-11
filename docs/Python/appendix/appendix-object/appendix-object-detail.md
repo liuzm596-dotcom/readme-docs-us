@@ -240,7 +240,6 @@ Order object. Order queries will return this object, and placing/modifying order
 | account              | str      | Account to which the order belongs                                                                                                                                                                           |
 | id                   | long     | Global order ID                                                                                                                                                                                              |
 | order_id             | int      | Account auto-increment order number, deprecated                                                                                                                                                              |
-| parent_id            | long     | Parent order ID, currently only used for attached orders in TigerTrade App                                                                                                                                   |
 | order_time           | int      | Order time, 13-digit timestamp in milliseconds                                                                                                                                                               |
 | trade_time           | int      | Order status update time. For filled orders, represents fill time; for cancelled orders, represents successful cancellation time, 13-digit timestamp in milliseconds                                         |
 | update_time          | int      | Order update time. When order properties change (such as order modification), this time will be updated, 13-digit timestamp in milliseconds                                                                  |
@@ -298,9 +297,8 @@ from tigeropen.common.util.contract_utils import stock_contract
 from tigeropen.common.util.order_utils import (market_order,        # Market order
                                             limit_order,         # Limit order
                                             stop_order,          # Stop order
-                                            stop_limit_order,    # Stop limit order
-                                            trail_order,         # Trailing stop order
-                                            order_leg)           # Attached order
+                                            stop_limit_order)    # Stop limit order
+                                           
                         
 contract = stock_contract('AAPL', currency='USD')
 order = limit_order('your account', contract, 'BUY', 100, 150.5)
