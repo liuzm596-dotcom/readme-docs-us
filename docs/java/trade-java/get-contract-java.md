@@ -314,8 +314,8 @@ The data item fields are as follows:
 
       <td>
         `[{"begin":"0","end":"1",
-                                                                                                "tickSize":1.0E-4,"type":"CLOSED"},{"begin":"1","end":"Infinity",
-                                                                                                "tickSize":0.01,"type":"OPEN"}]`
+                                                                                                        "tickSize":1.0E-4,"type":"CLOSED"},{"begin":"1","end":"Infinity",
+                                                                                                        "tickSize":0.01,"type":"OPEN"}]`
       </td>
 
       <td>
@@ -540,14 +540,6 @@ contractRequest = ContractRequest.newRequest(model);
 contractResponse = client.execute(contractRequest);
 System.out.println("return option contract:" + JSONObject.toJSONString(contractResponse));
 
-// Get warrant contract
-ContractModel contractModel = new ContractModel("13745", SecType.WAR.name());
-contractModel.setStrike(719.38D);
-contractModel.setRight(Right.CALL.name());
-contractModel.setExpiry("20211223");
-ContractRequest contractRequest = ContractRequest.newRequest(contractModel);
-ContractResponse contractResponse = client.execute(contractRequest);
-System.out.println("return warrant contract:" + JSONObject.toJSONString(contractResponse));
 
 ```
 
@@ -771,7 +763,7 @@ Data item fields:
       </td>
 
       <td>
-        **Options only**, expiration date for options 
+        **Options only**, expiration date for options
       </td>
     </tr>
 
@@ -838,8 +830,8 @@ Data item fields:
 
       <td>
         `[{"begin":"0","end":"1",
-                                                                                        "tickSize":1.0E-4,"type":"CLOSED"},{"begin":"1","end":"Infinity",
-                                                                                        "tickSize":0.01,"type":"OPEN"}]`
+                                                                                                "tickSize":1.0E-4,"type":"CLOSED"},{"begin":"1","end":"Infinity",
+                                                                                                "tickSize":0.01,"type":"OPEN"}]`
       </td>
 
       <td>
@@ -1113,33 +1105,33 @@ System.out.println("return contracts:" + JSONObject.toJSONString(contractsRespon
 
 ***
 
-## Get Options/Warrants/Bull Bear Certificate Contract List
+## Get Options/Bull Bear Certificate Contract List
 
 **Corresponding Request Class: QuoteContractRequest**
 
 **Input Parameters:**
 
-| Parameter | Type   | Required | Description                                                                    |
-| --------- | ------ | -------- | ------------------------------------------------------------------------------ |
-| symbol    | string | Yes      | Stock symbol                                                                   |
-| sec_type  | string | Yes      | Contract type (OPT: options, WAR: HK warrants, IOPT HK bull bear certificates) |
-| expiry    | String | No       | Expiration date, format: yyyyMMdd, required if OPT                             |
-| lang      | string | No       | Language support: en_US, zh_CN, zh_TW, default: en_US                          |
+| Parameter | Type   | Required | Description                                                  |
+| --------- | ------ | -------- | ------------------------------------------------------------ |
+| symbol    | string | Yes      | Stock symbol                                                 |
+| sec_type  | string | Yes      | Contract type (OPT: options, IOPT HK bull bear certificates) |
+| expiry    | String | No       | Expiration date, format: yyyyMMdd, required if OPT           |
+| lang      | string | No       | Language support: en_US, zh_CN, zh_TW, default: en_US        |
 
 **Return Result:**
 
-| Name       | Type   | Description                                                                   |
-| ---------- | ------ | ----------------------------------------------------------------------------- |
-| symbol     | string | Stock symbol                                                                  |
-| name       | string | Contract name                                                                 |
-| exchange   | string | Exchange                                                                      |
-| market     | string | Market                                                                        |
-| secType    | string | Contract type                                                                 |
-| currency   | string | Currency                                                                      |
-| expiry     | string | Expiration date (options, warrants, bull bear certificates), 20171117         |
-| right      | string | Option direction (options, warrants, bull bear certificates), PUT/CALL        |
-| strike     | string | Strike price                                                                  |
-| multiplier | double | Multiplier, quantity per contract (options, warrants, bull bear certificates) |
+| Name       | Type   | Description                                                         |
+| ---------- | ------ | ------------------------------------------------------------------- |
+| symbol     | string | Stock symbol                                                        |
+| name       | string | Contract name                                                       |
+| exchange   | string | Exchange                                                            |
+| market     | string | Market                                                              |
+| secType    | string | Contract type                                                       |
+| currency   | string | Currency                                                            |
+| expiry     | string | Expiration date (options, bull bear certificates), 20171117         |
+| right      | string | Option direction (options, bull bear certificates), PUT/CALL        |
+| strike     | string | Strike price                                                        |
+| multiplier | double | Multiplier, quantity per contract (options, bull bear certificates) |
 
 **Request Example:**
 
