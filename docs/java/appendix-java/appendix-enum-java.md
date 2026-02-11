@@ -46,7 +46,6 @@ metadata:
 | STK        | Stock          |
 | OPT        | US Options     |
 | IOPT       | HK CBBC        |
-| CASH       | Forex          |
 | FOP        | Future Options |
 | FUND       | Fund           |
 
@@ -253,7 +252,7 @@ Quote subscription subjects: `com.tigerbrokers.stock.openapi.client.struct.enums
 | market              | Market. US, HK                                                                                                           |
 | currency            | Currency. USD for US Dollar, HKD for Hong Kong Dollar                                                                    |
 | segType             | Classification by trading type. S for stocks,                                                                            |
-| secType             | STK Stocks, OPT Options, IOPT CBBC, CASH FOREX,  FOP Future Options                                                      |
+| secType             | STK Stocks, OPT Options, IOPT CBBC, FOP Future Options                                                                   |
 | orderType           | Order type. 'MKT' market order/'LMT' limit order/'STP' stop order/'STP_LMT' stop limit order/'TRAIL' trailing stop order |
 | isLong              | Whether it's a long position                                                                                             |
 | totalQuantity       | Order quantity                                                                                                           |
