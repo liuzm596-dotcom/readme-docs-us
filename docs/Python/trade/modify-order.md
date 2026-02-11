@@ -167,47 +167,8 @@ Modify an existing, submitted order.
         Auxiliary price:
 
         * Trigger price for stop-limit orders
-        * Price difference for trailing-stop orders
 
         **Required when the order type is `LMT`, `STP_LMT`**
-      </td>
-    </tr>
-
-    <tr>
-      <td>
-        trail_stop_price
-      </td>
-
-      <td>
-        float
-      </td>
-
-      <td>
-        No
-      </td>
-
-      <td>
-        Stop price that triggers a trailing stop order.
-        **Required when order_type is `TRAIL`**
-      </td>
-    </tr>
-
-    <tr>
-      <td>
-        trailing_percent
-      </td>
-
-      <td>
-        float
-      </td>
-
-      <td>
-        No
-      </td>
-
-      <td>
-        Trailing stop percentage. Used only for `TRAIL `orders.
-        **Mutually exclusive with aux_price**
       </td>
     </tr>
 
