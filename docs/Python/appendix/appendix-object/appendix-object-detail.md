@@ -543,11 +543,11 @@ A contract refers to the trading object or underlying asset (such as a stock or 
 Common contracts include stock contracts, option contracts, etc. Most contracts include the following elements:
 
 * Symbol - Generally, US and UK contract codes are alphabetic, while Hong Kong and A-share contract codes are numeric, e.g., Tiger Brokers' symbol is TIGR.
-* Security Type - Common contract types include: STK (stock), OPT (option), CASH (forex), e.g., Tiger Brokers stock contract type is STK.
+* Security Type - Common contract types include: STK (stock), OPT (option), CASH, e.g., Tiger Brokers stock contract type is STK.
 * Currency - Common currencies include USD (US Dollar)
 * Exchange - STK type contracts generally don't use the exchange field as orders are automatically routed.
 
-Most stocks, CFDs, indices, or forex pairs can be uniquely determined by these four attributes. Due to their nature, more complex contracts (such as options) require some additional information. Here are several common contract types and their constituent elements:
+Most stocks, CFDs, or indices pairs can be uniquely determined by these four attributes. Due to their nature, more complex contracts (such as options) require some additional information. Here are several common contract types and their constituent elements:
 
 ## Stocks:
 
@@ -724,7 +724,7 @@ Option filter parameter object
 | market              | Market. US, HK                                                                                                           |
 | currency            | Currency. USD US Dollar, HKD Hong Kong Dollar                                                                            |
 | segType             | Classification by trading type. S for stocks                                                                             |
-| secType             | STK Stocks, OPT Options, IOPT CBBC, CASH FOREX                                                                           |
+| secType             | STK Stocks, OPT Options, IOPT CBBC                                                                                       |
 | orderType           | Order type. 'MKT' market order/'LMT' limit order/'STP' stop order/'STP_LMT' stop limit order/'TRAIL' trailing stop order |
 | isLong              | Whether long position                                                                                                    |
 | totalQuantity       | Order quantity                                                                                                           |
