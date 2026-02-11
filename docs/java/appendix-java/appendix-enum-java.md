@@ -25,15 +25,10 @@ metadata:
 
 `com.tigerbrokers.stock.openapi.client.struct.enums.Market`
 
-| Identifier | Market           |
-| ---------- | ---------------- |
-| ALL        | All              |
-| US         | US Stocks        |
-| HK         | Hong Kong Stocks |
-| CN         | A-Shares         |
-| SG         | Singapore        |
-| AU         | Australia        |
-| NZ         | New Zealand      |
+| Identifier | Market    |
+| ---------- | --------- |
+| ALL        | All       |
+| US         | US Stocks |
 
 <a id="sec-type" />
 
@@ -45,7 +40,6 @@ metadata:
 | ---------- | -------------- |
 | STK        | Stock          |
 | OPT        | US Options     |
-| IOPT       | HK CBBC        |
 | FOP        | Future Options |
 
 <a id="segment-type" />
@@ -65,19 +59,10 @@ metadata:
 
 `com.tigerbrokers.stock.openapi.client.struct.enums.Currency`
 
-| Identifier | Currency Type      |
-| ---------- | ------------------ |
-| ALL        | All                |
-| USD        | US Dollar          |
-| HKD        | Hong Kong Dollar   |
-| CNH        | Chinese Yuan       |
-| SGD        | Singapore Dollar   |
-| AUD        | Australian Dollar  |
-| JPY        | Japanese Yen       |
-| EUR        | Euro               |
-| GBP        | British Pound      |
-| CAD        | Canadian Dollar    |
-| NZD        | New Zealand Dollar |
+| Identifier | Currency Type |
+| ---------- | ------------- |
+| ALL        | All           |
+| USD        | US Dollar     |
 
 <a id="order-status" />
 
@@ -141,15 +126,13 @@ The status of partially filled orders is complex. When the order status is not F
 
 `com.tigerbrokers.stock.openapi.client.struct.enums.OrderType`
 
-| Type    | Description                      |
-| ------- | -------------------------------- |
-| MKT     | Market order                     |
-| LMT     | Limit order                      |
-| STP     | Stop order                       |
-| STP_LMT | Stop limit order                 |
-| TRAIL   | Trailing stop order              |
-| AM      | Auction market order (HK stocks) |
-| AL      | Auction limit order (HK stocks)  |
+| Type    | Description         |
+| ------- | ------------------- |
+| MKT     | Market order        |
+| LMT     | Limit order         |
+| STP     | Stop order          |
+| STP_LMT | Stop limit order    |
+| TRAIL   | Trailing stop order |
 
 <a id="attach-type" />
 
@@ -248,8 +231,8 @@ Quote subscription subjects: `com.tigerbrokers.stock.openapi.client.struct.enums
 | identifier          | Underlying identifier. For stocks, identifier is the same as symbol.                                                     |
 | multiplier          | Units per lot, only for options, CBBC                                                                                    |
 | action              | Buy/sell direction. BUY means buy, SELL means sell                                                                       |
-| market              | Market. US, HK                                                                                                           |
-| currency            | Currency. USD for US Dollar, HKD for Hong Kong Dollar                                                                    |
+| market              | Market. US                                                                                                               |
+| currency            | Currency. USD for US Dollar                                                                                              |
 | segType             | Classification by trading type. S for stocks,                                                                            |
 | secType             | STK Stocks, OPT Options, IOPT CBBC, FOP Future Options                                                                   |
 | orderType           | Order type. 'MKT' market order/'LMT' limit order/'STP' stop order/'STP_LMT' stop limit order/'TRAIL' trailing stop order |
@@ -404,7 +387,6 @@ Quote subscription subjects: `com.tigerbrokers.stock.openapi.client.struct.enums
 | usQuoteBasic             | Nasdaq Basic                      |
 | usStockQuote             | US Stock Quote                    |
 | usStockQuoteLv2Totalview | Nasdaq Basic+TotalView            |
-| hkStockQuoteLv2          | HK Stock L2 Depth Quote           |
 | usOptionQuote            | Option L1 Real-time Quote         |
 | CBOEFuturesQuoteLv2      | Chicago Board Options Exchange L2 |
 
@@ -451,14 +433,6 @@ Quote subscription subjects: `com.tigerbrokers.stock.openapi.client.struct.enums
 | US_MARKET_CENTER_CLOSING_TRADE                | US     | Market center closing trade                |
 | US_QUALIFIED_CONTINGENT_TRADE                 | US     | Qualified contingent trade                 |
 | US_CONSOLIDATED_LAST_PRICE_PER_LISTING_PACKET | US     | Consolidated last price per listing packet |
-| HK_AUTOMATCH_NORMAL                           | HK     | Automatic matching                         |
-| HK_ODD_LOT_TRADE                              | HK     | Odd lot trade                              |
-| HK_AUCTION_TRADE                              | HK     | Auction trade                              |
-| HK_OVERSEAS_TRADE                             | HK     | Overseas trade                             |
-| HK_LATE_TRADE_OFF_EXCHG                       | HK     | Pre-opening trade                          |
-| HK_NON_DIRECT_OFF_EXCHG_TRADE                 | HK     | Non-automatic matching                     |
-| HK_DIRECT_OFF_EXCHG_TRADE                     | HK     | Same broker automatic matching             |
-| HK_AUTOMATIC_INTERNALIZED                     | HK     | Same broker non-automatic matching         |
 
 <a id="scanner-base-stock-field" />
 
