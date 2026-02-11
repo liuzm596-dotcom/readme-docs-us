@@ -48,7 +48,6 @@ metadata:
 | WAR        | HK Warrants    |
 | IOPT       | HK CBBC        |
 | CASH       | Forex          |
-| FUT        | Futures        |
 | FOP        | Future Options |
 | FUND       | Fund           |
 
@@ -62,7 +61,6 @@ metadata:
 | ---------- | ------------ |
 | ALL        | All          |
 | SEC        | Securities   |
-| FUT        | Futures      |
 
 <a id="currency" />
 
@@ -216,7 +214,6 @@ Quote subscription subjects: `com.tigerbrokers.stock.openapi.client.struct.enums
 | Position    | Positions                 |
 | Quote       | Stock quotes              |
 | Option      | Option quotes             |
-| Future      | Future quotes             |
 | QuoteDepth  | Stock depth quotes        |
 | TradeTick   | Stock tick-by-tick trades |
 
@@ -243,48 +240,48 @@ Quote subscription subjects: `com.tigerbrokers.stock.openapi.client.struct.enums
 
 ### Order Change
 
-| Field               | Description                                                                                                               |
-| ------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| id                  | Order ID                                                                                                                  |
-| account             | Account number                                                                                                            |
-| symbol              | Underlying symbol, e.g., 'AAPL', '00700', 'ES', 'CN'                                                                      |
-| expiry              | Only for options, warrants, CBBC                                                                                          |
-| strike              | Only for options, warrants, CBBC                                                                                          |
-| right               | Only for options, warrants, CBBC                                                                                          |
-| identifier          | Underlying identifier. For stocks, identifier is the same as symbol. For futures, includes contract month, e.g., 'CN2201' |
-| multiplier          | Units per lot, only for futures, options, warrants, CBBC                                                                  |
-| action              | Buy/sell direction. BUY means buy, SELL means sell                                                                        |
-| market              | Market. US, HK                                                                                                            |
-| currency            | Currency. USD for US Dollar, HKD for Hong Kong Dollar                                                                     |
-| segType             | Classification by trading type. S for stocks, C for futures                                                               |
-| secType             | STK Stocks, OPT Options, WAR Warrants, IOPT CBBC, CASH FOREX, FUT Futures, FOP Future Options                             |
-| orderType           | Order type. 'MKT' market order/'LMT' limit order/'STP' stop order/'STP_LMT' stop limit order/'TRAIL' trailing stop order  |
-| isLong              | Whether it's a long position                                                                                              |
-| totalQuantity       | Order quantity                                                                                                            |
-| totalQuantityScale  | Order quantity scale factor. If totalQuantity=111, totalQuantityScale=2, then actual totalQuantity=111*10^(-2)=1.11       |
-| filledQuantity      | Total filled quantity (cumulative for orders filled in multiple transactions)                                             |
-| filledQuantityScale | Filled quantity scale factor                                                                                              |
-| avgFillPrice        | Average fill price                                                                                                        |
-| limitPrice          | Limit order price                                                                                                         |
-| stopPrice           | Stop price                                                                                                                |
-| realizedPnl         | Realized P&L (only available for prime accounts)                                                                          |
-| status              | [Order Status](/docs/appendix-enum-java#order-status)                                                                     |
-| replaceStatus       | [Order Replace Status](/docs/appendix-enum-java#order-replace-status)                                                     |
-| cancelStatus        | [Order Cancel Status](/docs/appendix-enum-java#order-cancel-status)                                                       |
-| outsideRth          | Whether pre-market/after-hours trading is allowed, only applies to US stocks                                              |
-| canModify           | Whether the order can be modified                                                                                         |
-| canCancel           | Whether the order can be cancelled                                                                                        |
-| liquidation         | Whether it's a liquidation order                                                                                          |
-| name                | Underlying name                                                                                                           |
-| source              | Order source (from 'OpenApi', or other)                                                                                   |
-| errorMsg            | Error message                                                                                                             |
-| attrDesc            | Order description                                                                                                         |
-| commissionAndFee    | Total commission and fees                                                                                                 |
-| openTime            | Order placement time                                                                                                      |
-| timestamp           | Last update time of order status                                                                                          |
-| userMark            | Custom annotation                                                                                                         |
-| totalCashAmount     | Total order amount (for cash amount orders only)                                                                          |
-| filledCashAmount    | Filled amount (for cash amount orders only)                                                                               |
+| Field               | Description                                                                                                              |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| id                  | Order ID                                                                                                                 |
+| account             | Account number                                                                                                           |
+| symbol              | Underlying symbol, e.g., 'AAPL', '00700', 'ES', 'CN'                                                                     |
+| expiry              | Only for options, warrants, CBBC                                                                                         |
+| strike              | Only for options, warrants, CBBC                                                                                         |
+| right               | Only for options, warrants, CBBC                                                                                         |
+| identifier          | Underlying identifier. For stocks, identifier is the same as symbol.                                                     |
+| multiplier          | Units per lot, only for options, warrants, CBBC                                                                          |
+| action              | Buy/sell direction. BUY means buy, SELL means sell                                                                       |
+| market              | Market. US, HK                                                                                                           |
+| currency            | Currency. USD for US Dollar, HKD for Hong Kong Dollar                                                                    |
+| segType             | Classification by trading type. S for stocks,                                                                            |
+| secType             | STK Stocks, OPT Options, WAR Warrants, IOPT CBBC, CASH FOREX,  FOP Future Options                                        |
+| orderType           | Order type. 'MKT' market order/'LMT' limit order/'STP' stop order/'STP_LMT' stop limit order/'TRAIL' trailing stop order |
+| isLong              | Whether it's a long position                                                                                             |
+| totalQuantity       | Order quantity                                                                                                           |
+| totalQuantityScale  | Order quantity scale factor. If totalQuantity=111, totalQuantityScale=2, then actual totalQuantity=111*10^(-2)=1.11      |
+| filledQuantity      | Total filled quantity (cumulative for orders filled in multiple transactions)                                            |
+| filledQuantityScale | Filled quantity scale factor                                                                                             |
+| avgFillPrice        | Average fill price                                                                                                       |
+| limitPrice          | Limit order price                                                                                                        |
+| stopPrice           | Stop price                                                                                                               |
+| realizedPnl         | Realized P&L (only available for prime accounts)                                                                         |
+| status              | [Order Status](/docs/appendix-enum-java#order-status)                                                                    |
+| replaceStatus       | [Order Replace Status](/docs/appendix-enum-java#order-replace-status)                                                    |
+| cancelStatus        | [Order Cancel Status](/docs/appendix-enum-java#order-cancel-status)                                                      |
+| outsideRth          | Whether pre-market/after-hours trading is allowed, only applies to US stocks                                             |
+| canModify           | Whether the order can be modified                                                                                        |
+| canCancel           | Whether the order can be cancelled                                                                                       |
+| liquidation         | Whether it's a liquidation order                                                                                         |
+| name                | Underlying name                                                                                                          |
+| source              | Order source (from 'OpenApi', or other)                                                                                  |
+| errorMsg            | Error message                                                                                                            |
+| attrDesc            | Order description                                                                                                        |
+| commissionAndFee    | Total commission and fees                                                                                                |
+| openTime            | Order placement time                                                                                                     |
+| timestamp           | Last update time of order status                                                                                         |
+| userMark            | Custom annotation                                                                                                        |
+| totalCashAmount     | Total order amount (for cash amount orders only)                                                                         |
+| filledCashAmount    | Filled amount (for cash amount orders only)                                                                              |
 
 <a id="postion-change" />
 
@@ -301,7 +298,7 @@ Quote subscription subjects: `com.tigerbrokers.stock.openapi.client.struct.enums
 | multiplier    | Units per lot - specific to options, warrants, CBBC             |
 | market        | Trading market                                                  |
 | currency      | Currency type                                                   |
-| segType       | Classification by trading type. S for stocks, C for futures     |
+| segType       | Classification by trading type. S for stocks,                   |
 | secType       | Security type                                                   |
 | position      | Position                                                        |
 | positionScale | Position quantity scale factor                                  |
@@ -316,21 +313,21 @@ Quote subscription subjects: `com.tigerbrokers.stock.openapi.client.struct.enums
 
 ### Asset Change
 
-| Field              | Description                                                 |
-| ------------------ | ----------------------------------------------------------- |
-| account            | User account                                                |
-| currency           | Currency type                                               |
-| segType            | Classification by trading type. S for stocks, C for futures |
-| availableFunds     | Available funds (including loan value - initial margin)     |
-| excessLiquidity    | Excess liquidity (loan value - maintenance margin)          |
-| netLiquidation     | Net liquidation value                                       |
-| equityWithLoan     | Equity with loan value (loan value assets)                  |
-| buyingPower        | Buying power                                                |
-| cashBalance        | Account cash balance                                        |
-| grossPositionValue | Gross position value                                        |
-| initMarginReq      | Current initial margin requirement                          |
-| maintMarginReq     | Current maintenance margin requirement                      |
-| timestamp          | Server time                                                 |
+| Field              | Description                                             |
+| ------------------ | ------------------------------------------------------- |
+| account            | User account                                            |
+| currency           | Currency type                                           |
+| segType            | Classification by trading type. S for stocks            |
+| availableFunds     | Available funds (including loan value - initial margin) |
+| excessLiquidity    | Excess liquidity (loan value - maintenance margin)      |
+| netLiquidation     | Net liquidation value                                   |
+| equityWithLoan     | Equity with loan value (loan value assets)              |
+| buyingPower        | Buying power                                            |
+| cashBalance        | Account cash balance                                    |
+| grossPositionValue | Gross position value                                    |
+| initMarginReq      | Current initial margin requirement                      |
+| maintMarginReq     | Current maintenance margin requirement                  |
+| timestamp          | Server time                                             |
 
 <a id="quote-change" />
 
@@ -350,7 +347,7 @@ Quote subscription subjects: `com.tigerbrokers.stock.openapi.client.struct.enums
 | latestTime           |           | Latest price time                                                                                                                                                    |
 | preClose             |           | Previous close                                                                                                                                                       |
 | volume               |           | Daily cumulative volume                                                                                                                                              |
-| amount               |           | Daily cumulative trading amount (not supported for options and futures)                                                                                              |
+| amount               |           | Daily cumulative trading amount (not supported for options)                                                                                                          |
 | open                 |           | Open price                                                                                                                                                           |
 | high                 |           | High price                                                                                                                                                           |
 | low                  |           | Low price                                                                                                                                                            |
@@ -358,9 +355,6 @@ Quote subscription subjects: `com.tigerbrokers.stock.openapi.client.struct.enums
 | marketStatus         |           | Market status, values: Trading/WaitingOpen/OpeningAuction/InAuction/ClosingAuction/Closed/MiddayBreak/AfterHoursTrading/AfterHoursMatching/ExtendedTrading/PreMarket |
 | identifier           |           | Underlying identifier (options only)                                                                                                                                 |
 | openInt              |           | Open interest (options only)                                                                                                                                         |
-| tradeTime            |           | Trading time (futures only)                                                                                                                                          |
-| preSettlement        |           | Previous settlement price (futures only)                                                                                                                             |
-| minTick              |           | Minimum tick size (futures only)                                                                                                                                     |
 | mi                   | p         | Minute latest price                                                                                                                                                  |
 | mi                   | a         | Minute average price                                                                                                                                                 |
 | mi                   | t         | Minute time                                                                                                                                                          |
@@ -415,9 +409,6 @@ Quote subscription subjects: `com.tigerbrokers.stock.openapi.client.struct.enums
 | usStockQuoteLv2Totalview | Nasdaq Basic+TotalView            |
 | hkStockQuoteLv2          | HK Stock L2 Depth Quote           |
 | usOptionQuote            | Option L1 Real-time Quote         |
-| HKEXFuturesQuoteLv2      | Hong Kong Futures Exchange L2     |
-| SGXFuturesQuoteLv2       | Singapore Exchange Derivatives L2 |
-| OSEFuturesQuoteLv2       | Osaka Exchange L2                 |
 | CBOEFuturesQuoteLv2      | Chicago Board Options Exchange L2 |
 
 <a id="order-desc" />
