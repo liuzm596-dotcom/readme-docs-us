@@ -17,27 +17,27 @@ Preview an order, returns whether the order can be submitted (i.e., whether the 
 
 **Parameters**
 
-| Parameter        | Type    | Required | Description                                                                                                                              |
-| ---------------- | ------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| account          | string  | Yes      | User authorized account                                                                                                                  |
-| symbol           | string  | Yes      | Stock code, e.g., AAPL                                                                                                                   |
-| sec_type         | string  | Yes      | Contract type (STK stocks, OPT US stock options, WAR HK warrants, IOPT HK bull/bear certificates)                                        |
-| action           | string  | Yes      | Trade direction BUY/SELL                                                                                                                 |
-| order_type       | string  | Yes      | Order type MKT(market order), LMT(limit order), STP(stop order), STP_LMT(stop limit order), TRAIL(trailing stop order)                   |
-| total_quantity   | int     | Yes      | Order quantity (HK stocks, Shanghai-HK Stock Connect, warrants, bull/bear certificates have minimum quantity limits)                     |
-| limit_price      | double  | No       | Limit price, required when order_type is LMT, STP, STP_LMT                                                                               |
-| aux_price        | double  | No       | Stock stop price. Required when order_type is STP, STP_LMT; when order_type is TRAIL, this is the trailing amount                        |
-| trailing_percent | double  | No       | Trailing stop order percentage, when order_type is TRAIL, aux_price and trailing_percent are mutually exclusive                          |
-| outside_rth      | boolean | No       | true: Allow pre-market and after-hours trading (US stocks only), false: Not allowed, default allows                                      |
-| market           | string  | No       | Market (US stocks US, HK stocks HK, Shanghai-HK Stock Connect CN)                                                                        |
-| currency         | string  | No       | Currency (US stocks USD, HK stocks HKD, Shanghai-HK Stock Connect CNH)                                                                   |
-| time_in_force    | string  | No       | Order validity period, can only be DAY (valid for the day) and GTC (valid until cancelled), default is DAY                               |
-| exchange         | string  | No       | Exchange (US stocks SMART, HK stocks SEHK, Shanghai-HK Stock Connect SEHKNTL, Shenzhen-HK Stock Connect SEHKSZSE)                        |
-| expiry           | string  | No       | Expiry date (options, warrants, bull/bear certificates only)                                                                             |
-| strike           | string  | No       | Strike price (options, warrants, bull/bear certificates only)                                                                            |
-| right            | string  | No       | Option direction PUT/CALL (options, warrants, bull/bear certificates only)                                                               |
-| multiplier       | float   | No       | Multiplier, quantity per lot (options, warrants, bull/bear certificates only)                                                            |
-| local_symbol     | string  | No       | Required for warrants and bull/bear certificates, the 5-digit number under the name in the warrant/bull bear certificate list in the APP |
+| Parameter        | Type    | Required | Description                                                                                                             |
+| ---------------- | ------- | -------- | ----------------------------------------------------------------------------------------------------------------------- |
+| account          | string  | Yes      | User authorized account                                                                                                 |
+| symbol           | string  | Yes      | Stock code, e.g., AAPL                                                                                                  |
+| sec_type         | string  | Yes      | Contract type (STK stocks, OPT US stock options, IOPT HK bull/bear certificates)                                        |
+| action           | string  | Yes      | Trade direction BUY/SELL                                                                                                |
+| order_type       | string  | Yes      | Order type MKT(market order), LMT(limit order), STP(stop order), STP_LMT(stop limit order), TRAIL(trailing stop order)  |
+| total_quantity   | int     | Yes      | Order quantity (HK stocks, Shanghai-HK Stock Connect, bull/bear certificates have minimum quantity limits)              |
+| limit_price      | double  | No       | Limit price, required when order_type is LMT, STP, STP_LMT                                                              |
+| aux_price        | double  | No       | Stock stop price. Required when order_type is STP, STP_LMT; when order_type is TRAIL, this is the trailing amount       |
+| trailing_percent | double  | No       | Trailing stop order percentage, when order_type is TRAIL, aux_price and trailing_percent are mutually exclusive         |
+| outside_rth      | boolean | No       | true: Allow pre-market and after-hours trading (US stocks only), false: Not allowed, default allows                     |
+| market           | string  | No       | Market (US stocks US, HK stocks HK, Shanghai-HK Stock Connect CN)                                                       |
+| currency         | string  | No       | Currency (US stocks USD, HK stocks HKD, Shanghai-HK Stock Connect CNH)                                                  |
+| time_in_force    | string  | No       | Order validity period, can only be DAY (valid for the day) and GTC (valid until cancelled), default is DAY              |
+| exchange         | string  | No       | Exchange (US stocks SMART, HK stocks SEHK, Shanghai-HK Stock Connect SEHKNTL, Shenzhen-HK Stock Connect SEHKSZSE)       |
+| expiry           | string  | No       | Expiry date (options,  bull/bear certificates only)                                                                     |
+| strike           | string  | No       | Strike price (options,  bull/bear certificates only)                                                                    |
+| right            | string  | No       | Option direction PUT/CALL (options, bull/bear certificates only)                                                        |
+| multiplier       | float   | No       | Multiplier, quantity per lot (options,  bull/bear certificates only)                                                    |
+| local_symbol     | string  | No       | Required for and bull/bear certificates, the 5-digit number under the name in the bull bear certificate list in the APP |
 
 **Response**
 
@@ -129,9 +129,9 @@ Get order list
 | sec_type   | string      | No       | ALL/STK/OPT/FUT/FOP/CASH default ALL                                                                                                                                                                        |
 | market     | string      | No       | ALL/US/HK/CN default ALL                                                                                                                                                                                    |
 | symbol     | string      | No       | Stock code                                                                                                                                                                                                  |
-| expiry     | string      | No       | Expiry date (options, warrants, bull/bear certificates only)                                                                                                                                                |
-| strike     | string      | No       | Strike price (options, warrants, bull/bear certificates only)                                                                                                                                               |
-| right      | string      | No       | Option direction PUT/CALL (options, warrants, bull/bear certificates only)                                                                                                                                  |
+| expiry     | string      | No       | Expiry date (options, bull/bear certificates only)                                                                                                                                                          |
+| strike     | string      | No       | Strike price (options, bull/bear certificates only)                                                                                                                                                         |
+| right      | string      | No       | Option direction PUT/CALL (options, bull/bear certificates only)                                                                                                                                            |
 | start_date | string      | No       | Start time of order placement (when sort_by=LATEST_STATUS_UPDATED, filter by order status update time), format '2018-05-01' or "2018-05-01 10:00:00" (default GMT+8, can specify timezone), closed interval |
 | end_date   | string      | No       | End time of order placement (when sort_by=LATEST_STATUS_UPDATED, filter by order status update time), format '2018-05-15' or "2018-05-01 10:00:00" (default GMT+8, can specify timezone), open interval     |
 | states     | array       | No       | <span style={{color: '#0099ff'}}>Only supports global accounts</span> Order status, default queries valid orders, reference: Order Status (hyperlink)                                                       |
@@ -752,7 +752,7 @@ Get transaction records of orders
 | account    | String | Yes                                         | Account, currently only supports prime accounts                                                                                                                                |
 | order_id   | long   | Yes                                         | Global order ID returned after successful order placement, not local order ID. Either order_id or symbol is required. When using orderId, symbol parameter doesn't take effect |
 | symbol     | String | Yes                                         | Stock symbol. Either order_id or symbol is required.                                                                                                                           |
-| sec_type   | String | No, required when querying by symbol        | STK:Stock/OPT:Options/WAR:Warrants/IOPT:Bull/Bear Certificates, query all if not specified.                                                                                    |
+| sec_type   | String | No, required when querying by symbol        | STK:Stock/OPT:Options/IOPT:Bull/Bear Certificates, query all if not specified.                                                                                                 |
 | expiry     | String | No, required when sect_type is OPT/WAR/IOPT | Expiry date                                                                                                                                                                    |
 | right      | String | No, required when sect_type is OPT/WAR/IOPT | CALL/PUT                                                                                                                                                                       |
 | start_date | long   | No                                          | Start time (yyyy-MM-dd HH-mm-ss format needs to be converted to millisecond timestamp)                                                                                         |
