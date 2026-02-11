@@ -183,7 +183,6 @@ Asset information classified by currency.
 | cash_balance        | float | Cash                                          |
 | stock_market_value  | float | Stock market value                            |
 | option_market_value | float | Option market value                           |
-| warrant_value       | float | Warrant market value                          |
 | unrealized_pnl      | float | Unrealized profit and loss                    |
 | realized_pnl        | float | Realized profit and loss                      |
 | exchange_rate       | float | Exchange rate to account base currency        |
@@ -567,8 +566,6 @@ contract = option_contract_by_symbol('JD', expiry='20211015', strike=45.0, put_c
 
 ```
 
-## Hong Kong Warrants
-
 ```python
 from tigeropen.common.util.contract_utils import war_contract_by_symbol
 contract = war_contract_by_symbol('01810', '20221116', 14.52, 'CALL', local_symbol='14759', multiplier=2000,
@@ -590,7 +587,7 @@ See below for specific fields and construction methods
 | ------------------------- | ----- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | identifier                | str   | Unique identifier, stock identifier is same as symbol, option is 21-character identifier, e.g., 'AAPL  220729C00150000',                                                                                                                                                                                                                                                                                                                                                      |
 | symbol                    | str   | Stock ticker, option contract symbol is the underlying asset code                                                                                                                                                                                                                                                                                                                                                                                                             |
-| sec_type                  | str   | STK stock/OPT option/WAR warrant/IOPT CBBC etc., default STK                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| sec_type                  | str   | STK stock/OPT option/IOPT CBBC etc., default STK                                                                                                                                                                                                                                                                                                                                                                                                                              |
 | name                      | str   | Contract name                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 | currency                  | str   | Currency, USD/HKD/CNH                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 | exchange                  | str   | Exchange                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
@@ -598,7 +595,7 @@ See below for specific fields and construction methods
 | strike                    | float | **Options only**, option strike price                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 | multiplier                | float | Quantity per lot                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
 | put_call                  | str   | **Options only**, option direction, CALL or PUT                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| local_symbol              | str   | **Global account only**, Hong Kong stocks used to identify warrants and CBBC                                                                                                                                                                                                                                                                                                                                                                                                  |
+| local_symbol              | str   | **Global account only**, Hong Kong stocks used to identify CBBC                                                                                                                                                                                                                                                                                                                                                                                                               |
 | short_margin              | float | Short margin ratio (deprecated, please use short_initial_margin instead)                                                                                                                                                                                                                                                                                                                                                                                                      |
 | short_initial_margin      | float | Short initial margin ratio                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
 | short_maintenance_margin  | float | Short maintenance margin ratio (has value for prime accounts, no value for global account contracts)                                                                                                                                                                                                                                                                                                                                                                          |
@@ -718,16 +715,16 @@ Option filter parameter object
 | id                  | Order ID                                                                                                                 |
 | account             | Account                                                                                                                  |
 | symbol              | Position symbol, e.g., 'AAPL', '00700', 'ES', 'CN'                                                                       |
-| expiry              | Options, warrants, CBBC only                                                                                             |
-| strike              | Options, warrants, CBBC only                                                                                             |
-| right               | Options, warrants, CBBC only                                                                                             |
+| expiry              | Options, CBBC only                                                                                                       |
+| strike              | Options, CBBC only                                                                                                       |
+| right               | Options, CBBC only                                                                                                       |
 | identifier          | Asset identifier. Stock identifier is same as symbol.                                                                    |
-| multiplier          | Quantity per lot, options, warrants, CBBC only                                                                           |
+| multiplier          | Quantity per lot, options, CBBC only                                                                                     |
 | action              | Buy/sell direction. BUY for buy, SELL for sell                                                                           |
 | market              | Market. US, HK                                                                                                           |
 | currency            | Currency. USD US Dollar, HKD Hong Kong Dollar                                                                            |
 | segType             | Classification by trading type. S for stocks                                                                             |
-| secType             | STK Stocks, OPT Options, WAR Warrants, IOPT CBBC, CASH FOREX                                                             |
+| secType             | STK Stocks, OPT Options, IOPT CBBC, CASH FOREX                                                                           |
 | orderType           | Order type. 'MKT' market order/'LMT' limit order/'STP' stop order/'STP_LMT' stop limit order/'TRAIL' trailing stop order |
 | isLong              | Whether long position                                                                                                    |
 | totalQuantity       | Order quantity                                                                                                           |
@@ -759,27 +756,27 @@ Option filter parameter object
 
 # Position Changes
 
-| Field         | Description                                             |
-| ------------- | ------------------------------------------------------- |
-| account       | User account                                            |
-| symbol        | Stock code                                              |
-| expiry        | Expiry date, options, warrants, CBBC only               |
-| strike        | Strike price, options, warrants, CBBC only              |
-| right         | Option direction PUT/CALL, options, warrants, CBBC only |
-| identifier    | Asset identifier                                        |
-| multiplier    | Lot size, options, warrants, CBBC only                  |
-| market        | Trading market                                          |
-| currency      | Currency type                                           |
-| segType       | Classification by trading type. S for stocks            |
-| secType       | Contract type                                           |
-| position      | Position                                                |
-| positionScale | Position quantity offset                                |
-| averageCost   | Average cost                                            |
-| latestPrice   | Latest price                                            |
-| marketValue   | Market value                                            |
-| unrealizedPnl | Unrealized P&L                                          |
-| name          | Asset name                                              |
-| timestamp     | Server time                                             |
+| Field         | Description                                   |
+| ------------- | --------------------------------------------- |
+| account       | User account                                  |
+| symbol        | Stock code                                    |
+| expiry        | Expiry date, options, CBBC only               |
+| strike        | Strike price, options, CBBC only              |
+| right         | Option direction PUT/CALL, options, CBBC only |
+| identifier    | Asset identifier                              |
+| multiplier    | Lot size, options, CBBC only                  |
+| market        | Trading market                                |
+| currency      | Currency type                                 |
+| segType       | Classification by trading type. S for stocks  |
+| secType       | Contract type                                 |
+| position      | Position                                      |
+| positionScale | Position quantity offset                      |
+| averageCost   | Average cost                                  |
+| latestPrice   | Latest price                                  |
+| marketValue   | Market value                                  |
+| unrealizedPnl | Unrealized P&L                                |
+| name          | Asset name                                    |
+| timestamp     | Server time                                   |
 
 <br />
 
