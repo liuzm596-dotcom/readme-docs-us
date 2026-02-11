@@ -45,7 +45,7 @@ TradeUP API's option contracts support **two** methods:
   * Option type, value is P or C, representing put or call
   * Option strike price, value is price x 1000, fixed at 8 digits, padded with zeros if insufficient
 
-    <Image border={false} src="https://files.readme.io/fbb5253a47dd21ab150b28ea466528e7335149a5bafa76d7456bcd88b87db022-image.png" />
+    ![](https://files.readme.io/fbb5253a47dd21ab150b28ea466528e7335149a5bafa76d7456bcd88b87db022-image.png)
 
 ***
 
@@ -66,7 +66,7 @@ Query single contract information required for trading
 | sec_type  | SecurityType | No       | Security type, tigeropen.common.consts.SecurityType enum, **Default: SecurityType.STK** |
 | currency  | Currency     | No       | Currency, tigeropen.common.consts.Currency enum, e.g., Currency.USD                     |
 | exchange  | str          | No       | Exchange, optional, e.g., 'CBOE'                                                        |
-| expiry    | str          | No       | Contract expiration date (for futures/options), format yyyyMMdd, e.g., '20220130'       |
+| expiry    | str          | No       | Contract expiration date (for options), format yyyyMMdd, e.g., '20220130'               |
 | strike    | float        | No       | Strike price (for options)                                                              |
 | put_call  | str          | No       | Put/Call (for options), 'PUT' for put, 'CALL' for call                                  |
 
