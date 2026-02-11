@@ -9,16 +9,16 @@ metadata:
 ---
 ## Contract Introduction
 
-A contract refers to the trading object or underlying asset (such as a stock or an option), which is uniformly formulated by the exchange. For example, when purchasing Tiger Brokers' stock, it can be uniquely identified through the symbol "TIGR" and market information (`market=US`, US market). Through contract information, we can uniquely determine an underlying asset when placing orders or obtaining market data. Common contracts include stock contracts, option contracts, futures contracts, etc.
+A contract refers to the trading object or underlying asset (such as a stock or an option), which is uniformly formulated by the exchange. For example, when purchasing Tiger Brokers' stock, it can be uniquely identified through the symbol "TIGR" and market information (`market=US`, US market). Through contract information, we can uniquely determine an underlying asset when placing orders or obtaining market data. Common contracts include stock contracts, option contracts, etc.
 
 Most contracts (such as stocks, CFDs, indices, or forex) can be uniquely determined by the following **four basic** attributes:
 
 * Symbol: Generally, US stocks, UK stocks and other contract codes are English letters, while Hong Kong stocks, A-shares and other contract codes are numbers. For example, Tiger Brokers' symbol is TIGR.
-* Security Type: Common contract types include: STK (stock), OPT (option), FUT (futures), CASH (forex). For example, Tiger Brokers' stock contract type is STK.
+* Security Type: Common contract types include: STK (stock), OPT (option), CASH (forex). For example, Tiger Brokers' stock contract type is STK.
 * Currency: Common currencies include USD (US Dollar), HKD (Hong Kong Dollar).
-* Exchange: STK-type contracts generally don't use the exchange field as orders are automatically routed. Futures contracts all use the exchange field.
+* Exchange: STK-type contracts generally don't use the exchange field as orders are automatically routed.
 
-Some contracts (such as options and futures) require additional information to be uniquely identified due to their more complex nature.
+Some contracts (such as options) require additional information to be uniquely identified due to their more complex nature.
 
 The following are several common types of contracts and their constituent elements.
 
@@ -121,7 +121,7 @@ The data item fields are as follows:
       </td>
 
       <td>
-        Unique identifier, stock identifier is the same as symbol, option is a 21-character identifier like 'AAPL  220729C00150000', futures identifier
+        Unique identifier, stock identifier is the same as symbol, option is a 21-character identifier like 'AAPL  220729C00150000'
       </td>
     </tr>
 
@@ -233,7 +233,7 @@ The data item fields are as follows:
       </td>
 
       <td>
-        **Options specific**, option or futures expiration date
+        **Options specific**, option expiration date
       </td>
     </tr>
 
@@ -314,8 +314,8 @@ The data item fields are as follows:
 
       <td>
         `[{"begin":"0","end":"1",
-                                                                                        "tickSize":1.0E-4,"type":"CLOSED"},{"begin":"1","end":"Infinity",
-                                                                                        "tickSize":0.01,"type":"OPEN"}]`
+                                                                                                "tickSize":1.0E-4,"type":"CLOSED"},{"begin":"1","end":"Infinity",
+                                                                                                "tickSize":0.01,"type":"OPEN"}]`
       </td>
 
       <td>
@@ -549,11 +549,6 @@ ContractRequest contractRequest = ContractRequest.newRequest(contractModel);
 ContractResponse contractResponse = client.execute(contractRequest);
 System.out.println("return warrant contract:" + JSONObject.toJSONString(contractResponse));
 
-// Get futures contract
-ContractRequest contractRequest = ContractRequest.newRequest(
-        new ContractModel("JPY2306", SecType.FUT.name()), "572386");
-ContractResponse contractResponse = client.execute(contractRequest);
-System.out.println("return future contract:" + JSONObject.toJSONString(contractResponse));
 ```
 
 **Return Example**
@@ -664,7 +659,7 @@ Data item fields:
       </td>
 
       <td>
-        Unique identifier, stock identifier same as symbol, options use 21-character identifier like 'AAPL  220729C00150000', futures identifier
+        Unique identifier, stock identifier same as symbol, options use 21-character identifier like 'AAPL  220729C00150000'
       </td>
     </tr>
 
@@ -776,7 +771,7 @@ Data item fields:
       </td>
 
       <td>
-        **Options only**, expiration date for options or futures
+        **Options only**, expiration date for options 
       </td>
     </tr>
 
@@ -843,8 +838,8 @@ Data item fields:
 
       <td>
         `[{"begin":"0","end":"1",
-                                                                                "tickSize":1.0E-4,"type":"CLOSED"},{"begin":"1","end":"Infinity",
-                                                                                "tickSize":0.01,"type":"OPEN"}]`
+                                                                                        "tickSize":1.0E-4,"type":"CLOSED"},{"begin":"1","end":"Infinity",
+                                                                                        "tickSize":0.01,"type":"OPEN"}]`
       </td>
 
       <td>
@@ -1133,18 +1128,18 @@ System.out.println("return contracts:" + JSONObject.toJSONString(contractsRespon
 
 **Return Result:**
 
-| Name       | Type   | Description                                                                            |
-| ---------- | ------ | -------------------------------------------------------------------------------------- |
-| symbol     | string | Stock symbol                                                                           |
-| name       | string | Contract name                                                                          |
-| exchange   | string | Exchange                                                                               |
-| market     | string | Market                                                                                 |
-| secType    | string | Contract type                                                                          |
-| currency   | string | Currency                                                                               |
-| expiry     | string | Expiration date (options, warrants, bull bear certificates, futures), 20171117         |
-| right      | string | Option direction (options, warrants, bull bear certificates), PUT/CALL                 |
-| strike     | string | Strike price                                                                           |
-| multiplier | double | Multiplier, quantity per contract (options, warrants, bull bear certificates, futures) |
+| Name       | Type   | Description                                                                   |
+| ---------- | ------ | ----------------------------------------------------------------------------- |
+| symbol     | string | Stock symbol                                                                  |
+| name       | string | Contract name                                                                 |
+| exchange   | string | Exchange                                                                      |
+| market     | string | Market                                                                        |
+| secType    | string | Contract type                                                                 |
+| currency   | string | Currency                                                                      |
+| expiry     | string | Expiration date (options, warrants, bull bear certificates), 20171117         |
+| right      | string | Option direction (options, warrants, bull bear certificates), PUT/CALL        |
+| strike     | string | Strike price                                                                  |
+| multiplier | double | Multiplier, quantity per contract (options, warrants, bull bear certificates) |
 
 **Request Example:**
 
