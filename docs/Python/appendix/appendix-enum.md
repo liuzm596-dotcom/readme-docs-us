@@ -65,7 +65,6 @@ For enumeration parameters and common field parameter meanings, please refer to 
 | ---------- | --------------- |
 | STK        | Stock           |
 | OPT        | US Stock Option |
-| WAR        | HK Warrant      |
 | IOPT       | HK CBBC         |
 | CASH       | Forex           |
 | FOP        | Future Option   |
