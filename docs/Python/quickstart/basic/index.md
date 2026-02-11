@@ -95,8 +95,7 @@ from tigeropen.common.util.order_utils import (market_order,        # Market ord
                                                 limit_order,         # Limit order
                                                 stop_order,          # Stop order
                                                 stop_limit_order,    # Stop limit order
-                                                trail_order,         # Trailing stop order
-                                                order_leg)           # Attached order
+                                                )          
 
 # Create order object, the order object stores account, target contract and other information needed for placing orders, see order object for details. Here we use limit order as an example
 stock_order = limit_order(account=client_config.account,            # Trading account, can use standard, global, or paper trading account
