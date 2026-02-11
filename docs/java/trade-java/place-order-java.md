@@ -341,20 +341,6 @@ response = client.execute(request);
 System.out.println(JSONObject.toJSONString(response));
 ```
 
-### Currency Exchange Order
-
-```java
-ForexTradeOrderRequest request = ForexTradeOrderRequest.buildRequest("402901", 
-    SegmentType.SEC, Currency.HKD, 1000D, Currency.USD);
-
-ForexTradeOrderResponse response = client.execute(request);
-if (response.isSuccess()) {
-  System.out.println(JSONObject.toJSONString(response));
-} else {
-  System.out.println(response.getMessage());
-}
-```
-
 ### Fund Amount Order
 
 ```java
