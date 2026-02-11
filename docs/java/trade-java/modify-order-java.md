@@ -21,16 +21,16 @@ For batch orders, you can use [TigerHttpRequest(MethodName.ACTIVE_ORDERS)](/docs
 
 **Parameters**
 
-| Parameter  | Type   | Required | Description                      |
-| ---------- | ------ | -------- | -------------------------------- |
-| account    | string | Yes      | User authorized account: DU575569 |
-| id         | long   | Yes      | Order ID returned when placing order |
+| Parameter  | Type   | Required | Description                                     |
+| ---------- | ------ | -------- | ----------------------------------------------- |
+| account    | string | Yes      | User authorized account: DU575569               |
+| id         | long   | Yes      | Order ID returned when placing order            |
 | secret_key | string | No       | Trader secret key, for institutional users only |
 
 **Response**
 
-| Name | Type | Description                                    |
-| ---- | ---- | ---------------------------------------------- |
+| Name | Type | Description                                                |
+| ---- | ---- | ---------------------------------------------------------- |
 | id   | long | Unique order ID, can be used to query/modify/cancel orders |
 
 **Example**
@@ -76,21 +76,21 @@ Modify an order. Order type modification is not supported.
 
 **Parameters**
 
-| Parameter            | Type   | Required | Description                                                                                                                                                     |
-| -------------------- | ------ | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| account              | string | Yes      | User authorized account: DU575569                                                                                                                               |
-| id                   | long   | Yes      | Order ID returned when placing order                                                                                                                            |
-| total_quantity       | long   | No       | Order quantity (Hong Kong stocks, Shanghai-Hong Kong Stock Connect, warrants, and callable bull/bear contracts have minimum quantity restrictions)           |
+| Parameter            | Type   | Required | Description                                                                                                                                                                                                                             |
+| -------------------- | ------ | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| account              | string | Yes      | User authorized account: DU575569                                                                                                                                                                                                       |
+| id                   | long   | Yes      | Order ID returned when placing order                                                                                                                                                                                                    |
+| total_quantity       | long   | No       | Order quantity (Hong Kong stocks, Shanghai-Hong Kong Stock Connect, and callable bull/bear contracts have minimum quantity restrictions)                                                                                                |
 | total_quantity_scale | int    | No       | Order quantity offset, default is 0. For odd lot orders, total_quantity and total_quantity_scale combine to represent the actual order quantity, e.g., total_quantity=111 total_quantity_scale=2, then actual quantity=111*10^(-2)=1.11 |
-| limit_price          | double | No       | Limit price, required when order_type is LMT, STP, STP_LMT                                                                                                     |
-| aux_price            | double | No       | Stock stop price. Required when order_type is STP, STP_LMT. When order_type is TRAIL, this is the trailing amount                                             |
-| trailing_percent     | double | No       | Trailing stop order percentage. When order_type is TRAIL, aux_price and trailing_percent are mutually exclusive, with trailing_percent taking priority       |
-| secret_key           | string | No       | Trader secret key, for institutional users only                                                                                                                 |
+| limit_price          | double | No       | Limit price, required when order_type is LMT, STP, STP_LMT                                                                                                                                                                              |
+| aux_price            | double | No       | Stock stop price. Required when order_type is STP, STP_LMT. When order_type is TRAIL, this is the trailing amount                                                                                                                       |
+| trailing_percent     | double | No       | Trailing stop order percentage. When order_type is TRAIL, aux_price and trailing_percent are mutually exclusive, with trailing_percent taking priority                                                                                  |
+| secret_key           | string | No       | Trader secret key, for institutional users only                                                                                                                                                                                         |
 
 **Response**
 
-| Name | Type | Description                                    |
-| ---- | ---- | ---------------------------------------------- |
+| Name | Type | Description                                                |
+| ---- | ---- | ---------------------------------------------------------- |
 | id   | long | Unique order ID, can be used to query/modify/cancel orders |
 
 **Example**
