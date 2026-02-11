@@ -88,7 +88,6 @@ Query single contract information required for trading
 | strike                    | float                                                                                                                      | **Options only**, option strike price                                                                                                                                                                                                       |
 | multiplier                | float                                                                                                                      | Multiplier, quantity per lot                                                                                                                                                                                                                |
 | put_call                  | str                                                                                                                        | **Options only**, option direction, CALL or PUT                                                                                                                                                                                             |
-| local_symbol              | str                                                                                                                        | **Global accounts only**, HK stocks for identifying warrants and CBBCs                                                                                                                                                                      |
 | short_margin              | float                                                                                                                      | Short margin ratio (deprecated, use short_initial_margin instead)                                                                                                                                                                           |
 | short_initial_margin      | float                                                                                                                      | Short initial margin ratio                                                                                                                                                                                                                  |
 | short_maintenance_margin  | float                                                                                                                      | Short maintenance margin ratio (prime accounts have values, global account contracts don't)                                                                                                                                                 |
@@ -194,7 +193,6 @@ Each item in the list is a contract object (tigeropen.trade.domain.contract.Cont
 | strike                   | **Options only**, option strike price                                                                                                                                                                                                                       |
 | multiplier               | Multiplier, quantity per lot                                                                                                                                                                                                                                |
 | put_call                 | **Options only**, option direction, CALL or PUT                                                                                                                                                                                                             |
-| local_symbol             | **Global accounts only**, HK stocks for identifying warrants and CBBCs                                                                                                                                                                                      |
 | short_margin             | Short margin ratio (deprecated, use short_initial_margin instead)                                                                                                                                                                                           |
 | short_initial_margin     | Short initial margin ratio                                                                                                                                                                                                                                  |
 | short_maintenance_margin | Short maintenance margin ratio (prime accounts have values, global account contracts don't)                                                                                                                                                                 |
@@ -304,18 +302,18 @@ print(identifier)
 
 Each item in the list is a contract object (tigeropen.trade.domain.contract.Contract), see [Object Introduction](/docs/appendix-object-detail#contract). Common attributes:
 
-| Name       | Type   | Description                                                         |
-| ---------- | ------ | ------------------------------------------------------------------- |
-| symbol     | string | Stock symbol                                                        |
-| name       | string | Contract name                                                       |
-| exchange   | string | Exchange                                                            |
-| market     | string | Market                                                              |
-| sec_type   | string | Contract type                                                       |
-| currency   | string | Currency                                                            |
-| expiry     | string | Expiration date (options, warrants, CBBCs, futures), e.g., 20171117 |
-| right      | string | Option direction (options, warrants, CBBCs), PUT/CALL               |
-| strike     | float  | Strike price                                                        |
-| multiplier | float  | Multiplier, quantity per lot (options, CBBCs)                       |
+| Name       | Type   | Description                                      |
+| ---------- | ------ | ------------------------------------------------ |
+| symbol     | string | Stock symbol                                     |
+| name       | string | Contract name                                    |
+| exchange   | string | Exchange                                         |
+| market     | string | Market                                           |
+| sec_type   | string | Contract type                                    |
+| currency   | string | Currency                                         |
+| expiry     | string | Expiration date (options, CBBCs), e.g., 20171117 |
+| right      | string | Option direction (options, CBBCs), PUT/CALL      |
+| strike     | float  | Strike price                                     |
+| multiplier | float  | Multiplier, quantity per lot (options, CBBCs)    |
 
 **Request Example:**
 
