@@ -1165,7 +1165,7 @@ Get stock net capital inflow data, including real-time minute data for the lates
 | ---------- | --------------------------------------------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | symbol     | string                                              | Yes      | Stock code                                                                                                                                                                                                                                                                        |
 | period     | [CapitalPeriod](/docs/appendix-enum#/capitalperiod) | Yes      | Data type, values (intraday:real-time, day:daily, week:weekly, month:monthly, year:yearly, quarter:quarterly, 6month:semi-annual)                                                                                                                                                 |
-| market     | [Market](/docs/appendix-enum#/market)               | Yes      | US for US stocks, HK for Hong Kong stocks, CN for A-shares (real-time capital flow does not support A-shares)                                                                                                                                                                     |
+| market     | [Market](/docs/appendix-enum#/market)               | Yes      | US for US stocks                                                                                                                                                                                                                                                                  |
 | begin_time | int                                                 | No       | Start time, default: -1, unit: milliseconds (ms), left-closed right-open interval, query results will include start time data, for weekly/monthly/yearly K-lines, will return data including current period (e.g., if start time is Wednesday, will return data from this Monday) |
 | end_time   | int                                                 | No       | End time, default: -1, unit: milliseconds (ms)                                                                                                                                                                                                                                    |
 | limit      | int                                                 | No       | Number of records returned per request, default 200, limit cannot exceed 1200, if limit is set greater than 1200, only 1200 records will be returned                                                                                                                              |
@@ -1223,11 +1223,11 @@ Get stock capital distribution.
 
 **Parameters**
 
-| Parameter | Type                                  | Required | Description                                                |
-| --------- | ------------------------------------- | -------- | ---------------------------------------------------------- |
-| symbol    | str                                   | Yes      | Stock code                                                 |
-| market    | [Market](/docs/appendix-enum#/market) | Yes      | US for US stocks, HK for Hong Kong stocks, CN for A-shares |
-| lang      | Lang                                  | No       | Language support: zh_CN/zh_TW/en_US, default: en_US        |
+| Parameter | Type                                  | Required | Description                                         |
+| --------- | ------------------------------------- | -------- | --------------------------------------------------- |
+| symbol    | str                                   | Yes      | Stock code                                          |
+| market    | [Market](/docs/appendix-enum#/market) | Yes      | US for US stocks                                    |
+| lang      | Lang                                  | No       | Language support: zh_CN/zh_TW/en_US, default: en_US |
 
 **Returns**
 
@@ -1270,144 +1270,6 @@ CapitalDistribution({'symbol': 'JD', 'net_inflow': -14178801.76, 'in_all': 15735
 
 ***
 
-<br />
-
-## get_stock_broker Get HK Broker Trading Seats
-
-`QuoteClient.get_stock_broker`
-
-**Description**
-
-Get Hong Kong broker trading seats.
-
-**Parameters**
-
-| Parameter | Type | Required | Description                                                                                                                                            |
-| --------- | ---- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| symbol    | str  | Yes      | Stock symbol                                                                                                                                           |
-| limit     | int  | No       | Number of bid/ask seats returned per request, default is 40, limit cannot exceed 60, if limit is set greater than 60, only 60 records will be returned |
-| lang      | Lang | No       | Language support: zh_CN/zh_TW/en_US, default: en_US                                                                                                    |
-
-**Returns**
-
-`tigeropen.quote.domain.stock_broker.StockBroker`
-
-| Field      | Type        | Description                                                                                      |
-| ---------- | ----------- | ------------------------------------------------------------------------------------------------ |
-| symbol     | str         | Stock symbol                                                                                     |
-| bid_broker | LevelBroker | Bid side price level array, refer to tigeropen.quote.domain.stock_broker.LevelBroker description |
-| ask_broker | LevelBroker | Ask side price level array, refer to tigeropen.quote.domain.stock_broker.LevelBroker description |
-
-LevelBroker attributes:
-
-| field        | type  | desc                                                                                       |
-| ------------ | ----- | ------------------------------------------------------------------------------------------ |
-| level        | int   | Price level                                                                                |
-| price        | float | Price                                                                                      |
-| broker_count | int   | Number of seats                                                                            |
-| broker       | list  | Broker trading seats list, refer to tigeropen.quote.domain.stock_broker.Broker description |
-
-Broker attributes:
-
-| field | type | desc        |
-| ----- | ---- | ----------- |
-| id    | str  | broker id   |
-| name  | str  | broker name |
-
-**Example**
-
-```python
-from tigeropen.quote.quote_client import QuoteClient
-from tigeropen.tiger_open_config import TigerOpenClientConfig
-client_config = TigerOpenClientConfig(props_path='/path/to/your/properties/file/')
-
-quote_client = QuoteClient(client_config)
-
-result = quote_client.get_stock_broker('01810', limit=5)
-print(result)
-```
-
-**Return example**
-
-```
-StockBroker({'symbol': '01810',
-    'bid_broker': [
-        LevelBroker({'level': 1, 'price': 11.46, 'broker_count': 5,
-            'broker': [Broker({'id': '5999', 'name': 'China Chuangying'}), Broker({'id': '4374', 'name': 'Barclays Asia'}),
-                    Broker({'id': '1438', 'name': 'Susquehanna'}), Broker({'id': '4821', 'name': 'Upsmart'}),
-                     Broker({'id': '6998', 'name': 'China Investment'})]})],
-    'ask_broker': [
-        LevelBroker({'level': 1, 'price': 11.48, 'broker_count': 5,
-            'broker': [Broker({'id': '4374', 'name': 'Barclays Asia'}), Broker({'id': '9056', 'name': 'UBS'}),
-                    Broker({'id': '2027', 'name': 'Bank of East Asia'}), Broker({'id': '4821', 'name': 'Upsmart'}),
-                    Broker({'id': '4374', 'name': 'Barclays Asia'})]})]})
-```
-
-***
-
-## get_broker_hold Get Market Value of HK Broker Holdings
-
-`QuoteClient.get_broker_hold`
-
-**Description**
-
-Get Hong Kong stock broker holdings market value.
-
-**Parameters**
-
-| Parameter | Type                                  | Required | Description                                                                                                                             |
-| :-------- | :------------------------------------ | :------- | :-------------------------------------------------------------------------------------------------------------------------------------- |
-| market    | [Market](/docs/appendix-enum#/market) | Yes      | Only supports HK (Hong Kong stocks)                                                                                                     |
-| limit     | int                                   | No       | Number of records per page, default is 50, limit cannot exceed 500, if limit is set greater than 500, only 500 records will be returned |
-| page      | int                                   | No       | Page number, starting from 0, default 0                                                                                                 |
-| order_by  | str                                   | No       | Sort field, default "marketValue", optional values: marketValue/sharesHold/buyAmount/buyAmount5/buyAmount20/buyAmount60                 |
-| direction | str                                   | No       | Sort direction, DESC descending/ASC ascending, default DESC                                                                             |
-| lang      | Lang                                  | No       | Language support: zh_CN/zh_TW/en_US, default: en_US                                                                                     |
-
-**Returns**
-
-`pd.DataFrame`
-
-| Field        | Type  | Description           |
-| ------------ | ----- | --------------------- |
-| org_id       | str   | Broker ID             |
-| org_name     | str   | Broker name           |
-| date         | str   | Latest trading day    |
-| shares_hold  | int   | Shares held           |
-| market_value | float | Holdings market value |
-| buy_amount   | int   | 1-day net buy amount  |
-| buy_amount5  | int   | 5-day net buy amount  |
-| buy_amount20 | int   | 20-day net buy amount |
-| buy_amount60 | int   | 60-day net buy amount |
-| market       | str   | Market                |
-
-**Example**
-
-```python
-from tigeropen.quote.quote_client import QuoteClient
-from tigeropen.tiger_open_config import TigerOpenClientConfig
-client_config = TigerOpenClientConfig(props_path='/path/to/your/properties/file/')
-
-quote_client = QuoteClient(client_config)
-
-result = quote_client.get_broker_hold(market=Market.HK, limit=5, order_by='marketValue', direction=SortDirection.ASC, lang=Language.zh_CN)
-print(result)
-```
-
-**Return example**
-
-```
-   org_id  org_name        date   shares_hold  market_value  buy_amount  buy_amount5 \
-0  C00019  The Hongkong and Shanghai Banking Corporation  2025-04-10  697552502881  8.943928e+12 -1405700331  -3893473916 \  
-1  A00003    Shanghai-Hong Kong Stock Connect  2025-04-10  293590702492  2.493193e+12   843074553   4263428837   \
-2  C00010      Citibank  2025-04-10  206768714970  1.926757e+12   386287281    483932517   \  
-
-buy_amount20  buy_amount60 market  page  total_page  total_count
- -7103861935  -29489710005     HK     0         135          672
- 10882949005   17126490078     HK     0         135          672
-   -22419868   -5182619457     HK     0         135          672
-```
-
 ***
 
 ## get_trade_rank Popular Trading Rankings
@@ -1422,7 +1284,7 @@ Get stock popular trading rankings, data is updated approximately every 20 secon
 
 | Parameter | Type                                  | Required | Description                                         |
 | --------- | ------------------------------------- | -------- | --------------------------------------------------- |
-| market    | [Market](/docs/appendix-enum#/market) | Yes      | US stocks, HK Hong Kong stocks, SG Singapore stocks |
+| market    | [Market](/docs/appendix-enum#/market) | Yes      | US stocks                                           |
 | lang      | Lang                                  | No       | Language support: zh_CN/zh_TW/en_US, default: en_US |
 
 **Returns**
