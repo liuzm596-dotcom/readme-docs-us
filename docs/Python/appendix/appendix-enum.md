@@ -29,15 +29,10 @@ For enumeration parameters and common field parameter meanings, please refer to 
 **Market**
 `tigeropen.common.consts.Market` [source](https://github.com/tigerfintech/openapi-python-sdk/blob/master/tigeropen/common/consts/__init__.py)
 
-| Identifier | Market           |
-| ---------- | ---------------- |
-| ALL        | All              |
-| US         | US Stocks        |
-| HK         | Hong Kong Stocks |
-| CN         | A-Shares         |
-| SG         | Singapore        |
-| AU         | Australia        |
-| NZ         | New Zealand      |
+| Identifier | Market    |
+| ---------- | --------- |
+| ALL        | All       |
+| US         | US Stocks |
 
 <a id="capitalperiod" />
 
@@ -65,7 +60,6 @@ For enumeration parameters and common field parameter meanings, please refer to 
 | ---------- | --------------- |
 | STK        | Stock           |
 | OPT        | US Stock Option |
-| IOPT       | HK CBBC         |
 | FOP        | Future Option   |
 
 <a id="currency" />
@@ -74,19 +68,10 @@ For enumeration parameters and common field parameter meanings, please refer to 
 
 `tigeropen.common.consts.Currency` [source](https://github.com/tigerfintech/openapi-python-sdk/blob/master/tigeropen/common/consts/__init__.py)
 
-| Identifier | Currency Type      |
-| ---------- | ------------------ |
-| ALL        | All                |
-| USD        | US Dollar          |
-| HKD        | Hong Kong Dollar   |
-| CNH        | Chinese Yuan       |
-| SGD        | Singapore Dollar   |
-| AUD        | Australian Dollar  |
-| JPY        | Japanese Yen       |
-| EUR        | Euro               |
-| GBP        | British Pound      |
-| CAD        | Canadian Dollar    |
-| NZD        | New Zealand Dollar |
+| Identifier | Currency Type |
+| ---------- | ------------- |
+| ALL        | All           |
+| USD        | US Dollar     |
 
 <a id="orderstatus" />
 
@@ -148,15 +133,13 @@ class Order:
 
 # Order Type
 
-| Type    | Description               |
-| ------- | ------------------------- |
-| MKT     | Market Order              |
-| LMT     | Limit Order               |
-| STP     | Stop Order                |
-| STP_LMT | Stop Limit Order          |
-| TRAIL   | Trailing Stop Order       |
-| AM      | Auction Market Order (HK) |
-| AL      | Auction Limit Order (HK)  |
+| Type    | Description         |
+| ------- | ------------------- |
+| MKT     | Market Order        |
+| LMT     | Limit Order         |
+| STP     | Stop Order          |
+| STP_LMT | Stop Limit Order    |
+| TRAIL   | Trailing Stop Order |
 
 ## Additional Order Types
 
@@ -238,7 +221,6 @@ class Order:
 | ------------------------ | ------------------------- |
 | usQuoteBasic             | Nasdaq Basic              |
 | usStockQuoteLv2Totalview | Nasdaq Basic+TotalView    |
-| hkStockQuoteLv2          | HK Stock L2 Deep Quote    |
 | usOptionQuote            | Option L1 Real-time Quote |
 
 # Tick-by-Tick Trade Condition Description
@@ -272,14 +254,6 @@ class Order:
 | US_MARKET_CENTER_CLOSING_TRADE                | US     | Market Center Closing Trade                |
 | US_QUALIFIED_CONTINGENT_TRADE                 | US     | Qualified Contingent Trade                 |
 | US_CONSOLIDATED_LAST_PRICE_PER_LISTING_PACKET | US     | Consolidated Last Price Per Listing Packet |
-| HK_AUTOMATCH_NORMAL                           | HK     | Automatch Normal                           |
-| HK_ODD_LOT_TRADE                              | HK     | Odd Lot Trade                              |
-| HK_AUCTION_TRADE                              | HK     | Auction Trade                              |
-| HK_OVERSEAS_TRADE                             | HK     | Overseas Trade                             |
-| HK_LATE_TRADE_OFF_EXCHG                       | HK     | Late Trade Off Exchange                    |
-| HK_NON_DIRECT_OFF_EXCHG_TRADE                 | HK     | Non-Direct Off Exchange Trade              |
-| HK_DIRECT_OFF_EXCHG_TRADE                     | HK     | Direct Off Exchange Trade                  |
-| HK_AUTOMATIC_INTERNALIZED                     | HK     | Automatic Internalized                     |
 
 # Options Exchange
 
