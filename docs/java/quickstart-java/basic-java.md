@@ -318,10 +318,6 @@ public class SubscribeDemo {
         symbols.add("SPY");
         client.subscribeQuote(symbols);
 
-        //Futures subscription
-        symbols.add("ESmain");
-        symbols.add("ES1906");
-        client.subscribeFuture(symbols);
 
         //One form of options
         symbols.add("TSLA 20190614 200.0 CALL");
