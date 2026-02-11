@@ -15,7 +15,7 @@ Most contracts (such as stocks, CFDs, or indices) can be uniquely determined by 
 
 * Symbol: Generally, US stocks, UK stocks and other contract codes are English letters, while Hong Kong stocks, A-shares and other contract codes are numbers. For example, Tiger Brokers' symbol is TIGR.
 * Security Type: Common contract types include: STK (stock), OPT (option). For example, Tiger Brokers' stock contract type is STK.
-* Currency: Common currencies include USD (US Dollar), HKD (Hong Kong Dollar).
+* Currency: Common currencies include USD (US Dollar).
 * Exchange: STK-type contracts generally don't use the exchange field as orders are automatically routed.
 
 Some contracts (such as options) require additional information to be uniquely identified due to their more complex nature.
@@ -314,8 +314,8 @@ The data item fields are as follows:
 
       <td>
         `[{"begin":"0","end":"1",
-                                                                                                                "tickSize":1.0E-4,"type":"CLOSED"},{"begin":"1","end":"Infinity",
-                                                                                                                "tickSize":0.01,"type":"OPEN"}]`
+                                                                                                                        "tickSize":1.0E-4,"type":"CLOSED"},{"begin":"1","end":"Infinity",
+                                                                                                                        "tickSize":0.01,"type":"OPEN"}]`
       </td>
 
       <td>
@@ -613,7 +613,7 @@ Note that Global accounts and Prime accounts return different `ContractItem` fie
 | account    | string         | Yes      | User authorized account e.g.: 572386                     |
 | symbols    | `List<String>` | Yes      | Stock symbol list e.g.: 00700 / AAPL, max 50 per request |
 | sec_type   | string         | Yes      | STK                                                      |
-| currency   | string         | No       | USD/HKD/CNH                                              |
+| currency   | string         | No       | USD                                                      |
 | secret_key | string         | No       | Trader secret key, for institutional users only          |
 
 **Return**
@@ -830,8 +830,8 @@ Data item fields:
 
       <td>
         `[{"begin":"0","end":"1",
-                                                                                                        "tickSize":1.0E-4,"type":"CLOSED"},{"begin":"1","end":"Infinity",
-                                                                                                        "tickSize":0.01,"type":"OPEN"}]`
+                                                                                                                "tickSize":1.0E-4,"type":"CLOSED"},{"begin":"1","end":"Infinity",
+                                                                                                                "tickSize":0.01,"type":"OPEN"}]`
       </td>
 
       <td>
@@ -1111,12 +1111,12 @@ System.out.println("return contracts:" + JSONObject.toJSONString(contractsRespon
 
 **Input Parameters:**
 
-| Parameter | Type   | Required | Description                                                  |
-| --------- | ------ | -------- | ------------------------------------------------------------ |
-| symbol    | string | Yes      | Stock symbol                                                 |
-| sec_type  | string | Yes      | Contract type (OPT: options, IOPT HK bull bear certificates) |
-| expiry    | String | No       | Expiration date, format: yyyyMMdd, required if OPT           |
-| lang      | string | No       | Language support: en_US, zh_CN, zh_TW, default: en_US        |
+| Parameter | Type   | Required | Description                                           |
+| --------- | ------ | -------- | ----------------------------------------------------- |
+| symbol    | string | Yes      | Stock symbol                                          |
+| sec_type  | string | Yes      | Contract type (OPT: options, IOPT)                    |
+| expiry    | String | No       | Expiration date, format: yyyyMMdd, required if OPT    |
+| lang      | string | No       | Language support: en_US, zh_CN, zh_TW, default: en_US |
 
 **Return Result:**
 
