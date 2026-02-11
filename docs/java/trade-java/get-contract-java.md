@@ -11,10 +11,10 @@ metadata:
 
 A contract refers to the trading object or underlying asset (such as a stock or an option), which is uniformly formulated by the exchange. For example, when purchasing Tiger Brokers' stock, it can be uniquely identified through the symbol "TIGR" and market information (`market=US`, US market). Through contract information, we can uniquely determine an underlying asset when placing orders or obtaining market data. Common contracts include stock contracts, option contracts, etc.
 
-Most contracts (such as stocks, CFDs, indices, or forex) can be uniquely determined by the following **four basic** attributes:
+Most contracts (such as stocks, CFDs, or indices) can be uniquely determined by the following **four basic** attributes:
 
 * Symbol: Generally, US stocks, UK stocks and other contract codes are English letters, while Hong Kong stocks, A-shares and other contract codes are numbers. For example, Tiger Brokers' symbol is TIGR.
-* Security Type: Common contract types include: STK (stock), OPT (option), CASH (forex). For example, Tiger Brokers' stock contract type is STK.
+* Security Type: Common contract types include: STK (stock), OPT (option). For example, Tiger Brokers' stock contract type is STK.
 * Currency: Common currencies include USD (US Dollar), HKD (Hong Kong Dollar).
 * Exchange: STK-type contracts generally don't use the exchange field as orders are automatically routed.
 
@@ -314,8 +314,8 @@ The data item fields are as follows:
 
       <td>
         `[{"begin":"0","end":"1",
-                                                                                                        "tickSize":1.0E-4,"type":"CLOSED"},{"begin":"1","end":"Infinity",
-                                                                                                        "tickSize":0.01,"type":"OPEN"}]`
+                                                                                                                "tickSize":1.0E-4,"type":"CLOSED"},{"begin":"1","end":"Infinity",
+                                                                                                                "tickSize":0.01,"type":"OPEN"}]`
       </td>
 
       <td>
@@ -830,8 +830,8 @@ Data item fields:
 
       <td>
         `[{"begin":"0","end":"1",
-                                                                                                "tickSize":1.0E-4,"type":"CLOSED"},{"begin":"1","end":"Infinity",
-                                                                                                "tickSize":0.01,"type":"OPEN"}]`
+                                                                                                        "tickSize":1.0E-4,"type":"CLOSED"},{"begin":"1","end":"Infinity",
+                                                                                                        "tickSize":0.01,"type":"OPEN"}]`
       </td>
 
       <td>
