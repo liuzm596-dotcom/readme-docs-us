@@ -1222,7 +1222,7 @@ Preview order, returns whether the order can be submitted (i.e., whether the ord
 
 **Parameters**
 Same as order placement interface, an `Order` object.
-Currently does not support OCA orders and attached orders.
+Currently does not support OCA orders.
 
 **Returns**
 
