@@ -238,8 +238,6 @@ push_client.disconnect()
 
 ***
 
-## Subscribe to Futures Quotes
-
 **Parameters**
 
 | Parameter | Type        | Description                                              |
@@ -359,7 +357,7 @@ bidTimestamp: 1677571141150
 
 **Description**
 
-Subscribe to real-time market depth quotes for stocks (US/HK), options (US/HK), and futures.
+Subscribe to real-time market depth quotes for stocks (US/HK) and options (US/HK).
 
 * US market depth quotes are pushed every 300 ms
 * HK market depth quotes are pushed every 2 seconds
@@ -573,8 +571,6 @@ push_client.connect(client_config.tiger_id, client_config.private_key)
 
 # Subscribe to tick-by-tick transaction data
 push_client.subscribe_tick(['AMD', 'MSFT'])
-# Subscribe to futures ticks
-push_client.subscribe_tick(['HSImain', 'CNmain'])
 
 
 time.sleep(10)
@@ -590,96 +586,13 @@ push_client.disconnect()
 
 The `TradeTick` object is structured as follows:
 
-<Table align={["left","left","left"]}>
-  <thead>
-    <tr>
-      <th>
-        Field
-      </th>
-
-      <th>
-        Type
-      </th>
-
-      <th>
-        Description
-      </th>
-    </tr>
-  </thead>
-
-  <tbody>
-    <tr>
-      <td>
-        symbol
-      </td>
-
-      <td>
-        str
-      </td>
-
-      <td>
-        Stock or futures symbol
-      </td>
-    </tr>
-
-    <tr>
-      <td>
-        secType
-      </td>
-
-      <td>
-        str
-      </td>
-
-      <td>
-        Security type: STK (stock) or FUT (futures)
-      </td>
-    </tr>
-
-    <tr>
-      <td>
-        quoteLevel
-      </td>
-
-      <td>
-        str
-      </td>
-
-      <td>
-        Quote permission level where the data originates (US stocks only). `USQuoteBasic` provides less tick data than `USStockQuote`  
-        Futures do not distinguish quote levels
-      </td>
-    </tr>
-
-    <tr>
-      <td>
-        timestamp
-      </td>
-
-      <td>
-        int
-      </td>
-
-      <td>
-        Timestamp of tick data batch
-      </td>
-    </tr>
-
-    <tr>
-      <td>
-        ticks
-      </td>
-
-      <td>
-        `list[TradeTickItem]`
-      </td>
-
-      <td>
-        Collection of tick-by-tick trade records
-      </td>
-    </tr>
-  </tbody>
-</Table>
+| Field      | Type                  | Description                                                                                                                     |
+| :--------- | :-------------------- | :------------------------------------------------------------------------------------------------------------------------------ |
+| symbol     | str                   | Stock symbol                                                                                                                    |
+| secType    | str                   | Security type: STK (stock)                                                                                                      |
+| quoteLevel | str                   | Quote permission level where the data originates (US stocks only). `USQuoteBasic` provides less tick data than `USStockQuote`   |
+| timestamp  | int                   | Timestamp of tick data batch                                                                                                    |
+| ticks      | `list[TradeTickItem]` | Collection of tick-by-tick trade records                                                                                        |
 
 Each element in `ticks` represents an individual trade and has the following structure:
 
@@ -744,8 +657,6 @@ Each element in `ticks` represents an individual trade and has the following str
         * empty = unchanged
         * += price up
         * -= price down
-
-        (Not available for futures)
       </td>
     </tr>
 
@@ -902,8 +813,6 @@ push_client.connect(client_config.tiger_id, client_config.private_key)
 
 # Subscribe to tick-by-tick transaction data
 push_client.subscribe_tick(['AMD', 'MSFT', '00700'])
-# Subscribe to futures ticks
-push_client.subscribe_tick(['HSImain', 'CNmain'])
 
 
 time.sleep(10)
@@ -921,12 +830,12 @@ Full tick‑by‑tick trade updates are returned as TickData objects:
 
 TickData Structure:
 
-| Field     | Type         | Description                                 |
-| --------- | ------------ | ------------------------------------------- |
-| symbol    | str          | Stock or futures symbol                     |
-| source    | str          | Security type: STK (stock) or FUT (futures) |
-| timestamp | int          | Timestamp of the tick data batch            |
-| ticks     | `list[Tick]` | Collection of tick‑by‑tick trade records    |
+| Field     | Type         | Description                              |
+| --------- | ------------ | ---------------------------------------- |
+| symbol    | str          | Stock                                    |
+| source    | str          | Security type: STK (stock)               |
+| timestamp | int          | Timestamp of the tick data batch         |
+| ticks     | `list[Tick]` | Collection of tick‑by‑tick trade records |
 
 Each element in `ticks` has the following data structure:
 
@@ -991,8 +900,6 @@ Each element in `ticks` has the following data structure:
         * empty = unchanged
         * += price up
         * -= price down
-
-        (Not available for futures)
       </td>
     </tr>
 
@@ -1840,17 +1747,17 @@ The callback returns a summary of subscription limits and currently subscribed s
 
 Callback Data Structure:
 
-| Field                      | Type | Description                                                                   |
-| -------------------------- | ---- | ----------------------------------------------------------------------------- |
-| limit                      | int  | Maximum allowed number of subscribed quote symbols (stocks, options, futures) |
-| used                       | int  | Current number of subscribed quote symbols (stocks, options, futures)         |
-| subscribedSymbols          | list | List of subscribed quote symbols                                              |
-| askBidLimit                | int  | Maximum allowed number of subscribed depth‑quote (bid/ask) stocks             |
-| askBidUsed                 | int  | Current number of subscribed depth‑quote stocks                               |
-| subscribedAskBidSymbols    | list | List of subscribed depth‑quote stock symbols                                  |
-| tradeTickLimit             | int  | Maximum allowed number of subscribed tick‑by‑tick symbols                     |
-| tradeTickUsed              | int  | Current number of subscribed tick‑by‑tick symbols                             |
-| subscribedTradeTickSymbols | list | List of subscribed tick‑by‑tick symbols                                       |
+| Field                      | Type | Description                                                          |
+| -------------------------- | ---- | -------------------------------------------------------------------- |
+| limit                      | int  | Maximum allowed number of subscribed quote symbols (stocks, options) |
+| used                       | int  | Current number of subscribed quote symbols (stocks, options)         |
+| subscribedSymbols          | list | List of subscribed quote symbols                                     |
+| askBidLimit                | int  | Maximum allowed number of subscribed depth‑quote (bid/ask) stocks    |
+| askBidUsed                 | int  | Current number of subscribed depth‑quote stocks                      |
+| subscribedAskBidSymbols    | list | List of subscribed depth‑quote stock symbols                         |
+| tradeTickLimit             | int  | Maximum allowed number of subscribed tick‑by‑tick symbols            |
+| tradeTickUsed              | int  | Current number of subscribed tick‑by‑tick symbols                    |
+| subscribedTradeTickSymbols | list | List of subscribed tick‑by‑tick symbols                              |
 
 **Example**
 
