@@ -256,12 +256,10 @@ Order object. Order queries will return this object, and placing/modifying order
 | commission           | float    | Includes commission, stamp duty, regulatory fees and other charges                                                                                                                                           |
 | gst                  | float    | Tax - Goods and Service Tax                                                                                                                                                                                  |
 | realized_pnl         | float    | Realized P&L                                                                                                                                                                                                 |
-| trail_stop_price     | float    | Trailing stop price                                                                                                                                                                                          |
 | limit_price          | float    | Limit order price                                                                                                                                                                                            |
-| aux_price            | float    | In stop orders, represents the trigger price for stop order. In trailing stop orders, represents the trailing spread                                                                                         |
-| trailing_percent     | float    | Trailing stop order - percentage, range 0-100                                                                                                                                                                |
+| aux_price            | float    | In stop orders, represents the trigger price for stop order.                                                                                                                                                 |
 | percent_offset       | float    | \<This field is not used>                                                                                                                                                                                    |
-| order_type           | str      | Order type, 'MKT' market order / 'LMT' limit order / 'STP' stop order / 'STP_LMT' stop limit order / 'TRAIL' trailing stop order                                                                             |
+| order_type           | str      | Order type, 'MKT' market order / 'LMT' limit order / 'STP' stop order / 'STP_LMT' stop limit order                                                                                                           |
 | time_in_force        | str      | Time in force, 'DAY' day order / 'GTC' good till cancelled / 'GTD' good till date (requires additional expire_time)                                                                                          |
 | outside_rth          | bool     | Whether to support pre-market and after-hours trading, US stocks only                                                                                                                                        |
 | trading_session_type | str      | Night trading session                                                                                                                                                                                        |
@@ -386,27 +384,6 @@ market_order(account, contract, action, quantity)
 `Order` object
 
 <br />
-
-<a id="trail_order" />
-
-## trail_order Trailing Stop Order
-
-`trail_order(account, contract, action, quantity, trailing_percent=None, aux_price=None)`
-
-**Parameters**
-
-| Parameter | Type                                     | Description                                                             |
-| --------- | ---------------------------------------- | ----------------------------------------------------------------------- |
-| account   | str                                      | Trading account, can use prime account, global account or paper account |
-| contract  | tigeropen.trade.domain.contract.Contract | Contract to trade                                                       |
-
-**Returns**
-
-`Order` object
-
-<br />
-
-<a id="order_leg" />
 
 ## order_leg Additional Order
 
@@ -707,45 +684,45 @@ Option filter parameter object
 
 # Order Changes
 
-| Field               | Description                                                                                                              |
-| ------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| id                  | Order ID                                                                                                                 |
-| account             | Account                                                                                                                  |
-| symbol              | Position symbol, e.g., 'AAPL', '00700', 'ES', 'CN'                                                                       |
-| expiry              | Options, CBBC only                                                                                                       |
-| strike              | Options, CBBC only                                                                                                       |
-| right               | Options, CBBC only                                                                                                       |
-| identifier          | Asset identifier. Stock identifier is same as symbol.                                                                    |
-| multiplier          | Quantity per lot, options, CBBC only                                                                                     |
-| action              | Buy/sell direction. BUY for buy, SELL for sell                                                                           |
-| market              | Market. US                                                                                                               |
-| currency            | Currency. USD US Dollar                                                                                                  |
-| segType             | Classification by trading type. S for stocks                                                                             |
-| secType             | STK Stocks, OPT Options, IOPT CBBC                                                                                       |
-| orderType           | Order type. 'MKT' market order/'LMT' limit order/'STP' stop order/'STP_LMT' stop limit order/'TRAIL' trailing stop order |
-| isLong              | Whether long position                                                                                                    |
-| totalQuantity       | Order quantity                                                                                                           |
-| totalQuantityScale  | Order quantity offset, e.g., totalQuantity=111, totalQuantityScale=2, then actual totalQuantity=111*10^(-2)=1.11         |
-| filledQuantity      | Total filled quantity (for orders filled in multiple trades, filledQuantity is cumulative total filled)                  |
-| filledQuantityScale | Total filled quantity offset                                                                                             |
-| avgFillPrice        | Average fill price                                                                                                       |
-| limitPrice          | Limit order price                                                                                                        |
-| stopPrice           | Stop price                                                                                                               |
-| realizedPnl         | Realized P&L (only prime accounts have this field)                                                                       |
-| status              | [Order Status](/docs/appendix-enum#orderstatus)                                                                          |
-| replaceStatus       | [Order Replace Status](/docs/appendix-enum#orderreplacestatus)                                                           |
-| cancelStatus        | [Order Cancel Status](/docs/appendix-enum#ordercancelstatus)                                                             |
-| outsideRth          | Whether allows pre-market and after-hours trading, US stocks only                                                        |
-| canModify           | Whether can modify                                                                                                       |
-| canCancel           | Whether can cancel                                                                                                       |
-| liquidation         | Whether it's a closing order                                                                                             |
-| name                | Asset name                                                                                                               |
-| source              | Order source (from 'OpenApi', or other)                                                                                  |
-| errorMsg            | Error message                                                                                                            |
-| attrDesc            | Order description                                                                                                        |
-| commissionAndFee    | Total commission and fees                                                                                                |
-| openTime            | Order time                                                                                                               |
-| timestamp           | Order status last update time                                                                                            |
+| Field               | Description                                                                                                      |
+| ------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| id                  | Order ID                                                                                                         |
+| account             | Account                                                                                                          |
+| symbol              | Position symbol, e.g., 'AAPL', '00700', 'ES', 'CN'                                                               |
+| expiry              | Options, CBBC only                                                                                               |
+| strike              | Options, CBBC only                                                                                               |
+| right               | Options, CBBC only                                                                                               |
+| identifier          | Asset identifier. Stock identifier is same as symbol.                                                            |
+| multiplier          | Quantity per lot, options, CBBC only                                                                             |
+| action              | Buy/sell direction. BUY for buy, SELL for sell                                                                   |
+| market              | Market. US                                                                                                       |
+| currency            | Currency. USD US Dollar                                                                                          |
+| segType             | Classification by trading type. S for stocks                                                                     |
+| secType             | STK Stocks, OPT Options, IOPT CBBC                                                                               |
+| orderType           | Order type. 'MKT' market order/'LMT' limit order/'STP' stop order/'STP_LMT' stop limit order                     |
+| isLong              | Whether long position                                                                                            |
+| totalQuantity       | Order quantity                                                                                                   |
+| totalQuantityScale  | Order quantity offset, e.g., totalQuantity=111, totalQuantityScale=2, then actual totalQuantity=111*10^(-2)=1.11 |
+| filledQuantity      | Total filled quantity (for orders filled in multiple trades, filledQuantity is cumulative total filled)          |
+| filledQuantityScale | Total filled quantity offset                                                                                     |
+| avgFillPrice        | Average fill price                                                                                               |
+| limitPrice          | Limit order price                                                                                                |
+| stopPrice           | Stop price                                                                                                       |
+| realizedPnl         | Realized P&L (only prime accounts have this field)                                                               |
+| status              | [Order Status](/docs/appendix-enum#orderstatus)                                                                  |
+| replaceStatus       | [Order Replace Status](/docs/appendix-enum#orderreplacestatus)                                                   |
+| cancelStatus        | [Order Cancel Status](/docs/appendix-enum#ordercancelstatus)                                                     |
+| outsideRth          | Whether allows pre-market and after-hours trading, US stocks only                                                |
+| canModify           | Whether can modify                                                                                               |
+| canCancel           | Whether can cancel                                                                                               |
+| liquidation         | Whether it's a closing order                                                                                     |
+| name                | Asset name                                                                                                       |
+| source              | Order source (from 'OpenApi', or other)                                                                          |
+| errorMsg            | Error message                                                                                                    |
+| attrDesc            | Order description                                                                                                |
+| commissionAndFee    | Total commission and fees                                                                                        |
+| openTime            | Order time                                                                                                       |
+| timestamp           | Order status last update time                                                                                    |
 
 <br />
 
