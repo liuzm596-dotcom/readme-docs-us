@@ -47,7 +47,6 @@ metadata:
 | OPT        | US Options     |
 | IOPT       | HK CBBC        |
 | FOP        | Future Options |
-| FUND       | Fund           |
 
 <a id="segment-type" />
 
