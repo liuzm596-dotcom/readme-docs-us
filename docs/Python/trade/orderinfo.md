@@ -1226,24 +1226,24 @@ Currently does not support OCA orders and attached orders.
 
 **Returns**
 
-| Field                   | Type  | Description                                                         |
-| ----------------------- | ----- | ------------------------------------------------------------------- |
-| account                 | str   | Account ID                                                          |
-| init_margin             | float | Initial margin after order placement, does not support futures      |
-| maint_margin            | float | Maintenance margin after order placement, does not support futures  |
-| equity_with_loan        | float | Borrowable equity after order placement, does not support futures   |
-| init_margin_before      | float | Initial margin before order placement, does not support futures     |
-| maint_margin_before     | float | Maintenance margin before order placement, does not support futures |
-| equity_with_loan_before | float | Borrowable equity before order placement, does not support futures  |
-| margin_currency         | str   | Margin currency                                                     |
-| commission              | float | Estimated commission                                                |
-| gst                     | float | Estimated GST                                                       |
-| commission_currency     | str   | Estimated commission currency                                       |
-| available_ee            | float | Available remaining equity, does not support futures                |
-| excess_liquidity        | float | Excess liquidity, does not support futures                          |
-| overnight_liquidation   | float | Overnight excess liquidity, does not support futures                |
-| is_pass                 | bool  | Whether order can be submitted                                      |
-| message                 | str   | Error reason if order cannot be submitted                           |
+| Field                   | Type  | Description                               |
+| ----------------------- | ----- | ----------------------------------------- |
+| account                 | str   | Account ID                                |
+| init_margin             | float | Initial margin after order placement      |
+| maint_margin            | float | Maintenance margin after order placement  |
+| equity_with_loan        | float | Borrowable equity after order placement   |
+| init_margin_before      | float | Initial margin before order placement     |
+| maint_margin_before     | float | Maintenance margin before order placement |
+| equity_with_loan_before | float | Borrowable equity before order placement  |
+| margin_currency         | str   | Margin currency                           |
+| commission              | float | Estimated commission                      |
+| gst                     | float | Estimated GST                             |
+| commission_currency     | str   | Estimated commission currency             |
+| available_ee            | float | Available remaining equity                |
+| excess_liquidity        | float | Excess liquidity                          |
+| overnight_liquidation   | float | Overnight excess liquidity                |
+| is_pass                 | bool  | Whether order can be submitted            |
+| message                 | str   | Error reason if order cannot be submitted |
 
 **Example**
 
