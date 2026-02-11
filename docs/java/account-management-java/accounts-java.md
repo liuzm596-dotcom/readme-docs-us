@@ -94,8 +94,8 @@ Query account positions
 | ---------------- | ------ | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | account          | string | Yes      | User's authorized account: 13810712                                                                                                                                                                                                                       |
 | sec_type         | string | No       | Security type, including: STK/OPT/WAR/IOPT/CASH/FOP, default STK                                                                                                                                                                                          |
-| currency         | string | No       | Currency type, including: ALL/USD/HKD/CNH, default ALL                                                                                                                                                                                                    |
-| market           | string | No       | Market classification, including: ALL/US/HK/CN, default ALL                                                                                                                                                                                               |
+| currency         | string | No       | Currency type, including: ALL/USD default ALL                                                                                                                                                                                                             |
+| market           | string | No       | Market classification, including: ALL/US default ALL                                                                                                                                                                                                      |
 | symbol           | string | No       | Stock symbol such as: 600884 / SNAP., for options: symbol can be underlying stock code or identifier, e.g.: 'AAPL  190111C00095000', format is fixed as 21 chars, 6 chars for symbol, fill with spaces if less. Bull-Bear send 5 digit code, options send |
 | secret_key       | string | No       | Trader key, for institutional users only                                                                                                                                                                                                                  |
 | expiry           | string | No       | Expiration date (for options, bull-bear). Format 'yyyyMMdd', e.g. '20230818'                                                                                                                                                                              |
@@ -276,7 +276,7 @@ com.tigerbrokers.stock.openapi.client.https.response.TigerHttpResponse Specific 
 | unrealizedPnl      | -17039.09  | Unrealized P&L                                                                                                                                                                                                            |
 | updateTime         | 0          | Update time                                                                                                                                                                                                               |
 | **segments**       |            | Account information by transaction type. Content is a Map, with two keys, 'S' for securities, value is an Account object                                                                                                  |
-| **marketValues**   |            | Market capitalization information. Content is a Map, 'USD' for US market, 'HKD' for Hong Kong market; value is a MarketValue object                                                                                       |
+| **marketValues**   |            | Market capitalization information. Content is a Map, 'USD' for US market, value is a MarketValue object                                                                                                                   |
 
 **segments Description:**
 
@@ -482,7 +482,7 @@ Query prime/paper trading account assets
 | Parameter     | Type    | Required | Description                                                                                                                        |
 | ------------- | ------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------- |
 | account       | string  | Yes      | User's authorized account: 123123                                                                                                  |
-| base_currency | string  | No       | Currency, HKD/USD                                                                                                                  |
+| base_currency | string  | No       | Currency, USD                                                                                                                      |
 | secret_key    | string  | No       | Trader key, for institutional users only                                                                                           |
 | consolidated  | boolean | No       | Whether to display aggregated Segment asset indicators. Only SEC and FUND categories of assets will be aggregated. Default is true |
 
@@ -524,11 +524,11 @@ For each type of asset, PrimeAssetItem.CurrencyAssets assetByCurrency = segment.
 
 **PrimeAssetItem.CurrencyAssets Description:**
 
-| Name                  | Example   | Description                                                                                                                                    |
-| --------------------- | --------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| currency              | USD       | Current currency of the currency, commonly used currencies include: USD-US dollars, HKD-Hong Kong dollars, SGD-Singapore dollars, CNH-Renminbi |
-| cashBalance           | 469140.39 | Cash available for trading, plus cash locked (e.g., stocks purchased but not yet settled, other situations may also lock cash)                 |
-| cashAvailableForTrade | 0.1273896 | Cash available for trading from the current account                                                                                            |
+| Name                  | Example   | Description                                                                                                                    |
+| --------------------- | --------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| currency              | USD       | Current currency of the currency, commonly used currencies include: USD-US dollars                                             |
+| cashBalance           | 469140.39 | Cash available for trading, plus cash locked (e.g., stocks purchased but not yet settled, other situations may also lock cash) |
+| cashAvailableForTrade | 0.1273896 | Cash available for trading from the current account                                                                            |
 
 **Example**
 
@@ -667,7 +667,7 @@ Retrieve historical asset analysis for prime/paper trading accounts
 | start_date  | string      | No       | Start date, format yyyy-MM-dd, e.g. '2022-01-01'. If not provided, the date 30 days before end_date will be used                  |
 | end_date    | string      | No       | End date, format yyyy-MM-dd, e.g. '2022-02-01'. If not provided, the current date will be used                                    |
 | seg_type    | SegmentType | No       | Type of account segmentation, possible values: SegmentType.SEC represents securities; SegmentType.                                |
-| currency    | Currency    | No       | Currency, including ALL/USD/HKD/CNH                                                                                               |
+| currency    | Currency    | No       | Currency, including ALL/USD                                                                                                       |
 | sub_account | str         | No       | Sub-account (only applicable to institutional accounts), if this field is passed, the assets of this sub-account will be returned |
 | secret_key  | string      | No       | Institutional user-specific, trader key. Configured in ClientConfig.DEFAULT_CONFIG, personal developers do not need to specify    |
 
@@ -799,7 +799,7 @@ Retrieve transferable funds for the account in the corresponding Segment
 | ------------ | ------ | -------- | ----------------------------------------------------------------- |
 | account      | string | Yes      | User's authorized account, including prime, paper trading account |
 | from_segment | string | Yes      | Transfer segment, SEC                                             |
-| currency     | string | No       | Transfer currency, USD or HKD                                     |
+| currency     | string | No       | Transfer currency, USD                                            |
 
 **Return**
 
@@ -813,7 +813,7 @@ See example code for details
 | Name        | Type   | Description                                                   |
 | ----------- | ------ | ------------------------------------------------------------- |
 | fromSegment | string | Transfer segment, SEC                                         |
-| currency    | string | Transfer currency, USD or HKD                                 |
+| currency    | string | Transfer currency, USD                                        |
 | amount      | double | Transferable funds, in the unit of the corresponding currency |
 
 **Example**
@@ -886,7 +886,7 @@ See example code for details
 | id          | long   | Transfer record ID                                                           |
 | fromSegment | string | Transfer segment, SEC                                                        |
 | toSegment   | string | Transfer segment, SEC                                                        |
-| currency    | string | Transfer currency, USD or HKD                                                |
+| currency    | string | Transfer currency, USD                                                       |
 | amount      | double | Transfer amount, in the unit of the corresponding currency                   |
 | status      | string | Status (NEW/PROC/SUCC/FAIL/CANC)                                             |
 | statusDesc  | string | Status description (Submitted/Processing/Credited/Transfer failed/Cancelled) |
@@ -950,7 +950,7 @@ SegmentFundItem items can be obtained with `List<SegmentFundItem> items = respon
 | id          | long   | Transfer record ID                                                           |
 | fromSegment | string | Transfer segment, SEC                                                        |
 | toSegment   | string | Transfer segment, SEC                                                        |
-| currency    | string | Transfer currency, USD or HKD                                                |
+| currency    | string | Transfer currency, USD                                                       |
 | amount      | double | Transfer amount, in the unit of the corresponding currency                   |
 | status      | string | Status (NEW/PROC/SUCC/FAIL/CANC)                                             |
 | statusDesc  | string | Status description (Submitted/Processing/Credited/Transfer failed/Cancelled) |
