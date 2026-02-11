@@ -68,7 +68,6 @@ For enumeration parameters and common field parameter meanings, please refer to 
 | WAR        | HK Warrant      |
 | IOPT       | HK CBBC         |
 | CASH       | Forex           |
-| FUT        | Futures         |
 | FOP        | Future Option   |
 
 <a id="currency" />
@@ -191,7 +190,6 @@ class Order:
 | ---------- | ---------------------------------- |
 | ALL        | All Types (supported by some APIs) |
 | SEC        | Securities                         |
-| FUT        | Futures                            |
 | FUND       | Fund                               |
 
 <a id="accountstatus" />
@@ -238,16 +236,12 @@ class Order:
 
 # Market Data Permission
 
-| Field                    | Description                       |
-| ------------------------ | --------------------------------- |
-| usQuoteBasic             | Nasdaq Basic                      |
-| usStockQuoteLv2Totalview | Nasdaq Basic+TotalView            |
-| hkStockQuoteLv2          | HK Stock L2 Deep Quote            |
-| usOptionQuote            | Option L1 Real-time Quote         |
-| HKEXFuturesQuoteLv2      | Hong Kong Futures Exchange L2     |
-| SGXFuturesQuoteLv2       | Singapore Exchange L2             |
-| OSEFuturesQuoteLv2       | Osaka Exchange L2                 |
-| CBOEFuturesQuoteLv2      | Chicago Board Options Exchange L2 |
+| Field                    | Description               |
+| ------------------------ | ------------------------- |
+| usQuoteBasic             | Nasdaq Basic              |
+| usStockQuoteLv2Totalview | Nasdaq Basic+TotalView    |
+| hkStockQuoteLv2          | HK Stock L2 Deep Quote    |
+| usOptionQuote            | Option L1 Real-time Quote |
 
 # Tick-by-Tick Trade Condition Description
 
