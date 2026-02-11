@@ -58,7 +58,6 @@ code=4 msg=rate limit error(current limiting interface:<interface_name>, up to 6
 | Get Derivative Contracts (get_derivative_contracts)      |
 | Get Shortable Stocks List (quote_shortable_stocks)       |
 | Get Stock Trading Information (get_trade_metas)          |
-| Get Future Trading Times (get_future_trading_times)      |
 | Get Managed Accounts (get_managed_accounts)              |
 | Get Live/Paper Trading Account Assets (get_prime_assets) |
 | Get Positions (get_positions)                            |
