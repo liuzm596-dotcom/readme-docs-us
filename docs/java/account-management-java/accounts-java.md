@@ -93,7 +93,7 @@ Query account positions
 | Parameter        | Type   | Required | Description                                                                                                                                                                                                                                                        |
 | ---------------- | ------ | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | account          | string | Yes      | User's authorized account: 13810712                                                                                                                                                                                                                                |
-| sec_type         | string | No       | Security type, including: STK/OPT/FUT/WAR/IOPT/CASH/FOP/FUND, default STK                                                                                                                                                                                          |
+| sec_type         | string | No       | Security type, including: STK/OPT/WAR/IOPT/CASH/FOP/FUND, default STK                                                                                                                                                                                              |
 | currency         | string | No       | Currency type, including: ALL/USD/HKD/CNH, default ALL                                                                                                                                                                                                             |
 | market           | string | No       | Market classification, including: ALL/US/HK/CN, default ALL                                                                                                                                                                                                        |
 | symbol           | string | No       | Stock symbol such as: 600884 / SNAP., for options: symbol can be underlying stock code or identifier, e.g.: 'AAPL  190111C00095000', format is fixed as 21 chars, 6 chars for symbol, fill with spaces if less. Warrants/Bull-Bear send 5 digit code, options send |
@@ -799,7 +799,7 @@ Retrieve transferable funds for the account in the corresponding Segment
 | Parameter    | Type   | Required | Description                                                       |
 | ------------ | ------ | -------- | ----------------------------------------------------------------- |
 | account      | string | Yes      | User's authorized account, including prime, paper trading account |
-| from_segment | string | Yes      | Transfer segment, FUT or SEC                                      |
+| from_segment | string | Yes      | Transfer segment, SEC                                             |
 | currency     | string | No       | Transfer currency, USD or HKD                                     |
 
 **Return**
@@ -813,7 +813,7 @@ See example code for details
 
 | Name        | Type   | Description                                                   |
 | ----------- | ------ | ------------------------------------------------------------- |
-| fromSegment | string | Transfer segment, FUT or SEC                                  |
+| fromSegment | string | Transfer segment, SEC                                         |
 | currency    | string | Transfer currency, USD or HKD                                 |
 | amount      | double | Transferable funds, in the unit of the corresponding currency |
 
@@ -856,82 +856,6 @@ for (SegmentFundAvailableItem item : response.getSegmentFundAvailableItems()) {
 
 ***
 
-## Prime/Paper Trading Account Internal Funds Transfer
-
-**Corresponding request class: SegmentFundTransferRequest**
-
-**Description**
-
-Transfer funds between different segments of the account, such as from the securities segment to the futures segment
-
-**Parameters**
-
-| Parameter    | Type   | Required | Description                                                       |
-| ------------ | ------ | -------- | ----------------------------------------------------------------- |
-| account      | string | Yes      | User's authorized account, including prime, paper trading account |
-| from_segment | string | Yes      | Transfer segment, FUT or SEC                                      |
-| to_segment   | string | Yes      | Transfer segment, FUT or SEC, must be different from from_segment |
-| currency     | string | Yes      | Transfer currency, USD or HKD                                     |
-| amount       | double | Yes      | Transfer amount, in the unit of the corresponding currency        |
-
-**Return**
-
-com.tigerbrokers.stock.openapi.client.https.response.trade.SegmentFundResponse
-
-SegmentFundItem item can be obtained with `SegmentFundItem item = response.getSegmentFundItem()` to get the transfer result object.
-See example code for details
-
-**SegmentFundItem Description:**
-
-| Name        | Type   | Description                                                                  |
-| ----------- | ------ | ---------------------------------------------------------------------------- |
-| id          | long   | Transfer record ID                                                           |
-| fromSegment | string | Transfer segment, FUT or SEC                                                 |
-| toSegment   | string | Transfer segment, FUT or SEC                                                 |
-| currency    | string | Transfer currency, USD or HKD                                                |
-| amount      | double | Transfer amount, in the unit of the corresponding currency                   |
-| status      | string | Status (NEW/PROC/SUCC/FAIL/CANC)                                             |
-| statusDesc  | string | Status description (Submitted/Processing/Credited/Transfer failed/Cancelled) |
-| message     | string | Failure information                                                          |
-| settledAt   | long   | Timestamp of credit                                                          |
-| updatedAt   | long   | Update timestamp                                                             |
-| createdAt   | long   | Create timestamp                                                             |
-
-**Example**
-
-```java
-TigerHttpClient client = TigerHttpClient.getInstance().clientConfig(
-      ClientConfig.DEFAULT_CONFIG);
-SegmentFundTransferRequest request = SegmentFundTransferRequest.buildRequest(
-        SegmentType.SEC, SegmentType.FUT, Currency.HKD, 1000D);
-
-SegmentFundResponse response = client.execute(request);
-System.out.println(JSONObject.toJSONString(response));
-```
-
-**Return Example**
-
-```json
-{
-    "code":0,
-    "data":{
-        "amount":1000,
-        "createdAt":1680076000672,
-        "currency":"HKD",
-        "fromSegment":"SEC",
-        "id":30300805635506176,
-        "status":"NEW",
-        "statusDesc":"committed",
-        "toSegment":"FUT",
-        "updatedAt":1680076000672
-    },
-    "message":"success",
-    "sign":"eBhM+F2Kmc1QA0LX5R5yAoz/Ugi1kizUFjjaY378zsXPj69XkMunOOmmOcUR0evo/toHIG1Scd4AlVameVDE7SWQsVt6B+L7UBjI1iU9top79ewxbXkGTc/e4ketQgHfqqF9aR/eHIdZRZjKOvNEdfWfjzKTmQJiAaHhXNVfFJ0=",
-    "success":true,
-    "timestamp":1680076000819
-}
-```
-
 ***
 
 ## Prime/Paper Trading Account Cancel Internal Funds Transfer
@@ -961,8 +885,8 @@ See example code for details
 | Name        | Type   | Description                                                                  |
 | ----------- | ------ | ---------------------------------------------------------------------------- |
 | id          | long   | Transfer record ID                                                           |
-| fromSegment | string | Transfer segment, FUT or SEC                                                 |
-| toSegment   | string | Transfer segment, FUT or SEC                                                 |
+| fromSegment | string | Transfer segment, SEC                                                        |
+| toSegment   | string | Transfer segment, SEC                                                        |
 | currency    | string | Transfer currency, USD or HKD                                                |
 | amount      | double | Transfer amount, in the unit of the corresponding currency                   |
 | status      | string | Status (NEW/PROC/SUCC/FAIL/CANC)                                             |
@@ -1025,8 +949,8 @@ SegmentFundItem items can be obtained with `List<SegmentFundItem> items = respon
 | Name        | Type   | Description                                                                  |
 | ----------- | ------ | ---------------------------------------------------------------------------- |
 | id          | long   | Transfer record ID                                                           |
-| fromSegment | string | Transfer segment, FUT or SEC                                                 |
-| toSegment   | string | Transfer segment, FUT or SEC                                                 |
+| fromSegment | string | Transfer segment, SEC                                                        |
+| toSegment   | string | Transfer segment, SEC                                                        |
 | currency    | string | Transfer currency, USD or HKD                                                |
 | amount      | double | Transfer amount, in the unit of the corresponding currency                   |
 | status      | string | Status (NEW/PROC/SUCC/FAIL/CANC)                                             |
@@ -1255,7 +1179,7 @@ Retrieve fund details
 
 | Parameter | Type          | Required | Description                                                                                                                                                                                                                                         |
 | --------- | ------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| segTypes  | List\<String> | Yes      | List of segment types, e.g.: ["SEC", "FUT"]                                                                                                                                                                                                         |
+| segTypes  | List\<String> | Yes      | List of segment types, e.g.: ["SEC"]                                                                                                                                                                                                                |
 | account   | String        | Yes      | Account, currently only supports consolidated accounts                                                                                                                                                                                              |
 | fundType  | FundType      | No       | Type of funds, including: ALL all, DEPOSIT_WITHDRAW deposit and withdrawal, TRADE trading, FEE fees, FUNDS_TRANSFER funds transfer, FOREX foreign exchange, CORPORATE_ACTION corporate actions, ACTIVITY_AWARD activities, OTHER other. Default ALL |
 | currency  | String        | No       | Currency                                                                                                                                                                                                                                            |
