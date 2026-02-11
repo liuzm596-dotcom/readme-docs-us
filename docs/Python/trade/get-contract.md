@@ -11,7 +11,7 @@ metadata:
 
 A contract refers to the trading object or underlying asset (such as a stock or option). Contracts are uniformly formulated by exchanges. For example, to purchase the SPDR S&P 500 ETF, you can uniquely identify it through the symbol "SPY" and market information (i.e., market='US', US market). Through contract information, we can uniquely determine an underlying asset when placing orders or obtaining market data. Common contracts include stock contracts, option contracts, etc.
 
-Most contracts (such as stocks, CFDs, indices, or forex) can be uniquely determined by the following **four basic** attributes:
+Most contracts (such as stocks, CFDs, indices) can be uniquely determined by the following **four basic** attributes:
 
 * Symbol: Generally, US and UK stock contract codes are English letters
 * Security Type: Common contract types include STK (stock), OPT (option)
