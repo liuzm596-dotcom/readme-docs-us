@@ -17,27 +17,26 @@ Preview an order, returns whether the order can be submitted (i.e., whether the 
 
 **Parameters**
 
-| Parameter        | Type    | Required | Description                                                                                                             |
-| ---------------- | ------- | -------- | ----------------------------------------------------------------------------------------------------------------------- |
-| account          | string  | Yes      | User authorized account                                                                                                 |
-| symbol           | string  | Yes      | Stock code, e.g., AAPL                                                                                                  |
-| sec_type         | string  | Yes      | Contract type (STK stocks, OPT US stock options, IOPT)                                                                  |
-| action           | string  | Yes      | Trade direction BUY/SELL                                                                                                |
-| order_type       | string  | Yes      | Order type MKT(market order), LMT(limit order), STP(stop order), STP_LMT(stop limit order), TRAIL(trailing stop order)  |
-| total_quantity   | int     | Yes      | Order quantity (bull/bear certificates have minimum quantity limits)                                                    |
-| limit_price      | double  | No       | Limit price, required when order_type is LMT, STP, STP_LMT                                                              |
-| aux_price        | double  | No       | Stock stop price. Required when order_type is STP, STP_LMT; when order_type is TRAIL, this is the trailing amount       |
-| trailing_percent | double  | No       | Trailing stop order percentage, when order_type is TRAIL, aux_price and trailing_percent are mutually exclusive         |
-| outside_rth      | boolean | No       | true: Allow pre-market and after-hours trading (US stocks only), false: Not allowed, default allows                     |
-| market           | string  | No       | Market (US stocks US)                                                                                                   |
-| currency         | string  | No       | Currency (US stocks USD)                                                                                                |
-| time_in_force    | string  | No       | Order validity period, can only be DAY (valid for the day) and GTC (valid until cancelled), default is DAY              |
-| exchange         | string  | No       | Exchange (US stocks SMART)                                                                                              |
-| expiry           | string  | No       | Expiry date (options,  bull/bear certificates only)                                                                     |
-| strike           | string  | No       | Strike price (options,  bull/bear certificates only)                                                                    |
-| right            | string  | No       | Option direction PUT/CALL (options, bull/bear certificates only)                                                        |
-| multiplier       | float   | No       | Multiplier, quantity per lot (options,  bull/bear certificates only)                                                    |
-| local_symbol     | string  | No       | Required for and bull/bear certificates, the 5-digit number under the name in the bull bear certificate list in the APP |
+| Parameter      | Type    | Required | Description                                                                                                             |
+| -------------- | ------- | -------- | ----------------------------------------------------------------------------------------------------------------------- |
+| account        | string  | Yes      | User authorized account                                                                                                 |
+| symbol         | string  | Yes      | Stock code, e.g., AAPL                                                                                                  |
+| sec_type       | string  | Yes      | Contract type (STK stocks, OPT US stock options, IOPT)                                                                  |
+| action         | string  | Yes      | Trade direction BUY/SELL                                                                                                |
+| order_type     | string  | Yes      | Order type MKT(market order), LMT(limit order), STP(stop order), STP_LMT(stop limit order)                              |
+| total_quantity | int     | Yes      | Order quantity (bull/bear certificates have minimum quantity limits)                                                    |
+| limit_price    | double  | No       | Limit price, required when order_type is LMT, STP, STP_LMT                                                              |
+| aux_price      | double  | No       | Stock stop price. Required when order_type is STP, STP_LMT                                                              |
+| outside_rth    | boolean | No       | true: Allow pre-market and after-hours trading (US stocks only), false: Not allowed, default allows                     |
+| market         | string  | No       | Market (US stocks US)                                                                                                   |
+| currency       | string  | No       | Currency (US stocks USD)                                                                                                |
+| time_in_force  | string  | No       | Order validity period, can only be DAY (valid for the day) and GTC (valid until cancelled), default is DAY              |
+| exchange       | string  | No       | Exchange (US stocks SMART)                                                                                              |
+| expiry         | string  | No       | Expiry date (options,  bull/bear certificates only)                                                                     |
+| strike         | string  | No       | Strike price (options,  bull/bear certificates only)                                                                    |
+| right          | string  | No       | Option direction PUT/CALL (options, bull/bear certificates only)                                                        |
+| multiplier     | float   | No       | Multiplier, quantity per lot (options,  bull/bear certificates only)                                                    |
+| local_symbol   | string  | No       | Required for and bull/bear certificates, the 5-digit number under the name in the bull bear certificate list in the APP |
 
 **Response**
 
@@ -165,7 +164,6 @@ Order data items properties:
 | orderType                | LMT               | Order type                                                                                                                                       |
 | limitPrice               | 108.62            | Limit order price                                                                                                                                |
 | auxPrice                 | 0.0               | Stop order auxiliary price - trailing amount                                                                                                     |
-| trailingPercent          | 5                 | Trailing stop order trailing percentage                                                                                                          |
 | totalQuantity            | 111               | Order quantity                                                                                                                                   |
 | totalQuantityScale       | 0                 | Order quantity offset, default 0. For fractional shares, totalQuantity and totalQuantityScale combined represent real order quantity             |
 | timeInForce              | DAY               | DAY/GTC/GTD                                                                                                                                      |
