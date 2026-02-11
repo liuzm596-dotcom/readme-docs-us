@@ -72,15 +72,15 @@ Position Change Callback
 | ------------- | ------ | ----------------------------------------------------------------------------------------------------------------------- |
 | account       | String | Funding account                                                                                                         |
 | symbol        | String | Position symbol code, e.g., 'AAPL', '00700', 'ES', 'CN'                                                                 |
-| expiry        | String | For options, warrants, CBBC only                                                                                        |
-| strike        | String | For options, warrants, CBBC only                                                                                        |
-| right         | String | For options, warrants, CBBC only                                                                                        |
+| expiry        | String | For options, CBBC only                                                                                                  |
+| strike        | String | For options, CBBC only                                                                                                  |
+| right         | String | For options, CBBC only                                                                                                  |
 | identifier    | String | Symbol identifier. For stocks, identifier is same as symbol.                                                            |
 | multiplier    | int    | Quantity per lot, for options, CBBC only                                                                                |
 | market        | String | Market. US, HK                                                                                                          |
 | currency      | String | Currency. USD for US dollars, HKD for Hong Kong dollars                                                                 |
 | segType       | String | Classification by trading type. S for stocks                                                                            |
-| secType       | String | STK Stocks, OPT Options, WAR Warrants, IOPT CBBC, CASH FOREX, FOP Future Options                                        |
+| secType       | String | STK Stocks, OPT Options, IOPT CBBC, CASH FOREX, FOP Future Options                                                      |
 | positionQty   | double | Position quantity                                                                                                       |
 | salableQty    | double | Sellable quantity                                                                                                       |
 | position      | long   | Position quantity (deprecated)                                                                                          |
@@ -100,16 +100,16 @@ Order Change Callback
 | id                  | long           | Order ID                                                                                                                                                                                                                                                                                                                                                                                                    |
 | account             | String         | Funding account                                                                                                                                                                                                                                                                                                                                                                                             |
 | symbol              | String         | Position symbol code, e.g., 'AAPL', '00700', 'ES', 'CN'                                                                                                                                                                                                                                                                                                                                                     |
-| expiry              | String         | For options, warrants, CBBC only                                                                                                                                                                                                                                                                                                                                                                            |
-| strike              | String         | For options, warrants, CBBC only                                                                                                                                                                                                                                                                                                                                                                            |
-| right               | String         | For options, warrants, CBBC only                                                                                                                                                                                                                                                                                                                                                                            |
+| expiry              | String         | For options, CBBC only                                                                                                                                                                                                                                                                                                                                                                                      |
+| strike              | String         | For options, CBBC only                                                                                                                                                                                                                                                                                                                                                                                      |
+| right               | String         | For options, CBBC only                                                                                                                                                                                                                                                                                                                                                                                      |
 | identifier          | String         | Symbol identifier. For stocks, identifier is same as symbol.                                                                                                                                                                                                                                                                                                                                                |
-| multiplier          | int            | Quantity per lot, for options, warrants, CBBC only                                                                                                                                                                                                                                                                                                                                                          |
+| multiplier          | int            | Quantity per lot, for options, CBBC only                                                                                                                                                                                                                                                                                                                                                                    |
 | action              | String         | Buy/sell direction. BUY for buy, SELL for sell                                                                                                                                                                                                                                                                                                                                                              |
 | market              | String         | Market. US, HK                                                                                                                                                                                                                                                                                                                                                                                              |
 | currency            | String         | Currency. USD for US dollars, HKD for Hong Kong dollars                                                                                                                                                                                                                                                                                                                                                     |
 | segType             | String         | Classification by trading type. S for stocks,                                                                                                                                                                                                                                                                                                                                                               |
-| secType             | String         | STK Stocks, OPT Options, WAR Warrants, IOPT CBBC, CASH FOREX,                                                                                                                                                                                                                                                                                                                                               |
+| secType             | String         | STK Stocks, OPT Options, IOPT CBBC, CASH FOREX,                                                                                                                                                                                                                                                                                                                                                             |
 | orderType           | String         | Order type. 'MKT' market order/'LMT' limit order/'STP' stop order/'STP_LMT' stop limit order/'TRAIL' trailing stop order                                                                                                                                                                                                                                                                                    |
 | isLong              | boolean        | Whether long position                                                                                                                                                                                                                                                                                                                                                                                       |
 | totalQuantity       | long           | Order quantity                                                                                                                                                                                                                                                                                                                                                                                              |
@@ -142,25 +142,25 @@ Order Change Callback
 
 Order Transaction Detail Report Callback
 
-| Field          | Type   | Description                                                   |
-| -------------- | ------ | ------------------------------------------------------------- |
-| id             | long   | Order execution ID                                            |
-| orderId        | long   | Order ID                                                      |
-| account        | String | Funding account                                               |
-| symbol         | String | Position symbol code, e.g., 'AAPL', '00700', 'ES', 'CN'       |
-| identifier     | String | Symbol identifier. For stocks, identifier is same as symbol.  |
-| multiplier     | int    | Quantity per lot (options specific)                           |
-| action         | String | Buy/sell direction. BUY for buy, SELL for sell                |
-| market         | String | Market. US, HK                                                |
-| currency       | String | Currency. USD for US dollars, HKD for Hong Kong dollars       |
-| segType        | String | Classification by trading type. S for stocks,                 |
-| secType        | String | Trading type, underlying type. STK for stocks                 |
-| filledPrice    | double | Price                                                         |
-| filledQuantity | long   | Filled quantity                                               |
-| createTime     | long   | Create time                                                   |
-| updateTime     | long   | Update time                                                   |
-| transactTime   | long   | Transaction time                                              |
-| timestamp      | long   | Timestamp                                                     |
+| Field          | Type   | Description                                                  |
+| -------------- | ------ | ------------------------------------------------------------ |
+| id             | long   | Order execution ID                                           |
+| orderId        | long   | Order ID                                                     |
+| account        | String | Funding account                                              |
+| symbol         | String | Position symbol code, e.g., 'AAPL', '00700', 'ES', 'CN'      |
+| identifier     | String | Symbol identifier. For stocks, identifier is same as symbol. |
+| multiplier     | int    | Quantity per lot (options specific)                          |
+| action         | String | Buy/sell direction. BUY for buy, SELL for sell               |
+| market         | String | Market. US, HK                                               |
+| currency       | String | Currency. USD for US dollars, HKD for Hong Kong dollars      |
+| segType        | String | Classification by trading type. S for stocks,                |
+| secType        | String | Trading type, underlying type. STK for stocks                |
+| filledPrice    | double | Price                                                        |
+| filledQuantity | long   | Filled quantity                                              |
+| createTime     | long   | Create time                                                  |
+| updateTime     | long   | Update time                                                  |
+| transactTime   | long   | Transaction time                                             |
+| timestamp      | long   | Timestamp                                                    |
 
 **Callback Interface**
 
