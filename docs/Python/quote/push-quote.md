@@ -357,10 +357,9 @@ bidTimestamp: 1677571141150
 
 **Description**
 
-Subscribe to real-time market depth quotes for stocks (US/HK) and options (US/HK).
+Subscribe to real-time market depth quotes for stocks and options.
 
 * US market depth quotes are pushed every 300 ms
-* HK market depth quotes are pushed every 2 seconds
 * Each update returns up to 40 levels of bid and ask order book data
 
 Data is delivered in real time and pushed whenever the order book changes.
@@ -431,13 +430,12 @@ Data structure:
 
 OrderBook data structure:
 
-| Field      | Type          | Description                                                                                                                                                                   |
-| ---------- | ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| price      | `list[float]` | Price at each order book level                                                                                                                                                |
-| volume     | `list[int]`   | Order volume at each corresponding level                                                                                                                                      |
-| orderCount | `list[int]`   | Number of orders at each level (HK stocks only)                                                                                                                               |
-| exchange   | string        | Option data source (options only). If price or volume is 0, the quote from this data source has expired. For enum values, see: [Option Exchanges](/docs/appendix-enum#/期权交易所) |
-| time       | long          | Order timestamp from the option exchange (options only)                                                                                                                       |
+| Field    | Type          | Description                                                                                                                                                                   |
+| -------- | ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| price    | `list[float]` | Price at each order book level                                                                                                                                                |
+| volume   | `list[int]`   | Order volume at each corresponding level                                                                                                                                      |
+| exchange | string        | Option data source (options only). If price or volume is 0, the quote from this data source has expired. For enum values, see: [Option Exchanges](/docs/appendix-enum#/期权交易所) |
+| time     | long          | Order timestamp from the option exchange (options only)                                                                                                                       |
 
 **Callback Data Example**
 
@@ -586,13 +584,13 @@ push_client.disconnect()
 
 The `TradeTick` object is structured as follows:
 
-| Field      | Type                  | Description                                                                                                                     |
-| :--------- | :-------------------- | :------------------------------------------------------------------------------------------------------------------------------ |
-| symbol     | str                   | Stock symbol                                                                                                                    |
-| secType    | str                   | Security type: STK (stock)                                                                                                      |
-| quoteLevel | str                   | Quote permission level where the data originates (US stocks only). `USQuoteBasic` provides less tick data than `USStockQuote`   |
-| timestamp  | int                   | Timestamp of tick data batch                                                                                                    |
-| ticks      | `list[TradeTickItem]` | Collection of tick-by-tick trade records                                                                                        |
+| Field      | Type                  | Description                                                                                                                   |
+| :--------- | :-------------------- | :---------------------------------------------------------------------------------------------------------------------------- |
+| symbol     | str                   | Stock symbol                                                                                                                  |
+| secType    | str                   | Security type: STK (stock)                                                                                                    |
+| quoteLevel | str                   | Quote permission level where the data originates (US stocks only). `USQuoteBasic` provides less tick data than `USStockQuote` |
+| timestamp  | int                   | Timestamp of tick data batch                                                                                                  |
+| ticks      | `list[TradeTickItem]` | Collection of tick-by-tick trade records                                                                                      |
 
 Each element in `ticks` represents an individual trade and has the following structure:
 
@@ -746,7 +744,7 @@ price: 0
 price: 2
 volume: 500
 volume: 100
-quoteLevel: "hkStockQuoteLv2"
+quoteLevel: "StockQuoteLv2"
 timestamp: 1677742815776
 secType: "STK"
 
@@ -1079,7 +1077,7 @@ For each indicator, symbols are sorted in descending order by indicator value.
 
 Supported Markets & Indicators
 
-* US & HK stocks
+* US stocks
 * Intraday rankings support all indicators defined in StockRankingIndicator
   Pre‑market and after‑hours sessions support only:
   * Change rate (changeRate)
@@ -1089,7 +1087,7 @@ Supported Markets & Indicators
 
 | Parameter  | Type                                                  | Required | Description                                                                                                                            |
 | ---------- | ----------------------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| market     | str or Market enum                                    | Yes      | Market identifier (e.g., US, HK)                                                                                                       |
+| market     | str or Market enum                                    | Yes      | Market identifier (e.g., US)                                                                                                           |
 | indicators | `list[tigeropen.common.consts.StockRankingIndicator]` | No       | List of stock ranking indicators to subscribe to. If not specified, all supported indicators are subscribed. See below for enum values |
 
 The following indicator values are supported:
@@ -1113,7 +1111,7 @@ StockTopData Structure:
 
 | Field     | Type            | Description                       |
 | --------- | --------------- | --------------------------------- |
-| market    | str             | Market identifier: US or HK       |
+| market    | str             | Market identifier: US             |
 | timestamp | int             | Timestamp of the ranking data     |
 | topData   | `list[TopData]` | Ranking data grouped by indicator |
 
@@ -1157,10 +1155,10 @@ push_client.stock_top_changed = on_stock_top_changed
 push_client.connect(client_config.tiger_id, client_config.private_key)
 
 # Subscribe
-push_client.subscribe_stock_top("HK", [StockRankingIndicator.Amount])
+push_client.subscribe_stock_top("US", [StockRankingIndicator.Amount])
 
 # Unsubscribe
-push_client.unsubscribe_stock_top("HK", [StockRankingIndicator.Amount])
+push_client.unsubscribe_stock_top("US", [StockRankingIndicator.Amount])
 
 
 ```
@@ -1365,7 +1363,7 @@ Supported Markets & Indicators
 
 | Parameter Name | Type                                                   | Required | Description                                                                                                  |
 | -------------- | ------------------------------------------------------ | -------- | ------------------------------------------------------------------------------------------------------------ |
-| market         | str or Market enum                                     | Yes      | Market identifier. Supported values: US, HK                                                                  |
+| market         | str or Market enum                                     | Yes      | Market identifier. Supported values: US                                                                      |
 | indicators     | `list[tigeropen.common.consts.OptionRankingIndicator]` | No       | List of option ranking indicators to subscribe to. If not specified, all supported indicators are subscribed |
 
 The following `OptionRankingIndicator` values are supported:
