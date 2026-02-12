@@ -49,7 +49,7 @@ client_config = TigerOpenClientConfig(props_path='/path/to/your/properties/file/
 
 quote_client = QuoteClient(client_config)
 
-expiration = quote_client.get_option_expirations(symbols=['AAPL'], market=Market.US)
+expiration = quote_client.get_option_expirations(symbols=['XYZX'], market=Market.US)
 print(expiration.head())
 ```
 
@@ -57,11 +57,11 @@ print(expiration.head())
 
 ```
   symbol        date      timestamp
-0    AAPL  2019-01-11  1547182800000
-1    AAPL  2019-01-18  1547787600000
-2    AAPL  2019-01-25  1548392400000
-3    AAPL  2019-02-01  1548997200000
-4    AAPL  2019-02-08  1549602000000
+0    XYZX  2019-01-11  1547182800000
+1    XYZX  2019-01-18  1547787600000
+2    XYZX  2019-01-25  1548392400000
+3    XYZX  2019-02-01  1548997200000
+4    XYZX  2019-02-08  1549602000000
 ```
 
 ***
@@ -127,7 +127,7 @@ client_config = TigerOpenClientConfig(props_path='/path/to/your/properties/file/
 
 quote_client = QuoteClient(client_config)
 
-briefs = quote_client.get_option_briefs(['AAPL 230317C000135000'], market=Market.US)
+briefs = quote_client.get_option_briefs(['XYZX 230317C000135000'], market=Market.US)
 ```
 
 **Return Example**
@@ -225,7 +225,7 @@ client_config = TigerOpenClientConfig(props_path='/path/to/your/properties/file/
 
 quote_client = QuoteClient(client_config)
 
-option_chain = quote_client.get_option_chain(symbol='AAPL', expiry='2019-01-18', market=Market.US)
+option_chain = quote_client.get_option_chain(symbol='XYZX', expiry='2019-01-18', market=Market.US)
 
 print(option_chain)
 
@@ -233,11 +233,11 @@ print(option_chain)
 # Can define OptionFilter for filtering
 option_filter = OptionFilter(implied_volatility_min=0.5, implied_volatility_max=0.9, delta_min=0, delta_max=1,
                           open_interest_min=100, gamma_min=0.005, theta_max=-0.05, in_the_money=True)
-option_chain = quote_client.get_option_chain('AAPL', '2023-01-20', option_filter=option_filter, market=Market.US)
+option_chain = quote_client.get_option_chain('XYZX', '2023-01-20', option_filter=option_filter, market=Market.US)
 print(option_chain)
 
 # Can also filter directly using indicator names
-option_chain = quote_client.get_option_chain('AAPL', '2023-01-20', implied_volatility_min=0.5, open_interest_min=200, vega_min=0.1, rho_max=0.9, market=Market.US)
+option_chain = quote_client.get_option_chain('XYZX', '2023-01-20', implied_volatility_min=0.5, open_interest_min=200, vega_min=0.1, rho_max=0.9, market=Market.US)
                                       
 # Convert expiry time format
 option_chain['expiry_date'] = pd.to_datetime(option_chain['expiry'], unit='ms').dt.tz_localize('UTC').dt.tz_convert('US/Eastern')
@@ -249,8 +249,8 @@ option_chain['expiry_date'] = pd.to_datetime(option_chain['expiry'], unit='ms').
 
 ```
   symbol         expiry             identifier strike put_call  volume  latest_price  \       
-0   AAPL  1689912000000  AAPL  230721C00095000   95.0     CALL       0         80.47        
-1   AAPL  1689912000000  AAPL  230721C00100000  100.0     CALL       0         73.50       
+0   XYZX  1689912000000  XYZX  230721C00095000   95.0     CALL       0         80.47        
+1   XYZX  1689912000000  XYZX  230721C00100000  100.0     CALL       0         73.50       
 
 pre_close  open_interest  multiplier  implied_vol     delta     gamma     theta      vega \
     80.47            117         100     0.989442  0.957255  0.001332 -0.061754  0.059986 \
@@ -279,7 +279,7 @@ For frequency limits, please refer to: <Anchor label="API Request Limits" target
 
 | Parameter   | Type                             | Required | Description                                                                                                                                                                        |
 | ----------- | -------------------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| identifiers | `list[str]`                      | Yes      | List of option codes, e.g., ['AAPL 220128C000175000']. <Anchor label="Format Description" target="_blank" href="/docs/appendix-object-detail#contract">Format Description</Anchor> |
+| identifiers | `list[str]`                      | Yes      | List of option codes, e.g., ['XYZX 220128C000175000']. <Anchor label="Format Description" target="_blank" href="/docs/appendix-object-detail#contract">Format Description</Anchor> |
 | market      | `tigeropen.common.consts.Market` | Yes      | Market, US                                                                                                                                                                         |
 | timezone    | str                              | No       | Timezone, default value is 'US/Eastern'                                                                                                                                            |
 
@@ -309,9 +309,9 @@ client_config = TigerOpenClientConfig(props_path='/path/to/your/properties/file/
 # or client_config = get_client_config(props_path='path to tiger_openapi_config.properties file')
 quote_client = QuoteClient(client_config)
 
-identifier = 'AAPL 190104P00134000'
+identifier = 'XYZX 190104P00134000'
 # Or generated from four elements
-# identifier = get_option_identifier('AAPL', '20190104', 'PUT', 134)
+# identifier = get_option_identifier('XYZX', '20190104', 'PUT', 134)
 
 
 result = quote_client.get_option_depth([identifier], market=Market.US)
@@ -361,7 +361,7 @@ For frequency limits, please refer to: <Anchor label="API Request Limits" target
 
 | Parameter   | Type        | Required | Description                                                                                                                                                                        |
 | ----------- | ----------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| identifiers | `list[str]` | Yes      | List of option codes, e.g., ['AAPL 220128C000175000']. <Anchor label="Format Description" target="_blank" href="/docs/appendix-object-detail#contract">Format Description</Anchor> |
+| identifiers | `list[str]` | Yes      | List of option codes, e.g., ['XYZX 220128C000175000']. <Anchor label="Format Description" target="_blank" href="/docs/appendix-object-detail#contract">Format Description</Anchor> |
 
 **Returns**
 
@@ -390,9 +390,9 @@ client_config = TigerOpenClientConfig(props_path='/path/to/your/properties/file/
 
 quote_client = QuoteClient(client_config)
 
-identifier =  'AAPL 190104P00134000'
+identifier =  'XYZX 190104P00134000'
 # Or generated from four elements
-# identifier = get_option_identifier('AAPL', '20190104', 'PUT', 134)
+# identifier = get_option_identifier('XYZX', '20190104', 'PUT', 134)
 
 
 option_trade_ticks = quote_client.get_option_trade_ticks([identifier])
@@ -404,17 +404,17 @@ option_trade_ticks = quote_client.get_option_trade_ticks([identifier])
 
 ```
                 identifier symbol         expiry put_call  strike           time  price  volume
-0    AAPL  220128C00175000   AAPL  1643346000000     CALL   175.0  1640701803177   9.38       9
-1    AAPL  220128C00175000   AAPL  1643346000000     CALL   175.0  1640701803177   9.38       1
-2    AAPL  220128C00175000   AAPL  1643346000000     CALL   175.0  1640701803846   9.46       7
-3    AAPL  220128C00175000   AAPL  1643346000000     CALL   175.0  1640701806266   9.55       1
-4    AAPL  220128C00175000   AAPL  1643346000000     CALL   175.0  1640701918302   9.08       1
+0    XYZX  220128C00175000   XYZX  1643346000000     CALL   175.0  1640701803177   9.38       9
+1    XYZX  220128C00175000   XYZX  1643346000000     CALL   175.0  1640701803177   9.38       1
+2    XYZX  220128C00175000   XYZX  1643346000000     CALL   175.0  1640701803846   9.46       7
+3    XYZX  220128C00175000   XYZX  1643346000000     CALL   175.0  1640701806266   9.55       1
+4    XYZX  220128C00175000   XYZX  1643346000000     CALL   175.0  1640701918302   9.08       1
 ..                     ...    ...            ...      ...     ...            ...    ...     ...
-111  AAPL  220128C00175000   AAPL  1643346000000     CALL   175.0  1640722112754   8.91      25
-112  AAPL  220128C00175000   AAPL  1643346000000     CALL   175.0  1640723067491   9.00       4
-113  AAPL  220128C00175000   AAPL  1643346000000     CALL   175.0  1640723585351   8.85       4
-114  AAPL  220128C00175000   AAPL  1643346000000     CALL   175.0  1640724302670   9.13       2
-115  AAPL  220128C00175000   AAPL  1643346000000     CALL   175.0  1640724600973   8.85       1
+111  XYZX  220128C00175000   XYZX  1643346000000     CALL   175.0  1640722112754   8.91      25
+112  XYZX  220128C00175000   XYZX  1643346000000     CALL   175.0  1640723067491   9.00       4
+113  XYZX  220128C00175000   XYZX  1643346000000     CALL   175.0  1640723585351   8.85       4
+114  XYZX  220128C00175000   XYZX  1643346000000     CALL   175.0  1640724302670   9.13       2
+115  XYZX  220128C00175000   XYZX  1643346000000     CALL   175.0  1640724600973   8.85       1
 ```
 
 ***
@@ -439,7 +439,7 @@ For frequency limits, please refer to: <Anchor label="API Request Limits" target
 
 | Parameter Name | Type                                                               | Required | Description                                                                                                                           |
 | :------------- | :----------------------------------------------------------------- | :------- | :------------------------------------------------------------------------------------------------------------------------------------ |
-| identifiers    | list[str]                                                          | Yes      | Option code list, maximum 30 per request, e.g. ['AAPL 220128C000175000'], [Format Description](/docs/appendix-object-detail#contract) |
+| identifiers    | list[str]                                                          | Yes      | Option code list, maximum 30 per request, e.g. ['XYZX 220128C000175000'], [Format Description](/docs/appendix-object-detail#contract) |
 | begin_time     | str or int                                                         | Yes      | Start time, millisecond timestamp or date string, e.g. 1643346000000 or '2019-01-01'                                                  |
 | end_time       | str or int                                                         | Yes      | End time, millisecond timestamp or date string, e.g. 1643346000000 or '2019-01-01'                                                    |
 | period         | [tigeropen.common.consts.BarPeriod](/docs/appendix-enum#barperiod) | No       | K-line type, value range (DAY: daily K, ONE_MINUTE: 1 minute, FIVE_MINUTES: 5 minutes, HALF_HOUR: 30 minutes, ONE_HOUR: 60 minutes)   |
@@ -480,9 +480,9 @@ client_config = TigerOpenClientConfig(props_path='/path/to/your/properties/file/
 
 quote_client = QuoteClient(client_config)
 
-identifier =  'AAPL 190104P00134000'
+identifier =  'XYZX 190104P00134000'
 # Or generated from four elements
-# identifier = get_option_identifier('AAPL', '20190104', 'PUT', 134)
+# identifier = get_option_identifier('XYZX', '20190104', 'PUT', 134)
 
 bars = quote_client.get_option_bars([identifier],period = BarPeriod.DAY, market=Market.US)
 print(bars)
@@ -496,7 +496,7 @@ bars['time_date'] = pd.to_datetime(bars['time'], unit='ms').dt.tz_localize('UTC'
 
 ```
            identifier symbol         expiry put_call  strike           time   open   high  \ 
-AAPL  220128C00175000   AAPL  1643346000000     CALL   175.0  1639026000000   8.92   9.80  \                  AAPL  220128C00175000   AAPL  1643346000000     CALL   175.0  1639112400000   9.05  10.80  \   AAPL  220128C00175000   AAPL  1643346000000     CALL   175.0  1639371600000  11.70  12.50  \
+XYZX  220128C00175000   XYZX  1643346000000     CALL   175.0  1639026000000   8.92   9.80  \                  XYZX  220128C00175000   XYZX  1643346000000     CALL   175.0  1639112400000   9.05  10.80  \   XYZX  220128C00175000   XYZX  1643346000000     CALL   175.0  1639371600000  11.70  12.50  \
 
  low  close  volume  open_interest               expiry_date                 time_date
 8.00   8.20     364              0 2022-01-28 00:00:00-05:00 2021-12-09 00:00:00-05:00
