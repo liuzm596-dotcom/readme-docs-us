@@ -90,18 +90,18 @@ Query account positions
 
 **Parameters**
 
-| Parameter        | Type   | Required | Description                                                                                                                                                                                                                                               |
-| ---------------- | ------ | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| account          | string | Yes      | User's authorized account: 13810712                                                                                                                                                                                                                       |
-| sec_type         | string | No       | Security type, including: STK/OPT/WAR/IOPT/CASH/FOP, default STK                                                                                                                                                                                          |
-| currency         | string | No       | Currency type, including: ALL/USD default ALL                                                                                                                                                                                                             |
-| market           | string | No       | Market classification, including: ALL/US default ALL                                                                                                                                                                                                      |
-| symbol           | string | No       | Stock symbol such as: 600884 / SNAP., for options: symbol can be underlying stock code or identifier, e.g.: 'AAPL  190111C00095000', format is fixed as 21 chars, 6 chars for symbol, fill with spaces if less. Bull-Bear send 5 digit code, options send |
-| secret_key       | string | No       | Trader key, for institutional users only                                                                                                                                                                                                                  |
-| expiry           | string | No       | Expiration date (for options, bull-bear). Format 'yyyyMMdd', e.g. '20230818'                                                                                                                                                                              |
-| strike           | double | No       | Strike price (for options, bull-bear), e.g. 100.5                                                                                                                                                                                                         |
-| right            | string | No       | Call or put (for options, bull-bear). 'PUT' or 'CALL'                                                                                                                                                                                                     |
-| asset_quote_type | string | No       | Asset quote mode (only for prime account), see [Asset Quote Type Enum](/docs/appendix-enum-java#asset-quote-type)                                                                                                                                         |
+| Parameter        | Type   | Required | Description                                                                                                                                                                                                                |
+| ---------------- | ------ | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| account          | string | Yes      | User's authorized account: 13810712                                                                                                                                                                                        |
+| sec_type         | string | No       | Security type, including: STK/OPT/WAR/IOPT/CASH/FOP, default STK                                                                                                                                                           |
+| currency         | string | No       | Currency type, including: ALL/USD default ALL                                                                                                                                                                              |
+| market           | string | No       | Market classification, including: ALL/US default ALL                                                                                                                                                                       |
+| symbol           | string | No       | Stock symbol such as: 600884 / SNAP., for options: symbol can be underlying stock code or identifier, format is fixed as 21 chars, 6 chars for symbol, fill with spaces if less. Bull-Bear send 5 digit code, options send |
+| secret_key       | string | No       | Trader key, for institutional users only                                                                                                                                                                                   |
+| expiry           | string | No       | Expiration date (for options, bull-bear). Format 'yyyyMMdd', e.g. '20230818'                                                                                                                                               |
+| strike           | double | No       | Strike price (for options, bull-bear), e.g. 100.5                                                                                                                                                                          |
+| right            | string | No       | Call or put (for options, bull-bear). 'PUT' or 'CALL'                                                                                                                                                                      |
+| asset_quote_type | string | No       | Asset quote mode (only for prime account), see [Asset Quote Type Enum](/docs/appendix-enum-java#asset-quote-type)                                                                                                          |
 
 **Return**
 
@@ -192,7 +192,7 @@ if (response.isSuccess()) {
         "categories": [
         ],
         "currency": "USD",
-        "identifier": "AAPL",
+        "identifier": "XYZX",
         "lastClosePrice": 232.98,
         "latestPrice": 232.44,
         "level0Price": false,
@@ -208,7 +208,7 @@ if (response.isSuccess()) {
         "realizedPnlByAverage": 0,
         "salableQty": -1,
         "secType": "STK",
-        "symbol": "AAPL",
+        "symbol": "XYZX",
         "todayPnl": 0.54,
         "todayPnlPercent": 0.0023178,
         "unrealizedPnl": 63.4504,
@@ -964,7 +964,7 @@ Query the maximum tradable quantity for a specific target under the account, sup
 
 ```java
 EstimateTradableQuantityRequest request = EstimateTradableQuantityRequest.buildRequest(
-        SecType.STK, "AAPL", ActionType.BUY, OrderType.LMT, 150D, null);
+        SecType.STK, "XYZX", ActionType.BUY, OrderType.LMT, 150D, null);
 
 EstimateTradableQuantityResponse response = client.execute(request);
 if (response.isSuccess()) {
