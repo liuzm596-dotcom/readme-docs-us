@@ -306,39 +306,7 @@ String category = segment.getString("category"); // "S" stock
 				"title": "US Securities",
 				"tradingType": "STKMRGN",
 				"updateTime": 1541124813
-			}],
-			"marketValues": [{
-				"account": "DU575569",
-				"accruedCash": 0.0,
-				"cashBalance": -943206.03,
-				"currency": "HKD",
-				"exchangeRate": 0.1273896,
-				"futureOptionValue": 0.0,
-				"futuresPnl": 0.0,
-				"netDividend": 0.0,
-				"netLiquidation": 11223.29,
-				"optionMarketValue": 0.0,
-				"realizedPnl": -248.72,
-				"stockMarketValue": 943588.78,
-				"unrealizedPnl": -17039.09,
-				"updateTime": 1526368181000,
-				"warrantValue": 10958.0
-			},{
-				"account": "DU575569",
-				"accruedCash": 0.0,
-				"cashBalance": -1635.23,
-				"currency": "GBP",
-				"exchangeRate": 1.35566495,
-				"futureOptionValue": 0.0,
-				"futuresPnl": 0.0,
-				"netDividend": 0.0,
-				"netLiquidation": 170.39,
-				"optionMarketValue": 0.0,
-				"realizedPnl": 0.0,
-				"stockMarketValue": 1805.62,
-				"unrealizedPnl": 177.58,
-				"updateTime": 1526368181000,
-				"warrantValue": 0.0
+		
 			},{
 				"account": "DU575569",
 				"accruedCash": 0.0,
@@ -482,21 +450,7 @@ if (segment != null) {
                         "cashAvailableForTrade":35.89,
                         "cashBalance":6008.16,
                         "currency":"USD"
-                    },
-                    {
-                        "cashAvailableForTrade":5351.53,
-                        "cashBalance":5351.53,
-                        "currency":"HKD"
-                    },
-                    {
-                        "cashAvailableForTrade":1123.95,
-                        "cashBalance":1123.95,
-                        "currency":"CNH"
-                    },
-                    {
-                        "cashAvailableForTrade":0.12,
-                        "cashBalance":0.12,
-                        "currency":"EUR"
+                  
                     }
                 ],
                 "equityWithLoan":8891.76,
@@ -735,7 +689,7 @@ TigerHttpClient client = TigerHttpClient.getInstance().clientConfig(
       ClientConfig.DEFAULT_CONFIG);
 
 SegmentFundAvailableRequest request = SegmentFundAvailableRequest.buildRequest(
-        SegmentType.SEC, Currency.HKD);
+        SegmentType.SEC, Currency.USD);
 
 SegmentFundAvailableResponse response = client.execute(request);
 System.out.println(JSONObject.toJSONString(response));
@@ -754,7 +708,7 @@ for (SegmentFundAvailableItem item : response.getSegmentFundAvailableItems()) {
   "data": [
     {
       "amount": 17607412.84,
-      "currency": "HKD",
+      "currency": "USD",
       "fromSegment": "SEC"
     }
   ],
@@ -895,7 +849,7 @@ if (response.isSuccess()) {
         {
             "amount":1000,
             "createdAt":1680076001000,
-            "currency":"HKD",
+            "currency":"USD",
             "fromSegment":"SEC",
             "id":30300805635506176,
             "settledAt":1680076001000,
@@ -907,7 +861,7 @@ if (response.isSuccess()) {
         {
             "amount":1000,
             "createdAt":1679307031000,
-            "currency":"HKD",
+            "currency":"USD",
             "fromSegment":"SEC",
             "id":30200015261794304,
             "settledAt":1679307032000,
@@ -1125,7 +1079,7 @@ Retrieve fund details
 ```java
 FundDetailsRequest request = FundDetailsRequest.buildFundDetailsRequest(account,
     Lists.newArrayList(SegmentType.SEC.name()), 0L, 5L);
-request.setCurrency("HKD");
+request.setCurrency("USD");
 request.setFundType("ALL");
 request.setStartDate("2025-01-01");
 request.setEndDate("2025-04-01");
@@ -1154,7 +1108,7 @@ if (response.isSuccess()) {
     "items": [
       {
         "id": "3969803304",
-        "currency": "HKD",
+        "currency": "USD",
         "type": "Internal Funds Transfer Out",
         "segType": "SEC",
         "amount": -1,
@@ -1163,7 +1117,7 @@ if (response.isSuccess()) {
       },
       {
         "id": "3942009038",
-        "currency": "HKD",
+        "currency": "USD",
         "type": "Financing Tnterest",
         "segType": "SEC",
         "amount": -2.43,
@@ -1172,7 +1126,7 @@ if (response.isSuccess()) {
       },
       {
         "id": "3897595901",
-        "currency": "HKD",
+        "currency": "USD",
         "type": "Financing Tnterest",
         "segType": "SEC",
         "amount": -2.67,
@@ -1181,7 +1135,7 @@ if (response.isSuccess()) {
       },
       {
         "id": "3877434674",
-        "currency": "HKD",
+        "currency": "USD",
         "type": "Currency Exchange - Quotation Currency",
         "segType": "SEC",
         "amount": 7.77,
@@ -1190,7 +1144,7 @@ if (response.isSuccess()) {
       },
       {
         "id": "3865693144",
-        "currency": "HKD",
+        "currency": "USD",
         "type": "Financing Tnterest",
         "segType": "SEC",
         "amount": -2.75,
