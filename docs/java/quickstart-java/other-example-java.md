@@ -49,7 +49,7 @@ public class OptionCalcTool {
             TigerOpenClientConfig.getDefaultClientConfig());
 
     public static void main(String[] args) {
-        String symbol = "AAPL"; //Underlying symbol for the option
+        String symbol = "XYZX"; //Underlying symbol for the option
         Right optionRight = Right.PUT; //Option direction
         String strike = "185.0"; //Strike price of the option
         String settlementDate = "2024-02-05"; //Generally the current date
