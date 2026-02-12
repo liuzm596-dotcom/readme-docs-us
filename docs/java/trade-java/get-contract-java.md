@@ -117,11 +117,11 @@ The data item fields are as follows:
       </td>
 
       <td>
-        CL2109/AAPL
+        CL2109/XYZX
       </td>
 
       <td>
-        Unique identifier, stock identifier is the same as symbol, option is a 21-character identifier like 'AAPL  220729C00150000'
+        Unique identifier, stock identifier is the same as symbol, option is a 21-character identifier 
       </td>
     </tr>
 
@@ -314,8 +314,8 @@ The data item fields are as follows:
 
       <td>
         `[{"begin":"0","end":"1",
-                                                                                                                                                "tickSize":1.0E-4,"type":"CLOSED"},{"begin":"1","end":"Infinity",
-                                                                                                                                                "tickSize":0.01,"type":"OPEN"}]`
+                                                                                                                                                        "tickSize":1.0E-4,"type":"CLOSED"},{"begin":"1","end":"Infinity",
+                                                                                                                                                        "tickSize":0.01,"type":"OPEN"}]`
       </td>
 
       <td>
@@ -563,7 +563,7 @@ System.out.println("return option contract:" + JSONObject.toJSONString(contractR
         "secType":"STK",
         "shortInitialMargin":0.35,
         "shortMaintenanceMargin":0.3,
-        "symbol":"AAPL",
+        "symbol":"XYZX",
         "tickSizes":[
             {
                 "begin":"0",
@@ -579,7 +579,7 @@ System.out.println("return option contract:" + JSONObject.toJSONString(contractR
             }
         ],
         "tradeable":true,
-        "tradingClass":"AAPL"
+        "tradingClass":"XYZX"
     },
     "message":"success",
     "sign":"cWxRpcxoN7fICIBBK9WAq18TVtG7ez7dGJaCWOjSLHR8sQINPImZmAly9ctwCseA004K1f/7MgiHz4P9u48YdG9Vm07mUYdiNGaNJ4o79hPMi6Vq5IGMGOYFw3MQ/bZr6ikndgDZS7qQwDpBfeqTTDvzfxWFOh080wHw0SzE+co=",
@@ -611,7 +611,7 @@ Note that Prime accounts return different `ContractItem` fields. It's recommende
 | Parameter  | Type           | Required | Description                                      |
 | ---------- | -------------- | -------- | ------------------------------------------------ |
 | account    | string         | Yes      | User authorized account e.g.: 572386             |
-| symbols    | `List<String>` | Yes      | Stock symbol list e.g.: AAPL, max 50 per request |
+| symbols    | `List<String>` | Yes      | Stock symbol list e.g.: XYZX, max 50 per request |
 | sec_type   | string         | Yes      | STK                                              |
 | currency   | string         | No       | USD                                              |
 | secret_key | string         | No       | Trader secret key, for institutional users only  |
@@ -651,7 +651,7 @@ Data item fields:
       </td>
 
       <td>
-        Unique identifier, stock identifier same as symbol, options use 21-character identifier like 'AAPL  220729C00150000'
+        Unique identifier, stock identifier same as symbol, options use 21-character identifier
       </td>
     </tr>
 
@@ -830,8 +830,8 @@ Data item fields:
 
       <td>
         `[{"begin":"0","end":"1",
-                                                                                                                                        "tickSize":1.0E-4,"type":"CLOSED"},{"begin":"1","end":"Infinity",
-                                                                                                                                        "tickSize":0.01,"type":"OPEN"}]`
+                                                                                                                                                "tickSize":1.0E-4,"type":"CLOSED"},{"begin":"1","end":"Infinity",
+                                                                                                                                                "tickSize":0.01,"type":"OPEN"}]`
       </td>
 
       <td>
@@ -1066,7 +1066,7 @@ System.out.println("return contracts:" + JSONObject.toJSONString(contractsRespon
                 }
             ],
             "tradeable":true,
-            "tradingClass":"AAPL"
+            "tradingClass":"XYZX"
         },
         {
             "currency":"USD",
