@@ -33,10 +33,6 @@ After a successful `place_order` call, the order ID in the order object paramete
 
    When the order status is not FILLED (it could be NEW, CANCELLED, EXPIRED, or REJECTED), there's still a possibility of partial fill status, which can be determined by checking if the filled quantity is greater than 0
 
-2. How to determine partial fill status for global accounts?
-
-   Order status is FILLED and the filled quantity is greater than 0
-
 **Order Status Flow:**
 
 ![](https://files.readme.io/50f54e686189f7945dfeec1502aef4cdc574038e34f096eb800538c7bf90aa9c-image.png)
@@ -350,7 +346,7 @@ trade_client = TradeClient(client_config)
 contract = stock_contract(symbol='AAPL', currency='USD')
 # Generate order object
 order = limit_order(account=client_config.account, contract=contract, action='BUY', limit_price=0.1, quantity=1)
-# Set custom order remark (Global accounts need to contact the platform in advance to enable this feature)
+# Set custom order remark
 order.user_mark = 'my-custom-remark'
 
 # Set order validity to GTC
@@ -457,7 +453,7 @@ Request order ID and create order object (not recommended). It's recommended to 
 | time_in_force | str      | Order validity period, can only be DAY (day order) or GTC (good till canceled), default is DAY                                                                                                                                                                                            | Optional                                         | Optional                                         | Optional                                         | Optional                                         |
 | outside_rth   | bool     | True: Allow pre/post market trading (US stocks only), False: Don't allow, default True. (Market orders only valid during market hours, will ignore outside_rth parameter)                                                                                                                 | <span style={{color: 'Tomato'}}>N/A</span>       | Optional                                         | Optional                                         | <span style={{color: 'Tomato'}}>N/A</span>       |
 | secret_key    | str      | For institutional users only, trader key                                                                                                                                                                                                                                                  | Optional                                         | Optional                                         | Optional                                         | Optional                                         |
-| user_mark     | str      | Order remark information, cannot be modified after placing order, returns userMark info when querying orders (Global accounts need to configure developer personal information)                                                                                                           | Optional                                         | Optional                                         | Optional                                         | Optional                                         |
+| user_mark     | str      | Order remark information, cannot be modified after placing order, returns userMark info when querying orders                                                                                                                                                                              | Optional                                         | Optional                                         | Optional                                         | Optional                                         |
 
 **Example**
 
