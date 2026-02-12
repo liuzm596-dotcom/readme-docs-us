@@ -188,7 +188,7 @@ from tigeropen.common.util.order_utils import (market_order,        # Market ord
                                             stop_limit_order)    # Stop limit order
                                            
                         
-contract = stock_contract('AAPL', currency='USD')
+contract = stock_contract('XYZX', currency='USD')
 order = limit_order('your account', contract, 'BUY', 100, 150.5)
 order.time_in_force = 'GTC' # Set order properties
      
@@ -405,7 +405,7 @@ contract = stock_contract(symbol='XYZX', currency='USD')
 
 ```python
 from tigeropen.common.util.contract_utils import option_contract, option_contract_by_symbol
-contract = option_contract(identifier='AAPL  190118P00160000')
+contract = option_contract(identifier='XYZX  190118P00160000')
 contract = option_contract_by_symbol('JD', expiry='20211015', strike=45.0, put_call='PUT', currency='USD')
 
 ```
@@ -429,7 +429,7 @@ See below for specific fields and construction methods
 
 | Property Name             | Type  | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
 | ------------------------- | ----- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| identifier                | str   | Unique identifier, stock identifier is same as symbol, option is 21-character identifier, e.g., 'AAPL  220729C00150000',                                                                                                                                                                                                                                                                                                                                                      |
+| identifier                | str   | Unique identifier, stock identifier is same as symbol, option is 21-character identifier                                                                                                                                                                                                                                                                                                                                                                                      |
 | symbol                    | str   | Stock ticker, option contract symbol is the underlying asset code                                                                                                                                                                                                                                                                                                                                                                                                             |
 | sec_type                  | str   | STK stock/OPT option/IOPT CBBC etc., default STK                                                                                                                                                                                                                                                                                                                                                                                                                              |
 | name                      | str   | Contract name                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
@@ -473,7 +473,7 @@ Get contract information `get_contract`/`get_contracts`
 
 | Parameter  | Required | Description                                                                                     |
 | :--------- | :------- | :---------------------------------------------------------------------------------------------- |
-| symbol     | Yes      | Contract code e.g., 00700/AAPL                                                                  |
+| symbol     | Yes      | Contract code                                                                                   |
 | sec_type   | Yes      | Contract type e.g., SecurityType.STK/SecurityType.OPT                                           |
 | currency   | No       | Currency e.g., Currency.USD                                                                     |
 | exchange   | No       | Exchange e.g., SMART/SEHK                                                                       |
@@ -496,7 +496,7 @@ trade_client = TradeClient(client_config)
 
 # Get stock contract
 contract = trade_client.get_contract('FB', sec_type=SecurityType.STK)
-contracts = trade_client.get_contracts(['AAPL', 'TSLA'], sec_type=SecurityType.STK)
+contracts = trade_client.get_contracts(['XYZX', 'TSLA'], sec_type=SecurityType.STK)
 
 # Get option contract
 opt_contract = trade_client.get_contract('SPY', sec_type=SecurityType.OPT, expiry='20231215', strike=435.0, put_call='CALL')
@@ -558,7 +558,7 @@ Option filter parameter object
 | ------------------- | ---------------------------------------------------------------------------------------------------------------- |
 | id                  | Order ID                                                                                                         |
 | account             | Account                                                                                                          |
-| symbol              | Position symbol, e.g., 'AAPL', '00700', 'ES', 'CN'                                                               |
+| symbol              | Position symbol                                                                                                  |
 | expiry              | Options, CBBC only                                                                                               |
 | strike              | Options, CBBC only                                                                                               |
 | right               | Options, CBBC only                                                                                               |
