@@ -25,12 +25,12 @@ Retrieve the list of managed accounts. Institutional accounts will return the ma
 
 The specific data is saved in the returned data field, with the following meanings:
 
-| Field       | Example                                                             | Description                                                                                                                           |
-| ----------- | ------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| account     | Prime: 50129912, Global: U5755619, Paper trading: 20191221901212121 | Trading capital account. Prime account is 5 to 10 digits, Paper trading account is 17 digits, Global account starts with the letter U |
-| capability  | RegTMargin                                                          | Account type (CASH: cash account, RegTMargin: Reg T margin account, PMGRN: portfolio margin)                                          |
-| status      | Funded                                                              | Account status, "Funded" for most cases. Status includes: Funded, Open, Pending, Rejected, Closed                                     |
-| accountType | STANDARD                                                            | Account classification (GLOBAL: global account, STANDARD: prime account, PAPER: paper trading account)                                |
+| Field       | Example                                                             | Description                                                                                       |
+| ----------- | ------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| account     | Prime: 50129912, Global: U5755619, Paper trading: 20191221901212121 | Trading capital account. Prime account is 5 to 10 digits, Paper trading account is 17 digits      |
+| capability  | RegTMargin                                                          | Account type (CASH: cash account, RegTMargin: Reg T margin account, PMGRN: portfolio margin)      |
+| status      | Funded                                                              | Account status, "Funded" for most cases. Status includes: Funded, Open, Pending, Rejected, Closed |
+| accountType | STANDARD                                                            | Account classification (STANDARD: prime account, PAPER: paper trading account)                    |
 
 **Example**
 
@@ -110,44 +110,44 @@ Positions list can be obtained with `List<PositionDetail> items = response.getIt
 
 **PositionDetail Description:**
 
-| Name                              | Type           | Description                                                                                                                              |
-| --------------------------------- | -------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| account                           | string         | Trading account                                                                                                                          |
-| positionQty                       | double         | Position quantity                                                                                                                        |
-| salableQty                        | double         | Sellable quantity                                                                                                                        |
-| position                          | long           | Position quantity (deprecated)                                                                                                           |
-| positionScale                     | int            | Position scale (deprecated), e.g. position=11123, positionScale=2, actual position=11123*10^(-2)=111.23                                  |
-| averageCost                       | double         | Average FIFO cost                                                                                                                        |
-| averageCostByAverage              | double         | Average price cost                                                                                                                       |
-| averageCostOfCarry                | double         | Diluted position cost (A-shares mode calculation)                                                                                        |
-| latestPrice                       | double         | Market price (during trading session), for US stocks non-trading, prime account is after-market close, global account is intra-day close |
-| isLevel0Price                     | boolean        | Whether is lv0 (delayed) market data                                                                                                     |
-| marketValue                       | double         | Market value                                                                                                                             |
-| realizedPnl                       | double         | Realized P&L in pattern mode                                                                                                             |
-| realizedPnlByAverage              | double         | Realized P&L in average mode                                                                                                             |
-| unrealizedPnl                     | double         | Unrealized P&L                                                                                                                           |
-| unrealizedPnlByAverage            | double         | Unrealized P&L by average cost                                                                                                           |
-| unrealizedPnlPercent              | double         | Unrealized yield rate (Return on Investment)                                                                                             |
-| unrealizedPnlPercentByAverage     | double         | Unrealized yield rate by average cost                                                                                                    |
-| unrealizedPnlByCostOfCarry        | double         | Unrealized P&L (A-share mode calculation)                                                                                                |
-| unrealizedPnlPercentByCostOfCarry | double         | Unrealized yield rate (A-share mode calculation)                                                                                         |
-| multiplier                        | double         | Quantity per lot                                                                                                                         |
-| market                            | string         | Market                                                                                                                                   |
-| currency                          | string         | Trading currency                                                                                                                         |
-| secType                           | string         | Trading type                                                                                                                             |
-| identifier                        | string         | Security identifier                                                                                                                      |
-| symbol                            | string         | Stock symbol                                                                                                                             |
-| strike                            | double         | Option underlying price (options only)                                                                                                   |
-| expiry                            | string         | Option expiry (options only)                                                                                                             |
-| right                             | string         | Option direction (options only)                                                                                                          |
-| updateTimestamp                   | long           | Update timestamp                                                                                                                         |
-| mmPercent                         | double         | Margin ratio                                                                                                                             |
-| mmValue                           | double         | Maintenance margin                                                                                                                       |
-| todayPnl                          | double         | Today's P&L                                                                                                                              |
-| todayPnlPercent                   | double         | Today's P&L rate                                                                                                                         |
-| yesterdayPnl                      | double         | Yesterday's fund P&L                                                                                                                     |
-| lastClosePrice                    | double         | Last intra-day close price (pre-adjusted), US stocks last trading day close during market                                                |
-| categories                        | `List<string>` | Contract types                                                                                                                           |
+| Name                              | Type           | Description                                                                                             |
+| --------------------------------- | -------------- | ------------------------------------------------------------------------------------------------------- |
+| account                           | string         | Trading account                                                                                         |
+| positionQty                       | double         | Position quantity                                                                                       |
+| salableQty                        | double         | Sellable quantity                                                                                       |
+| position                          | long           | Position quantity (deprecated)                                                                          |
+| positionScale                     | int            | Position scale (deprecated), e.g. position=11123, positionScale=2, actual position=11123*10^(-2)=111.23 |
+| averageCost                       | double         | Average FIFO cost                                                                                       |
+| averageCostByAverage              | double         | Average price cost                                                                                      |
+| averageCostOfCarry                | double         | Diluted position cost (A-shares mode calculation)                                                       |
+| latestPrice                       | double         | Market price (during trading session), for US stocks non-trading, prime account is after-market close   |
+| isLevel0Price                     | boolean        | Whether is lv0 (delayed) market data                                                                    |
+| marketValue                       | double         | Market value                                                                                            |
+| realizedPnl                       | double         | Realized P&L in pattern mode                                                                            |
+| realizedPnlByAverage              | double         | Realized P&L in average mode                                                                            |
+| unrealizedPnl                     | double         | Unrealized P&L                                                                                          |
+| unrealizedPnlByAverage            | double         | Unrealized P&L by average cost                                                                          |
+| unrealizedPnlPercent              | double         | Unrealized yield rate (Return on Investment)                                                            |
+| unrealizedPnlPercentByAverage     | double         | Unrealized yield rate by average cost                                                                   |
+| unrealizedPnlByCostOfCarry        | double         | Unrealized P&L (A-share mode calculation)                                                               |
+| unrealizedPnlPercentByCostOfCarry | double         | Unrealized yield rate (A-share mode calculation)                                                        |
+| multiplier                        | double         | Quantity per lot                                                                                        |
+| market                            | string         | Market                                                                                                  |
+| currency                          | string         | Trading currency                                                                                        |
+| secType                           | string         | Trading type                                                                                            |
+| identifier                        | string         | Security identifier                                                                                     |
+| symbol                            | string         | Stock symbol                                                                                            |
+| strike                            | double         | Option underlying price (options only)                                                                  |
+| expiry                            | string         | Option expiry (options only)                                                                            |
+| right                             | string         | Option direction (options only)                                                                         |
+| updateTimestamp                   | long           | Update timestamp                                                                                        |
+| mmPercent                         | double         | Margin ratio                                                                                            |
+| mmValue                           | double         | Maintenance margin                                                                                      |
+| todayPnl                          | double         | Today's P&L                                                                                             |
+| todayPnlPercent                   | double         | Today's P&L rate                                                                                        |
+| yesterdayPnl                      | double         | Yesterday's fund P&L                                                                                    |
+| lastClosePrice                    | double         | Last intra-day close price (pre-adjusted), US stocks last trading day close during market               |
+| categories                        | `List<string>` | Contract types                                                                                          |
 
 **Example**
 
@@ -230,95 +230,7 @@ if (response.isSuccess()) {
 
 ***
 
-## Global Account Assets
-
-**Corresponding request class: TigerHttpRequest(MethodName.ASSETS)**
-
-**Description**
-
-Retrieve global account assets. This is mainly applicable to global accounts. Although prime/paper trading accounts can also use this interface, there are many fields left empty, so it is recommended to use [PrimeAssetRequest](/docs/accounts-java#primeasset) to query prime/paper trading account assets
-
-**Parameters**
-
-| Parameter    | Type    | Required | Description                                                                                          |
-| ------------ | ------- | -------- | ---------------------------------------------------------------------------------------------------- |
-| account      | string  | Yes      | User's authorized account: DU575569                                                                  |
-| segment      | boolean | No       | Whether to include securities classification, default False                                          |
-| market_value | boolean | No       | Whether to include market capitalization by market, default False, only supported by global accounts |
-| secret_key   | string  | No       | Trader key, for institutional users only                                                             |
-
-**Return**
-
-com.tigerbrokers.stock.openapi.client.https.response.TigerHttpResponse Specific data is in json format, parsing steps refer to the example code below.
-
-| Name               | Example    | Description                                                                                                                                                                                                               |
-| ------------------ | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| account            | DU575569   | Trading account                                                                                                                                                                                                           |
-| capability         | RegTMargin | Account type, margin: RegTMargin, cash: Cash                                                                                                                                                                              |
-| netLiquidation     | 1233662.93 | Net liquidation value                                                                                                                                                                                                     |
-| equityWithLoan     | 1233078.69 | Equity with loan (including assets with loan value). Securities Segment: cash value + stock value,                                                                                                                        |
-| initMarginReq      | 292046.91  | Initial margin requirement                                                                                                                                                                                                |
-| maintMarginReq     | 273170.84  | Maintenance margin requirement                                                                                                                                                                                            |
-| availableFunds     | 941031.78  | Available funds (usable for trading), calculated as equity_with_loan - initial_margin_requirement                                                                                                                         |
-| dayTradesRemaining | -1         | Remaining intraday trading times, -1 means no limit                                                                                                                                                                       |
-| excessLiquidity    | 960492.09  | Remaining liquidity, used to represent the intraday risk value. Securities Segment calculation method: equity_with_loan - maintenance_margin_requirement.                                                                 |
-| buyingPower        | 6273545.18 | Buying power. Estimated how much more stock assets you can buy in USD. Margin accounts can have up to four times the amount of funds (funds not occupied as margin) in a day. Overnight, up to two times the buying power |
-| cashValue          | 469140.39  | Cash in securities account                                                                                                                                                                                                |
-| accruedCash        | -763.2     | Accrued interest for the current month, updated daily                                                                                                                                                                     |
-| accruedDividend    | 0.0        | Accumulated dividends. Refers to the accumulated value of all dividends executed but still unpaid                                                                                                                         |
-| grossPositionValue | 865644.18  | Total value of securities: value of long stocks + value of short stocks + value of long options + value of short options.                                                                                                 |
-| SMA                | 0.0        | Special memorandum account, overnight risk value (App)                                                                                                                                                                    |
-| regTEquity         | 0.0        | Only for securities Segment, i.e., equity with loan calculated according to Regulation T Act                                                                                                                              |
-| regTMargin         | 0.0        | Only for securities Segment, i.e., initial margin requirements calculated according to Regulation T Act                                                                                                                   |
-| cushion            | 0.778569   | Remaining liquidity as a proportion of total assets, calculated as: excess_liquidity/net_liquidation                                                                                                                      |
-| currency           | USD        | Currency                                                                                                                                                                                                                  |
-| realizedPnl        | -248.72    | Actual P&L                                                                                                                                                                                                                |
-| unrealizedPnl      | -17039.09  | Unrealized P&L                                                                                                                                                                                                            |
-| updateTime         | 0          | Update time                                                                                                                                                                                                               |
-| **segments**       |            | Account information by transaction type. Content is a Map, with two keys, 'S' for securities, value is an Account object                                                                                                  |
-| **marketValues**   |            | Market capitalization information. Content is a Map, 'USD' for US market, value is a MarketValue object                                                                                                                   |
-
-**segments Description:**
-
-| Name               | Example       | Description                                                                                                     |
-| ------------------ | ------------- | --------------------------------------------------------------------------------------------------------------- |
-| account            | DU575569      | Trading account                                                                                                 |
-| category           | S             | Industry classification of underlying securities S(US Securities securities)                                    |
-| title              | US Securities | Title                                                                                                           |
-| netLiquidation     | 1233662.93    | Net liquidation value                                                                                           |
-| cashValue          | 469140.39     | Cash in securities account                                                                                      |
-| availableFunds     | 941031.78     | Available funds (usable for trading)                                                                            |
-| equityWithLoan     | 1233078.69    | Equity with loan                                                                                                |
-| excessLiquidity    | 960492.09     | Remaining liquidity, to maintain the current position, must maintain a buffer margin. Intraday risk value (App) |
-| accruedCash        | -763.2        | Net accrued interest                                                                                            |
-| accruedDividend    | 0.0           | Net accrued dividends                                                                                           |
-| initMarginReq      | 292046.91     | Initial margin requirement                                                                                      |
-| maintMarginReq     | 273170.84     | Maintenance margin requirement                                                                                  |
-| regTEquity         | 0.0           | RegT assets                                                                                                     |
-| regTMargin         | 0.0           | RegT margin                                                                                                     |
-| SMA                | 0.0           | Special memorandum account, overnight risk value (App)                                                          |
-| grossPositionValue | 865644.18     | Position value                                                                                                  |
-| leverage           | 1             | Leverage                                                                                                        |
-| updateTime         | 1526368181000 | Update time                                                                                                     |
-
-**marketValues Description:**
-
-| Name              | Example       | Description                                   |
-| ----------------- | ------------- | --------------------------------------------- |
-| account           | DU575569      | Trading account                               |
-| currency          | USD           | Currency                                      |
-| netLiquidation    | 1233662.93    | Total assets (net liquidation value)          |
-| cashBalance       | 469140.39     | Cash                                          |
-| exchangeRate      | 0.1273896     | Exchange rate for the account's base currency |
-| netDividend       | 0.0           | Net dividend between payable and receivable   |
-| realizedPnl       | -248.72       | Realized P&L                                  |
-| unrealizedPnl     | -17039.09     | Unrealized P&L                                |
-| updateTime        | 1526368181000 | Update time                                   |
-| stockMarketValue  | 943588.78     | Stock market value                            |
-| optionMarketValue | 0.0           | Option market value                           |
-| futureOptionValue | 0.0           | Future option market value                    |
-
-**Example**
+<br />
 
 ```java
 TigerHttpClient client = TigerHttpClient.getInstance().clientConfig(
