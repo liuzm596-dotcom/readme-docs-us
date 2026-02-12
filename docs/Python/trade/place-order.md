@@ -92,7 +92,7 @@ If order is placed successfully, the Order object's id will be populated with th
 from tigeropen.common.util.contract_utils import stock_contract, option_contract, option_contract_by_symbol
 
 # US stocks
-contract = stock_contract(symbol='TIGR', currency='USD')
+contract = stock_contract(symbol='XYZX', currency='USD')
 
 # Options
 contract = option_contract(identifier='AAPL  190118P00160000')
