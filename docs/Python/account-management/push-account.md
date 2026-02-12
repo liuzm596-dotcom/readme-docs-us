@@ -170,7 +170,7 @@ You need to use `PushClient.position_changed` to respond to return results. Data
 | Field         | Type  | Description                                                     |
 | ------------- | ----- | --------------------------------------------------------------- |
 | account       | str   | Fund account number                                             |
-| symbol        | str   | Position symbol code, e.g., 'AAPL'                              |
+| symbol        | str   | Position symbol code                                            |
 | expiry        | str   | Only for options                                                |
 | strike        | str   | Only for options                                                |
 | right         | str   | Only for options                                                |
@@ -270,7 +270,7 @@ You need to use `PushClient.order_changed` to respond to return results. Data ty
 | :------------------ | :-------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | id                  | int       | Order number                                                                                                                                                                                                                                                                                                                                                                     |
 | account             | str       | Fund account number                                                                                                                                                                                                                                                                                                                                                              |
-| symbol              | str       | Position symbol code, e.g., 'AAPL'                                                                                                                                                                                                                                                                                                                                               |
+| symbol              | str       | Position symbol code                                                                                                                                                                                                                                                                                                                                                             |
 | expiry              | str       | Only for options                                                                                                                                                                                                                                                                                                                                                                 |
 | strike              | str       | Only for options                                                                                                                                                                                                                                                                                                                                                                 |
 | right               | str       | Only for options                                                                                                                                                                                                                                                                                                                                                                 |
@@ -395,7 +395,7 @@ You need to use `PushClient.transaction_changed` to respond to return results. D
 | id             | int   | Order execution ID                                              |
 | orderId        | int   | Order number                                                    |
 | account        | str   | Fund account number                                             |
-| symbol         | str   | Position symbol code, e.g., 'AAPL'                              |
+| symbol         | str   | Position symbol code                                            |
 | identifier     | str   | Symbol identifier. For stocks, identifier is the same as symbol |
 | multiplier     | int   | Quantity per lot (options specific)                             |
 | action         | str   | Buy/sell direction. BUY for buy, SELL for sell                  |
