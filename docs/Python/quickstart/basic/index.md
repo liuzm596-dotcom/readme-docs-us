@@ -63,7 +63,7 @@ print(stock_price)
 
 ## Execute Trades
 
-Trading is another core functionality of OpenAPI. This sample implementation demonstrates how to place a market order for US stock Tiger Brokers (TIGR).
+Trading is another core functionality of OpenAPI. This sample implementation demonstrates how to place a market order for a sample stock (XYZX).
 
 ```python Trade API Sample
 from tigeropen.common.consts import (Language,        # Language
@@ -85,7 +85,7 @@ from tigeropen.common.util.contract_utils import stock_contract
 
 # To place an order, you need to first initialize a contract object. The contract object stores contract information, see contract object for details. For methods to create contract objects, please refer to the documentation Basic Operations - Trading - Get Contract section, example as follows:
 # Method 1: Directly construct contract object locally. 
-contract = stock_contract(symbol='TIGR', currency='USD')
+contract = stock_contract(symbol='XYZX', currency='USD')
 
 # Method 2: Online method to get Contract object, this method is only for stocks
 stock_contract = trade_client.get_contracts(symbol='SPY')[0]
