@@ -1357,7 +1357,7 @@ Get detailed transaction records of filled orders (only applicable to prime/pape
       </td>
 
       <td>
-        Account ID. If not provided, uses the default account from client_config
+        Account ID. If not provided, uses the default account from `client_config`
       </td>
     </tr>
 
@@ -1430,7 +1430,8 @@ Get detailed transaction records of filled orders (only applicable to prime/pape
       </td>
 
       <td>
-        Start time for order last update time. Millisecond timestamp or date string, e.g. 1643346000000 or '2019-01-01' or '2019-01-01 12:00:00'
+        Start time (inclusive).  
+        Millisecond timestamp or date string, e.g. `1639836000000`, `2019-06-07`, or `2019-06-07 23:00:00`
       </td>
     </tr>
 
@@ -1448,7 +1449,8 @@ Get detailed transaction records of filled orders (only applicable to prime/pape
       </td>
 
       <td>
-        End time for order last update time. Millisecond timestamp or date string, e.g. 1653346000000 or '2019-11-01' or '2019-11-01 15:00:00'
+        End time (inclusive).  
+        Millisecond timestamp or date string, e.g. `1639836000000`, `2019-06-07`, or `2019-06-07 23:00:00
       </td>
     </tr>
 
@@ -1466,7 +1468,8 @@ Get detailed transaction records of filled orders (only applicable to prime/pape
       </td>
 
       <td>
-        Number of records to retrieve per request, maximum 100, default 20
+        Number of records to retrieve per request.  
+        Maximum of 100, default of 20
       </td>
     </tr>
 
@@ -1484,7 +1487,7 @@ Get detailed transaction records of filled orders (only applicable to prime/pape
       </td>
 
       <td>
-        Expiry date (for options). Format 'yyyyMMdd', e.g. '220121'
+        Expiry date (for options). Format 'YYYYMMDD', e.g. '220121'
       </td>
     </tr>
 
