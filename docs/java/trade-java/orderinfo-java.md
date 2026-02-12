@@ -20,7 +20,7 @@ Preview an order, returns whether the order can be submitted (i.e., whether the 
 | Parameter      | Type    | Required | Description                                                                                                             |
 | -------------- | ------- | -------- | ----------------------------------------------------------------------------------------------------------------------- |
 | account        | string  | Yes      | User authorized account                                                                                                 |
-| symbol         | string  | Yes      | Stock code, e.g., AAPL                                                                                                  |
+| symbol         | string  | Yes      | Stock code                                                                                                              |
 | sec_type       | string  | Yes      | Contract type (STK stocks, OPT US stock options, IOPT)                                                                  |
 | action         | string  | Yes      | Trade direction BUY/SELL                                                                                                |
 | order_type     | string  | Yes      | Order type MKT(market order), LMT(limit order), STP(stop order), STP_LMT(stop limit order)                              |
