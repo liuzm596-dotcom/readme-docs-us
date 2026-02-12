@@ -247,7 +247,7 @@ For rate limits, please refer to: [API Request Limits](/docs/ratelimit#/)
 
 | Parameter            | Type                                      | Required | Description                                                                                                     |
 | -------------------- | ----------------------------------------- | -------- | --------------------------------------------------------------------------------------------------------------- |
-| symbols              | `list[str]`                               | Yes      | List of security symbols, maximum 50 stocks, e.g., ['AAPL', 'MSFT']                                             |
+| symbols              | `list[str]`                               | Yes      | List of security symbols, maximum 50 stocks                                                                     |
 | include_hour_trading | bool                                      | No       | Whether to return pre-market and post-market data                                                               |
 | lang                 | [Language](/docs/appendix-enum#/language) | No       | Supported language. You can use enum constants provided in tigeropen.common.consts.Language, default is English |
 
@@ -312,7 +312,7 @@ briefs['us_date'] = pd.to_datetime(briefs['latest_time'], unit='ms').dt.tz_local
 
 ```
   symbol     open   high       low   close  pre_close  latest_price    latest_time  \
-    AAPL  241.225  246.3  240.2106  245.50     237.88        245.50  1758312000000   
+   XYZX  241.225  246.3  240.2106  245.50     237.88        245.50  1758312000000   
 
    ask_price  ask_size  bid_price  bid_size     volume  status  adj_pre_close  \
          0.0         0        0.0         0  163796191  NORMAL         237.88   
@@ -471,10 +471,10 @@ quote_client = QuoteClient(client_config)
 ticks = quote_client.get_trade_ticks(['00700'])
 
 # Query latest tick data
-ticks = quote_client.get_trade_ticks(['AAPL'], begin_index=-1, end_index=-1)
+ticks = quote_client.get_trade_ticks(['XYZX'], begin_index=-1, end_index=-1)
 
 # Request pre-market tick data
-ticks = quote_client.get_trade_ticks(['AAPL'], trade_session=TradingSession.PreMarket)
+ticks = quote_client.get_trade_ticks(['XYZX'], trade_session=TradingSession.PreMarket)
 # Request after-hours tick data
 ticks = quote_client.get_trade_ticks(['00700'], trade_session=TradingSession.AfterHours)
 ```
@@ -483,11 +483,11 @@ ticks = quote_client.get_trade_ticks(['00700'], trade_session=TradingSession.Aft
 
 ```python
     symbol           time   volume   price direction   index
-0     AAPL  1712347199527      291  169.53         -  521645
-1     AAPL  1712347199564      200  169.53         -  521646
-2     AAPL  1712347199564      400  169.53         -  521647
-3     AAPL  1712347199564      500  169.53         -  521648
-4     AAPL  1712347199566      900  169.53         -  521649
+0     XYZX 1712347199527      291  169.53         -  521645
+1     XYZX  1712347199564      200  169.53         -  521646
+2     XYZX  1712347199564      400  169.53         -  521647
+3     XYZX  1712347199564      500  169.53         -  521648
+4     XYZX  1712347199566      900  169.53         -  521649
 ..     ...            ...      ...     ...       ...     ...
 395    AMD  1712347200234       40  170.40         *  556800
 396    AMD  1712347200273       55  170.39         *  556801
@@ -555,7 +555,7 @@ For frequency limits, please refer to: [Interface Request Limits](/docs/ratelimi
       </td>
 
       <td>
-        List of security codes, single request limit: 50, e.g., ['AAPL', 'GOOG']
+        List of security codes, single request limit: 50,
       </td>
     </tr>
 
@@ -779,11 +779,11 @@ client_config = TigerOpenClientConfig(props_path='/path/to/your/properties/file/
 
 quote_client = QuoteClient(client_config)
 
-bars = quote_client.get_bars(['AAPL'])
+bars = quote_client.get_bars(['XYZX'])
 #trade_session optional parameter values
-# bars = quote_client.get_bars(['AAPL'],period = BarPeriod.ONE_MINUTE, trade_session=TradingSession.PreMarket)
-# bars = quote_client.get_bars(['AAPL'],period = BarPeriod.HALF_HOUR, trade_session=TradingSession.AfterHours)
-# bars = quote_client.get_bars(['AAPL'],period = BarPeriod.ONE_MINUTE,trade_session=TradingSession.OverNight)
+# bars = quote_client.get_bars(['XYZX'],period = BarPeriod.ONE_MINUTE, trade_session=TradingSession.PreMarket)
+# bars = quote_client.get_bars(['XYZX'],period = BarPeriod.HALF_HOUR, trade_session=TradingSession.AfterHours)
+# bars = quote_client.get_bars(['XYZX'],period = BarPeriod.ONE_MINUTE,trade_session=TradingSession.OverNight)
 
 print(bars.head())
 # Minute K-line
@@ -865,7 +865,7 @@ client_config = TigerOpenClientConfig(props_path='/path/to/your/properties/file/
 quote_client = QuoteClient(client_config)
 
 bars = quote_client.get_bars_by_page(
-            ['AAPL'],
+            ['XYZX'],
             period=BarPeriod.DAY,
             begin_time='2024-06-25 21:30:00',
             end_time='2025-02-02 23:31:00',
@@ -880,8 +880,8 @@ print(bars.head().to_string())
 
 ```
   symbol           time    open      high     low   close    volume        amount       \                                       
-0   AAPL  1719374400000  211.50  214.8600  210.64  213.25  66213186  1.411181e+10       \
-1   AAPL  1719460800000  214.69  215.7395  212.35  214.10  49772707  1.064720e+10       \
+0   XYZX  1719374400000  211.50  214.8600  210.64  213.25  66213186  1.411181e+10       \
+1   XYZX  1719460800000  214.69  215.7395  212.35  214.10  49772707  1.064720e+10       \
 
 next_page_token
 xxxxxx
@@ -905,7 +905,7 @@ For frequency limits, please refer to: [API Request Limits](/docs/ratelimit#/)
 
 | Parameter            | Type                                      | Required | Description                                                                                                                                                                                 |
 | -------------------- | ----------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| symbols              | `list[str]`                               | Yes      | List of security codes, maximum 50 per request, e.g. ['AAPL', 'TSLA']                                                                                                                       |
+| symbols              | `list[str]`                               | Yes      | List of security codes, maximum 50 per request                                                                                                                                              |
 | include_hour_trading | bool                                      | No       | Whether to include pre-market and after-hours intraday data, optional, e.g. True or False                                                                                                   |
 | begin_time           | str                                       | No       | Start time for intraday data, supports millisecond-level timestamp or datetime string. e.g. 1639386000000 or '2019-06-07 23:00:00' or '2019-06-07', **returns current day data by default** |
 | lang                 | [Language](/docs/appendix-enum#/language) | No       | Supported language, can use enum constants from tigeropen.common.consts.Language, default English                                                                                           |
@@ -919,7 +919,7 @@ Structure:
 
 | COLUMN          | Type  | Description                                                                                                      |
 | --------------- | ----- | ---------------------------------------------------------------------------------------------------------------- |
-| symbol          | str   | Security code, e.g. AAPL                                                                                         |
+| symbol          | str   | Security code                                                                                                    |
 | time            | int   | Millisecond-precision timestamp, e.g. 1639386000000                                                              |
 | price           | float | Closing price for the current minute                                                                             |
 | avg_price       | float | Volume-weighted average price up to the current time                                                             |
@@ -947,7 +947,7 @@ timeline['us_date'] = pd.to_datetime(timeline['time'], unit='ms').dt.tz_localize
 print(timeline.iloc[-1].price)
 print(timeline.iloc[-1].volume)
 # Filter by symbol
-df = timeline.loc[timeline['symbol'] == 'AAPL']
+df = timeline.loc[timeline['symbol'] == 'XYZX']
 
 ```
 
@@ -980,7 +980,7 @@ For frequency limits, please refer to: [API Request Limits](/docs/ratelimit#/)
 
 | Parameter     | Type           | Required | Description                                                                                                                                |
 | :------------ | :------------- | :------- | :----------------------------------------------------------------------------------------------------------------------------------------- |
-| symbols       | `list[str]`    | Yes      | List of security codes, maximum 50 per request, e.g. ['AAPL', 'TSLA']                                                                      |
+| symbols       | `list[str]`    | Yes      | List of security codes, maximum 50 per request                                                                                             |
 | date          | str            | Yes      | Date string. e.g. '2022-04-14'                                                                                                             |
 | right         | QuoteRight     | No       | Quote rights adjustment, default forward adjustment. Can use enums from tigeropen.common.consts.QuoteRight                                 |
 | trade_session | TradingSession | No       | Trading session, can use enum constants from tigeropen.common.consts.TradingSession, default returns regular (normal trading session) data |
@@ -993,7 +993,7 @@ Structure:
 
 | COLUMN    | Type  | Description                                          |
 | --------- | ----- | ---------------------------------------------------- |
-| symbol    | str   | Security code, e.g. AAPL                             |
+| symbol    | str   | Security code                                        |
 | time      | int   | Millisecond-precision timestamp, e.g. 1639386000000  |
 | price     | float | Closing price for the current minute                 |
 | avg_price | float | Volume-weighted average price up to the current time |
@@ -1008,14 +1008,14 @@ client_config = TigerOpenClientConfig(props_path='/path/to/your/properties/file/
 
 quote_client = QuoteClient(client_config)
 
-timeline = quote_client.get_timeline_history(['AAPL', 'BABA'], '2021-04-11')
+timeline = quote_client.get_timeline_history(['XYZX', 'BABA'], '2021-04-11')
 
 # Convert time to corresponding timezone datetime
 timeline['cn_date'] = pd.to_datetime(timeline['time'], unit='ms').dt.tz_localize('UTC').dt.tz_convert('Asia/Shanghai')
 timeline['us_date'] = pd.to_datetime(timeline['time'], unit='ms').dt.tz_localize('UTC').dt.tz_convert('US/Eastern')
 
 # Filter by symbol
-df = timeline.loc[timeline['symbol'] == 'AAPL']
+df = timeline.loc[timeline['symbol'] == 'XYZX']
 
 print(timeline)
 ```
@@ -1024,8 +1024,8 @@ print(timeline)
 
 ```python
     symbol           time   volume     price   avg_price 
-0     AAPL  1649683800000  1569372  168.5000  168.749760
-1     AAPL  1649683860000   323022  168.5800  168.739030 
+0     XYZX  1649683800000  1569372  168.5000  168.749760
+1     XYZX  1649683860000   323022  168.5800  168.739030 
 ```
 
 ***
@@ -1046,7 +1046,7 @@ For frequency limits, please refer to: [API Request Limits](/docs/ratelimit#/)
 
 | Parameter | Type                                      | Required | Description                                                                                                            |
 | --------- | ----------------------------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------- |
-| symbols   | `list[str]`                               | Yes      | List of security codes, currently only supports US stock delayed quotes. e.g. ['AAPL', 'MSFT'], maximum 50 per request |
+| symbols   | `list[str]`                               | Yes      | List of security codes, currently only supports US stock delayed quotes. e.g. ['XYZX', 'MSFT'], maximum 50 per request |
 | lang      | [Language](/docs/appendix-enum#/language) | No       | Supported language, can use enum constants from tigeropen.common.consts.Language, default English                      |
 
 **Returns**
@@ -1077,7 +1077,7 @@ client_config = TigerOpenClientConfig(props_path='/path/to/your/properties/file/
 
 quote_client = QuoteClient(client_config)
 
-briefs = quote_client.get_stock_delay_briefs(['AAPL'])
+briefs = quote_client.get_stock_delay_briefs(['XYZX'])
 print(briefs)
 
 # Convert time to corresponding timezone datetime
@@ -1089,7 +1089,7 @@ briefs['us_date'] = pd.to_datetime(briefs['time'], unit='ms').dt.tz_localize('UT
 
 ```python
   symbol  pre_close  halted           time    open   high       low  close  \
-0   AAPL     174.33     0.0  1639602000000  175.11  179.5  172.3108  179.3   
+0   XYZX     174.33     0.0  1639602000000  175.11  179.5  172.3108  179.3   
   
 
       volume                   cn_date                   us_date  
@@ -1192,7 +1192,7 @@ client_config = TigerOpenClientConfig(props_path='/path/to/your/properties/file/
 
 quote_client = QuoteClient(client_config)
 
-result = quote_client.get_capital_flow('AAPL', market=Market.US, period=CapitalPeriod.INTRADAY)
+result = quote_client.get_capital_flow('XYZX', market=Market.US, period=CapitalPeriod.INTRADAY)
 print(result)
 
 # Get net_inflow from the first row
@@ -1206,9 +1206,9 @@ result.iloc[0]['net_inflow']
 
 ```
            time      timestamp    net_inflow symbol period
-0    2022-02-24  1645678800000 -5.889058e+08   AAPL    day
-1    2022-02-25  1645765200000 -1.229127e+08   AAPL    day
-2    2022-02-28  1646024400000  1.763644e+08   AAPL    day
+0    2022-02-24  1645678800000 -5.889058e+08   XYZX    day
+1    2022-02-25  1645765200000 -1.229127e+08   XYZX    day
+2    2022-02-28  1646024400000  1.763644e+08   XYZX    day
 ```
 
 ***
