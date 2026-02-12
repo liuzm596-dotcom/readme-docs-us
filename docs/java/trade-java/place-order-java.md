@@ -33,9 +33,6 @@ Trading order placement interface. For information on how to select underlying a
 1. How to determine the partial fill status of prime and paper trading accounts?
 
    When the order status is not Initial and Filled (it may be PendingSubmit, Cancelled, Invalid, or Inactive), it may be in a partial fill status, which can be determined by whether the order fill quantity is greater than 0.
-2. How to determine the partial fill status of global accounts?
-
-   The order status is Filled, and the order fill quantity is greater than 0.
 
 **Order Status Change Flow:**
 
