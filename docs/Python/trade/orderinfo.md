@@ -1296,6 +1296,21 @@ Same as get_orders
 `TradeClient.get_transactions(account=None, order_id=None, symbol=None, sec_type=None, start_time=None, end_time=None,
                          limit=100, expiry=None, strike=None, put_call=None)`
 
+```python
+TradeClient.get_transactions(
+  account=None, 
+  order_id=None, 
+  symbol=None, 
+  sec_type=None, 
+  start_time=None, 
+  end_time=None,
+  limit=100,
+  expiry=None, 
+  strike=None, 
+  put_call=None
+)
+```
+
 **Description**
 Get detailed transaction records of filled orders (only applicable to prime/paper trading accounts).
 
