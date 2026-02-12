@@ -68,7 +68,7 @@ contract.setMarket("US"); //Optional
 **Description**
 
 Get contract information required for trading.
-Note that global accounts and prime accounts return different numbers of `ContractItem` field values. It's recommended to use the same account for getting contracts and placing orders.
+Note that prime accounts return different numbers of `ContractItem` field values. It's recommended to use the same account for getting contracts and placing orders.
 
 **Input Parameters**
 
@@ -314,8 +314,8 @@ The data item fields are as follows:
 
       <td>
         `[{"begin":"0","end":"1",
-                                                                                                                        "tickSize":1.0E-4,"type":"CLOSED"},{"begin":"1","end":"Infinity",
-                                                                                                                        "tickSize":0.01,"type":"OPEN"}]`
+                                                                                                                                "tickSize":1.0E-4,"type":"CLOSED"},{"begin":"1","end":"Infinity",
+                                                                                                                                "tickSize":0.01,"type":"OPEN"}]`
       </td>
 
       <td>
@@ -597,7 +597,7 @@ System.out.println("return option contract:" + JSONObject.toJSONString(contractR
 **Description**
 
 Get contract information required for trading, only supports STK.
-Note that Global accounts and Prime accounts return different `ContractItem` fields. It's recommended to use the same account for getting contracts and placing orders.
+Note that Prime accounts return different `ContractItem` fields. It's recommended to use the same account for getting contracts and placing orders.
 
 <Callout icon="⚠️" theme="warn">
   **CAUTION**
@@ -830,8 +830,8 @@ Data item fields:
 
       <td>
         `[{"begin":"0","end":"1",
-                                                                                                                "tickSize":1.0E-4,"type":"CLOSED"},{"begin":"1","end":"Infinity",
-                                                                                                                "tickSize":0.01,"type":"OPEN"}]`
+                                                                                                                        "tickSize":1.0E-4,"type":"CLOSED"},{"begin":"1","end":"Infinity",
+                                                                                                                        "tickSize":0.01,"type":"OPEN"}]`
       </td>
 
       <td>
