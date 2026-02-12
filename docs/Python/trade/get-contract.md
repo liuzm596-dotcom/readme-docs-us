@@ -40,7 +40,7 @@ TradeUP API's option contracts support **two** methods:
 
 * The other is the standard OCC option contract format with a fixed length of 21 characters, including four parts:
 
-  * Related stock or ETF code, such as (AAPL), fixed at six characters, padded with spaces if insufficient
+  * Related stock or ETF code, fixed at six characters, padded with spaces if insufficient
   * Option expiration date, 6 digits, format: yymmdd
   * Option type, value is P or C, representing put or call
   * Option strike price, value is price x 1000, fixed at 8 digits, padded with zeros if insufficient
@@ -62,7 +62,7 @@ Query single contract information required for trading
 
 | Parameter | Type         | Required | Description                                                                             |
 | --------- | ------------ | -------- | --------------------------------------------------------------------------------------- |
-| symbol    | str          | Yes      | Stock symbol, e.g., 'AAPL'                                                              |
+| symbol    | str          | Yes      | Stock symbol                                                                            |
 | sec_type  | SecurityType | No       | Security type, tigeropen.common.consts.SecurityType enum, **Default: SecurityType.STK** |
 | currency  | Currency     | No       | Currency, tigeropen.common.consts.Currency enum, e.g., Currency.USD                     |
 | exchange  | str          | No       | Exchange, optional, e.g., 'CBOE'                                                        |
@@ -128,7 +128,7 @@ client_config = TigerOpenClientConfig(props_path='/path/to/your/properties/file/
 trade_client = TradeClient(client_config)
 
 # Stock
-contract = trade_client.get_contract('AAPL', sec_type=SecurityType.STK)
+contract = trade_client.get_contract('XYZX', sec_type=SecurityType.STK)
 # contract = trade_client.get_contract('ES2306', sec_type=SecurityType.STK)
 print(contract)
 # By default only prints contract symbol/type/currency. Use to_str to print all attributes. For more attributes, specify attribute name directly, e.g., contract.short_margin
@@ -141,13 +141,13 @@ print(contract.short_initial_margin)
 **Return Example**
 
 ```
-{'contract_id': 1916, 'symbol': 'AAPL', 'currency': 'USD', 'sec_type': 'STK', 'exchange': None, 'origin_symbol': None, 
-'local_symbol': 'AAPL', 'expiry': None, 'strike': None, 'put_call': None, 'multiplier': 1.0, 'name': 'Apple Inc', 
+{'contract_id': 1916, 'symbol': 'XYZX', 'currency': 'USD', 'sec_type': 'STK', 'exchange': None, 'origin_symbol': None, 
+'local_symbol': 'XYZX', 'expiry': None, 'strike': None, 'put_call': None, 'multiplier': 1.0, 'name': 'Apple Inc', 
 'short_margin': 0.35, 'short_initial_margin': 0.35, 'short_maintenance_margin': 0.3, 'short_fee_rate': None, 
 'shortable': True, 'shortable_count': None, 'long_initial_margin': 0.3, 'long_maintenance_margin': 0.25, 
-'contract_month': None, 'identifier': 'AAPL', 'primary_exchange': 'NASDAQ', 'market': 'US', 'min_tick': None, 
+'contract_month': None, 'identifier': 'XYZX', 'primary_exchange': 'NASDAQ', 'market': 'US', 'min_tick': None, 
 'tick_sizes': [{'begin': '0', 'end': '1', 'type': 'CLOSED', 'tick_size': 0.0001}, {'begin': '1', 'end': 'Infinity', 
-'type': 'OPEN', 'tick_size': 0.01}], 'trading_class': 'AAPL', 'status': 1, 'marginable': True, 'trade': True, 
+'type': 'OPEN', 'tick_size': 0.01}], 'trading_class': 'XYZX', 'status': 1, 'marginable': True, 'trade': True, 
 'close_only': False, 'continuous': None, 'last_trading_date': None, 'first_notice_date': None, 
 'last_bidding_close_time': None, 'is_etf': False, 'etf_leverage': None, 'discounted_day_initial_margin': None, 
 'discounted_day_maintenance_margin': None, 'discounted_time_zone_code': None, 'discounted_start_at': None, 
@@ -168,7 +168,7 @@ Query multiple contract information required for trading, returned as a list
 
 | Parameter | Type         | Required | Description                                                                             |
 | --------- | ------------ | -------- | --------------------------------------------------------------------------------------- |
-| symbol    | str          | Yes      | Stock symbol, e.g., 'AAPL'. Maximum 50 symbols per request                              |
+| symbol    | str          | Yes      | Stock symbol, e.g., ''. Maximum 50 symbols per request                                  |
 | sec_type  | SecurityType | No       | Security type, tigeropen.common.consts.SecurityType enum, **Default: SecurityType.STK** |
 | currency  | Currency     | No       | Currency, tigeropen.common.consts.Currency enum, e.g., Currency.USD                     |
 | exchange  | str          | No       | Exchange, optional, e.g., 'CBOE'                                                        |
@@ -183,7 +183,7 @@ Each item in the list is a contract object (tigeropen.trade.domain.contract.Cont
 
 | Attribute                | Description                                                                                                                                                                                                                                                 |
 | ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| identifier               | Unique identifier, stock identifier same as symbol, option is 21-character identifier like 'AAPL  220729C00150000',                                                                                                                                         |
+| identifier               | Unique identifier, stock identifier same as symbol, option is 21-character identifier                                                                                                                                                                       |
 | symbol                   | Stock symbol, option contract symbol is the underlying symbol                                                                                                                                                                                               |
 | sec_type                 | STK stock/OPT option/IOPT CBBC, etc., default STK                                                                                                                                                                                                           |
 | name                     | Contract name                                                                                                                                                                                                                                               |
@@ -225,7 +225,7 @@ client_config = TigerOpenClientConfig(props_path='/path/to/your/properties/file/
 
 trade_client = TradeClient(client_config)
 
-contracts = trade_client.get_contracts('AAPL', sec_type=SecurityType.STK)
+contracts = trade_client.get_contracts('XYZX', sec_type=SecurityType.STK)
 print(contracts)
 print(contracts[0].to_str())
 ```
@@ -234,13 +234,13 @@ print(contracts[0].to_str())
 
 ```json
 [
-{'contract_id': 1916, 'symbol': 'AAPL', 'currency': 'USD', 'sec_type': 'STK', 'exchange': None, 'origin_symbol': None, 
- 'local_symbol': 'AAPL', 'expiry': None, 'strike': None, 'put_call': None, 'multiplier': 1.0, 'name': 'Apple Inc', 
+{'contract_id': 1916, 'symbol': 'XYZX', 'currency': 'USD', 'sec_type': 'STK', 'exchange': None, 'origin_symbol': None, 
+ 'local_symbol': 'XYZX', 'expiry': None, 'strike': None, 'put_call': None, 'multiplier': 1.0, 'name': 'Apple Inc', 
  'short_margin': None, 'short_initial_margin': None, 'short_maintenance_margin': None, 'short_fee_rate': None, 
  'shortable': None, 'shortable_count': None, 'long_initial_margin': None, 'long_maintenance_margin': None, 
- 'contract_month': None, 'identifier': 'AAPL', 'primary_exchange': None, 'market': 'US', 'min_tick': None, 
+ 'contract_month': None, 'identifier': 'XYZX', 'primary_exchange': None, 'market': 'US', 'min_tick': None, 
  'tick_sizes': [{'begin': '0', 'end': '1', 'type': 'CLOSED', 'tick_size': 0.0001}, {'begin': '1', 'end': 'Infinity', 
- 'type': 'OPEN', 'tick_size': 0.01}], 'trading_class': 'AAPL', 'status': 1, 'marginable': None, 'trade': True, 
+ 'type': 'OPEN', 'tick_size': 0.01}], 'trading_class': 'XYZX', 'status': 1, 'marginable': None, 'trade': True, 
  'close_only': False, 'continuous': None, 'last_trading_date': None, 'first_notice_date': None, 
  'last_bidding_close_time': None, 'is_etf': False, 'etf_leverage': None, 'discounted_day_initial_margin': None, 
  'discounted_day_maintenance_margin': None, 'discounted_time_zone_code': None, 'discounted_start_at': None, 
@@ -264,20 +264,20 @@ contract = stock_contract(symbol='XYZX', currency='USD')
 
 ```python
 from tigeropen.common.util.contract_utils import option_contract, option_contract_by_symbol
-contract = option_contract(identifier='AAPL  190118P00160000')
+contract = option_contract(identifier='XYZX  190118P00160000')
 # or
-contract = option_contract_by_symbol('AAPL', '20200110', strike=280.0, put_call='PUT', currency='USD')
+contract = option_contract_by_symbol('XYZX', '20200110', strike=280.0, put_call='PUT', currency='USD')
 
 # Convert between option symbol and four elements
 from tigeropen.common.util.contract_utils import extract_option_info, get_option_identifier
 
 # Create option symbol from four elements
-underlying_symbol='AAPL'
+underlying_symbol='XYZX'
 expiry='20200110'
 put_call='PUT'
 strike=280
 identifier = get_option_identifier(underlying_symbol, expiry, put_call, strike)
-# Extract four elements from option symbol identifier='AAPL  190118P00160000'
+# Extract four elements from option symbol identifier='XYZX  190118P00160000'
 symbol, expiry, put_call, strike = extract_option_info(identifier)
 print(identifier)
 ```
@@ -324,7 +324,7 @@ client_config = TigerOpenClientConfig(props_path='/path/to/your/properties/file/
 
 trade_client = TradeClient(client_config)
 
-contracts = trade_client.get_derivative_contracts('AAPL', SecurityType.OPT, '20260206')
+contracts = trade_client.get_derivative_contracts('XYZX', SecurityType.OPT, '20260206')
 print(contracts)
 ```
 
@@ -332,8 +332,8 @@ print(contracts)
 
 ```json
 {
-    "symbol": "AAPL",
-    "name": "'AAPL  260206C00110000'",
+    "symbol": "XYZX",
+    "name": "'XYZX  260206C00110000'",
     "exchange": "SMART",
     "market": "US",
     "sec_type": "OPT",
