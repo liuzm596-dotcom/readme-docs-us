@@ -22,9 +22,9 @@ The callback interface returns result types as basic quote `QuoteBasicData` obje
 
 **Input Parameters**
 
-| Parameter | Type         | Required | Description                                          |
-| --------- | ------------ | -------- | ---------------------------------------------------- |
-| symbols   | Set\<String> | Yes      | Stock symbol list, stock symbol format: e.g., `AAPL` |
+| Parameter | Type         | Required | Description                            |
+| --------- | ------------ | -------- | -------------------------------------- |
+| symbols   | Set\<String> | Yes      | Stock symbol list, stock symbol format |
 
 **Return Value**
 
@@ -167,8 +167,8 @@ public class WebSocketDemo {
     Set<String> symbols = new HashSet<>();
 
     //Stock subscription
-    symbols.add("AAPL");
-    symbols.add("SPY");
+    symbols.add("XYZX");
+  
 
     //Subscribe to related symbols
     client.subscribeQuote(symbols);
@@ -211,7 +211,7 @@ US stock quote data example:
 
 ```json
 {
-    "symbol":"AAPL",
+    "symbol":"XYZX",
     "type":"BASIC",
     "timestamp":"1684766012120",
     "serverTimestamp":"1684766012129",
@@ -242,7 +242,7 @@ US stock order book data example:
 
 ```json
 {
-    "symbol":"AAPL",
+    "symbol":"XYZX",
     "type":"BBO",
     "timestamp":"1676992715509",
     "askPrice":149.96,
@@ -264,7 +264,7 @@ US stock pre-market trading data example:
 
 ```json
 {
-    "symbol":"AAPL",
+    "symbol":"XYZX",
     "type":"BASIC",
     "timestamp":"1684753559744",
     "serverTimestamp":"1684753559752",
@@ -310,7 +310,7 @@ The callback interface returns result types as basic quote `QuoteBasicData` obje
 
 Option symbol format: Option symbols support 2 formats
 
-* One format is symbol name + expiration date + strike price + direction, separated by spaces. e.g., (AAPL 20190329 182.5 PUT).
+* One format is symbol name + expiration date + strike price + direction, separated by spaces.
 * The other format is identifier, which is returned when querying option quotes. e.g., (SPY   190508C00290000)
 
 **Return Value**
@@ -324,7 +324,7 @@ Option symbol format: Option symbols support 2 formats
 ```java
 Set<String> symbols = new HashSet<>();
 //One way to subscribe to options
-symbols.add("AAPL 20230317 150.0 CALL");
+symbols.add("XYZX 20230317 150.0 CALL");
 symbols.add("ALB.HK 20250730 117.50 CALL");
 //Another way to subscribe to options
 symbols.add("SPY   190508C00290000");
@@ -348,7 +348,7 @@ Option trading data example:
 
 ```json
 {
-    "symbol":"AAPL 20230317 150.0 CALL",
+    "symbol":"XYZX 20230317 150.0 CALL",
     "type":"BASIC",
     "timestamp":"1676994444927",
     "latestPrice":4.83,
@@ -360,7 +360,7 @@ Option trading data example:
     "open":4.85,
     "high":5.6,
     "low":4.64,
-    "identifier":"AAPL  230317C00150000",
+    "identifier":"XYZX  230317C00150000",
     "openInt":"82677"
 }
 ```
@@ -369,7 +369,7 @@ Option order book data example:
 
 ```json
 {
-    "symbol":"AAPL 20230317 150.0 CALL",
+    "symbol":"XYZX 20230317 150.0 CALL",
     "type":"BBO",
     "timestamp":"1676994393156",
     "askPrice":4.85,
@@ -413,9 +413,9 @@ The callback interface returns result type as `QuoteDepthData` objects.
 ```java
 Set<String> symbols = new HashSet<>();
 //Depth quote subscription
-symbols.add("AAPL");
+symbols.add("XYZX");
 symbols.add("ESmain");
-symbols.add("AAPL 20240209 180.0 CALL");
+symbols.add("XYZX 20240209 180.0 CALL");
 
 client.subscribeDepthQuote(symbols);
 
@@ -454,7 +454,7 @@ OrderBook data structure as follows:
 ```json
 // US Market
 {
-  "symbol": "AAPL",
+  "symbol": "XYZX",
   "timestamp": "1676993368405",
   "ask": {
     "price": [
@@ -747,7 +747,7 @@ Supports subscription for US market stocks
 ```java
 Set<String> symbols = new HashSet<>();
 //Trade tick stock subscription
-symbols.add("AAPL");
+symbols.add("XYZX");
 symbols.add("00700");
 symbols.add("ESmain");
 
@@ -912,7 +912,7 @@ ticks data structure is as follows:
 ```json
 // US Stock
 {
-  "symbol": "AAPL",
+  "symbol": "XYZX",
   "secType": "STK",
   "quoteLevel": "usQuoteBasic",
   "timestamp": 1676993925700,
