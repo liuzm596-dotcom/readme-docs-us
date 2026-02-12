@@ -93,9 +93,9 @@ Note: After meeting the tier requirements, you will have access to historical da
 
 ### User Tier Explanation
 
-* Total assets are calculated as the average of daily closing assets for the most recent week (Monday to Sunday), denominated in USD. The total assets for a client is calculated based on the combined total assets of all accounts under their user. 
-* Trading volume uses the greater of the previous calendar month's cumulative trading volume and the current calendar month's cumulative trading volume. 
-* The system automatically updates client tiers weekly, typically every Monday evening. 
+* Total assets are calculated as the average of daily closing assets for the most recent week (Monday to Sunday), denominated in USD. The total assets for a client is calculated based on the combined total assets of all accounts under their user.
+* Trading volume uses the greater of the previous calendar month's cumulative trading volume and the current calendar month's cumulative trading volume.
+* The system automatically updates client tiers weekly, typically every Monday evening.
 
 ### Historical Data Pull Quota Explanation
 
@@ -103,12 +103,12 @@ Note: After meeting the tier requirements, you will have access to historical da
 * Each Symbol's historical data request consumes 1 subscription quota when first requested. Repeat requests for the same Symbol within 30 days do not consume additional quota.
 * For the same Symbol, regardless of what period or type of K-line data is requested, it counts as 1 quota and is not cumulative.
 * If the Symbol supports historical intraday data, historical intraday and historical K-line data share the same quota, consuming only 1 quota in total.
-  * Example: Suppose you have 20 stock historical data pull quotas. When you request AAPL's historical daily K, weekly K, and historical intraday data on April 18, 2020, the system will deduct 1 quota. Subsequently, from April 18, 2020 to May 18, 2020, any additional requests for AAPL's K-line or intraday data will not consume additional quota. If you pull historical data for 12 different stocks within this period, you will have 8 remaining quotas by May 18, 2020.
+  * Example: Suppose you have 20 stock historical data pull quotas. When you request XYZX's historical daily K, weekly K, and historical intraday data on April 18, 2020, the system will deduct 1 quota. Subsequently, from April 18, 2020 to May 18, 2020, any additional requests for XYZX's K-line or intraday data will not consume additional quota. If you pull historical data for 12 different stocks within this period, you will have 8 remaining quotas by May 18, 2020.
 
 ### Subscription Quota Explanation
 
 * Standard market data and Level 2 market data (depth quotes) are counted separately as independent categories. Basic market quotes, tick-by-tick transaction data, intraday data, etc., are all classified as standard market data, with standard market data quotas applying separately to each type of data in this category.
-  * Example: If you have 20 standard market data quotas and 10 Level 2 market data quotas, when subscribing to AAPL's basic market quotes and real-time tick-by-tick transaction data, 1 quota is deducted from each standard market data type, leaving 19 quotas for basic quotes and 19 quotas for tick-by-tick data. If you subsequently add a Level 2 market data subscription for AAPL, it consumes 1 Level 2 quota, leaving 9 remaining.
+  * Example: If you have 20 standard market data quotas and 10 Level 2 market data quotas, when subscribing to XYZX's basic market quotes and real-time tick-by-tick transaction data, 1 quota is deducted from each standard market data type, leaving 19 quotas for basic quotes and 19 quotas for tick-by-tick data. If you subsequently add a Level 2 market data subscription for XYZX, it consumes 1 Level 2 quota, leaving 9 remaining.
 * Changes in tier level do not invalidate existing market data subscriptions.
 
 <br />
