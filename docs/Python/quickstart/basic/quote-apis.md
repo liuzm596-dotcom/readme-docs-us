@@ -92,11 +92,11 @@ print(stock_price)
 
       <td>
         market (enum: Market.ALL)
-        lang (enum, optional)
+        <span style={{color:'#969696'}}>lang (enum, optional)</span>
       </td>
 
       <td>
-        list: name (string)
+        market (string)
         expire_at (long)
       </td>
     </tr>
@@ -130,7 +130,7 @@ print(stock_price)
       </td>
 
       <td>
-        with_details (boolean, optional)
+        <span style={{color:'#969696'}}>with_details (boolean, optional)</span>
       </td>
 
       <td>
@@ -197,15 +197,15 @@ print(stock_price)
       <td>
         Provide the trading calendar for specified exchanges, including market open/close dates, holidays, and special trading sessions, helping traders plan their activities around market schedules.
       </td>
-
       <td>
         market (enum)
-        begin_date (string, optional)
-        end_date (string, optional)
+        <span style={{color:'#969696'}}>begin_date (string, optional)</span>
+        <span style={{color:'#969696'}}>end_date (string, optional)</span>
       </td>
 
       <td>
         date (string)
+
         type (string: TRADING/EARLY_CLOSE)
       </td>
     </tr>
