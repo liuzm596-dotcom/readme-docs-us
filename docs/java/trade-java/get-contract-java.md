@@ -314,8 +314,8 @@ The data item fields are as follows:
 
       <td>
         `[{"begin":"0","end":"1",
-                                                                                                                                        "tickSize":1.0E-4,"type":"CLOSED"},{"begin":"1","end":"Infinity",
-                                                                                                                                        "tickSize":0.01,"type":"OPEN"}]`
+                                                                                                                                                "tickSize":1.0E-4,"type":"CLOSED"},{"begin":"1","end":"Infinity",
+                                                                                                                                                "tickSize":0.01,"type":"OPEN"}]`
       </td>
 
       <td>
@@ -830,8 +830,8 @@ Data item fields:
 
       <td>
         `[{"begin":"0","end":"1",
-                                                                                                                                "tickSize":1.0E-4,"type":"CLOSED"},{"begin":"1","end":"Infinity",
-                                                                                                                                "tickSize":0.01,"type":"OPEN"}]`
+                                                                                                                                        "tickSize":1.0E-4,"type":"CLOSED"},{"begin":"1","end":"Infinity",
+                                                                                                                                        "tickSize":0.01,"type":"OPEN"}]`
       </td>
 
       <td>
@@ -1156,7 +1156,7 @@ if (response.isSuccess()) {
 			"expiry": "20211223",
 			"market": "US",
 			"multiplier": 100.0,
-			"name": "XYZ 20211223 CALL 180.0",
+			"name": "XYZ  211223P00180000",
 			"right": "CALL",
 			"secType": "OPT",
 			"strike": "180.0",
@@ -1167,7 +1167,7 @@ if (response.isSuccess()) {
 			"expiry": "20211223",
 			"market": "US",
 			"multiplier": 100.0,
-			"name": "XYZ 20211223 CALL 190.0",
+			"name": "XYZ  211223P00190000",
 			"right": "CALL",
 			"secType": "OPT",
 			"strike": "190.0",
