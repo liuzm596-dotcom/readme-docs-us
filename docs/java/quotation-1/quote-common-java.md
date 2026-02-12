@@ -156,12 +156,12 @@ Based on user level, count the number of symbols that the user has used and rema
 
 Return data can be accessed through `KlineQuotaResponse.getQuotaItems()` method, returning a list of `QuotaItem` objects, where `com.tigerbrokers.stock.openapi.client.https.domain.quote.item.QuotaItem` properties are:
 
-| Field         | Type                 | Description                                                                                          |
-| ------------- | -------------------- | ---------------------------------------------------------------------------------------------------- |
-| used          | int                  | Used quantity                                                                                        |
-| remain        | int                  | Remaining quantity                                                                                   |
-| method        | String               | API interface name (kline: stock K-line; future_kline: futures K-line; option_kline: option K-line;) |
-| symbolDetails | `List<SymbolDetail>` | List of used symbols, including the last fetch time for each symbol                                  |
+| Field         | Type                 | Description                                                                          |
+| ------------- | -------------------- | ------------------------------------------------------------------------------------ |
+| used          | int                  | Used quantity                                                                        |
+| remain        | int                  | Remaining quantity                                                                   |
+| method        | String               | API interface name (kline: stock K-line; future_kline; option_kline: option K-line;) |
+| symbolDetails | `List<SymbolDetail>` | List of used symbols, including the last fetch time for each symbol                  |
 
 `SymbolDetail` type:
 
