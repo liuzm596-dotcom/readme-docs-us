@@ -25,7 +25,6 @@ Trading order placement interface. For information on how to select underlying a
   3. The main order type for additional orders currently only supports limit orders
   4. When the limit price does not match the tickSize, you can refer to the tickSizes field returned by the contract and use the StockPriceUtils utility class to determine if it matches, and fix the price to meet the tickSize requirements
   5. Market orders (MKT) and paper trading accounts do not support setting the time_in_force parameter to GTC
-  6. Paper trading accounts do not currently support orders for and callable bull/bear certificates
 </Callout>
 
 **Order Status Description**
