@@ -257,7 +257,7 @@ print(contracts[0].to_str())
 from tigeropen.common.util.contract_utils import stock_contract
 
 # US Stock
-contract = stock_contract(symbol='TIGR', currency='USD')
+contract = stock_contract(symbol='XYZX', currency='USD')
 ```
 
 **Options**
