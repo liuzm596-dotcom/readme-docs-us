@@ -1321,19 +1321,228 @@ Get detailed transaction records of filled orders (only applicable to prime/pape
 * `order_id`
 * or `symbol` and `sec_type`
 
-| Parameter Name | Type         | Required                                           | Description                                                                                                                                                                                                                              | Remarks                                                                    |
-| :------------- | :----------- | :------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------- |
-| account        | str          | No                                                 | Account ID. If not provided, uses the default account from client_config                                                                                                                                                                 |                                                                            |
-| order_id       | int          | Yes/No(required when symbol+sec_type not provided) | Global order ID returned after order placement, not local order ID                                                                                                                                                                       |                                                                            |
-| symbol         | str          | Yes/No(required when order_id not provided)        | Underlying symbol. When querying by symbol, sec_type is required                                                                                                                                                                         |                                                                            |
-| sec_type       | SecurityType | Yes/No(required when order_id not provided)        | Underlying type. When querying by symbol, sec_type is required                                                                                                                                                                           | Security type. Can use constants from tigeropen.common.consts.SecurityType |
-| start_time     | str or int   | No                                                 | Start time for order last update time. Millisecond timestamp or date string, e.g. 1643346000000 or '2019-01-01' or '2019-01-01 12:00:00'                                                                                                 |                                                                            |
-| end_time       | str or int   | No                                                 | End time for order last update time. Millisecond timestamp or date string, e.g. 1653346000000 or '2019-11-01' or '2019-11-01 15:00:00'                                                                                                   |                                                                            |
-| limit          | int          | No                                                 | Number of records to retrieve per request, maximum 100, default 20                                                                                                                                                                       |                                                                            |
-| expiry         | str          | No                                                 | Expiry date (for options). Format 'yyyyMMdd', e.g. '220121'                                                                                                                                                                              |                                                                            |
-| strike         | float        | No                                                 | Strike price (for options). e.g. 100.5                                                                                                                                                                                                   |                                                                            |
-| put_call       | str          | No                                                 | Call or Put (for options). 'PUT' or 'CALL'                                                                                                                                                                                               |                                                                            |
-| page_token     | str          | No                                                 | Page token. Note: If this field is set (pass empty string initially, then pass next_page_token value), return structure changes - returns TransactionsResponse object with result list and page_token fields instead of transaction list |                                                                            |
+<Table align={["left","left","left","left"]}>
+  <thead>
+    <tr>
+      <th>
+        Parameter Name
+      </th>
+
+      <th>
+        Type
+      </th>
+
+      <th>
+        Required
+      </th>
+
+      <th>
+        Description
+      </th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr>
+      <td>
+        account
+      </td>
+
+      <td>
+        str
+      </td>
+
+      <td>
+        No
+      </td>
+
+      <td>
+        Account ID. If not provided, uses the default account from client_config
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        order_id
+      </td>
+
+      <td>
+        int
+      </td>
+
+      <td>
+        Yes/No(required when symbol+sec_type not provided)
+      </td>
+
+      <td>
+        Global order ID returned after order placement, not local order ID
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        symbol
+      </td>
+
+      <td>
+        str
+      </td>
+
+      <td>
+        Yes/No(required when order_id not provided)
+      </td>
+
+      <td>
+        Underlying symbol. When querying by symbol, `sec_type` is required
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        sec_type
+      </td>
+
+      <td>
+        SecurityType
+      </td>
+
+      <td>
+        Yes/No(required when order_id not provided)
+      </td>
+
+      <td>
+        Underlying type. When querying by symbol, `sec_type` is required.
+        Can use constants from `tigeropen.common.consts.SecurityType`
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        start_time
+      </td>
+
+      <td>
+        str or int
+      </td>
+
+      <td>
+        No
+      </td>
+
+      <td>
+        Start time for order last update time. Millisecond timestamp or date string, e.g. 1643346000000 or '2019-01-01' or '2019-01-01 12:00:00'
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        end_time
+      </td>
+
+      <td>
+        str or int
+      </td>
+
+      <td>
+        No
+      </td>
+
+      <td>
+        End time for order last update time. Millisecond timestamp or date string, e.g. 1653346000000 or '2019-11-01' or '2019-11-01 15:00:00'
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        limit
+      </td>
+
+      <td>
+        int
+      </td>
+
+      <td>
+        No
+      </td>
+
+      <td>
+        Number of records to retrieve per request, maximum 100, default 20
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        expiry
+      </td>
+
+      <td>
+        str
+      </td>
+
+      <td>
+        No
+      </td>
+
+      <td>
+        Expiry date (for options). Format 'yyyyMMdd', e.g. '220121'
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        strike
+      </td>
+
+      <td>
+        float
+      </td>
+
+      <td>
+        No
+      </td>
+
+      <td>
+        Strike price (for options). e.g. 100.5
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        put_call
+      </td>
+
+      <td>
+        str
+      </td>
+
+      <td>
+        No
+      </td>
+
+      <td>
+        Call or Put (for options). 'PUT' or 'CALL'
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        page_token
+      </td>
+
+      <td>
+        str
+      </td>
+
+      <td>
+        No
+      </td>
+
+      <td>
+        Page token. Note: If this field is set (pass empty string initially, then pass next_page_token value), return structure changes - returns TransactionsResponse object with result list and page_token fields instead of transaction list
+      </td>
+    </tr>
+  </tbody>
+</Table>
 
 **Returns**
 `list` or `TransactionsResponse`
