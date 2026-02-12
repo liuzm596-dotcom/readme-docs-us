@@ -76,7 +76,7 @@ metadata:
 | Initial       | -1          | Order initial status                                                |
 | PendingCancel | 3           | Pending cancel (not available for prime and paper trading accounts) |
 | Cancelled     | 4           | Cancelled                                                           |
-| PendingSubmit | 5           | Order submitted, for global accounts it's Submitted                 |
+| PendingSubmit | 5           | Order submitted                                                     |
 | Filled        | 6           | Completely filled                                                   |
 | Inactive      | 7           | Inactive                                                            |
 
