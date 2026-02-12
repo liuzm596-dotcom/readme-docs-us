@@ -1,5 +1,5 @@
 ---
-title: Get Order Information - IY in progress
+title: Get Order Information ✓
 deprecated: false
 hidden: false
 link:
