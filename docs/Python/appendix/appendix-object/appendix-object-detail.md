@@ -483,26 +483,6 @@ Additional orders carried with the main order
 
 <br />
 
-<a id="algoparams" />
-
-# AlgoParams Algorithm Order Parameters
-
-`tigeropen.trade.domain.order.AlgoParams`
-
-**Description**
-
-Algorithm order (VWAP/TWAP) parameter object
-
-**Object Properties**
-
-| Property            | Type    | Description                                                                                                      |
-| ------------------- | ------- | ---------------------------------------------------------------------------------------------------------------- |
-| start_time          | str/int | Effective start time (time string or timestamp, TWAP and VWAP only), e.g. '2020-11-19 23:00:00' or 1640159945678 |
-| end_time            | str/int | Expiry time (time string or timestamp, TWAP and VWAP only)                                                       |
-| no_take_liq         | bool    | Whether to minimize trading frequency (VWAP orders only)                                                         |
-| allow_past_end_time | bool    | Whether to allow completion of trades after expiry time (TWAP and VWAP only)                                     |
-| participation_rate  | float   | Participation rate (VWAP only, 0.01-0.5)                                                                         |
-
 <br />
 
 <a id="contract" />
