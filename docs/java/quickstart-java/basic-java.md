@@ -48,7 +48,7 @@ public class QuoteDemo {
 
   public void kline() {
     List<String> symbols = new ArrayList<>();
-    symbols.add("AAPL");
+    symbols.add("XYZX");
     QuoteKlineRequest request =
         QuoteKlineRequest.newRequest(symbols, KType.day, "2022-10-01", "2022-12-25")
             .withLimit(1000)
@@ -314,7 +314,7 @@ public class SubscribeDemo {
         Set<String> symbols = new HashSet<>();
 
         //Stock subscription
-        symbols.add("AAPL");
+        symbols.add("XYZX");
         symbols.add("SPY");
         client.subscribeQuote(symbols);
 
