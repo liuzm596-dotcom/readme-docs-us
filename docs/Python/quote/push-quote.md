@@ -35,9 +35,9 @@ This interface operates asynchronously. Use the following callbacks to handle in
 
 **Parameters**
 
-| Parameter | Type      | Description                                                                |
-| --------- | --------- | -------------------------------------------------------------------------- |
-| symbols   | list[str] | List of security symbols, e.g. ['AAPL', 'BABA']. Symbols must be uppercase |
+| Parameter | Type      | Description                                         |
+| --------- | --------- | --------------------------------------------------- |
+| symbols   | list[str] | List of security symbols. Symbols must be uppercase |
 
 **Return Data**
 
@@ -87,10 +87,10 @@ push_client.quote_bbo_changed = on_quote_bbo_changed
 push_client.connect(client_config.tiger_id, client_config.private_key)
 
 # Subscribe
-push_client.subscribe_quote(['AAPL', 'BABA'])
+push_client.subscribe_quote(['XYZX'])
 
 # Unsubscribe
-push_client.unsubscribe_quote(['AAPL', 'BABA'])
+push_client.unsubscribe_quote(['XYZX'])
 # Disconnect, will cancel all subscriptions
 push_client.disconnect()
 ```
@@ -192,11 +192,11 @@ Option quote updates use the same callback method as stock quotes.
 
 **Example**
 
-`push_client.subscribe_option(['AAPL 20230120 150.0 CALL', 'SPY 20220930 470.0 PUT'])`
+`push_client.subscribe_option(['XYZX 20230120 150.0 CALL', 'SPY 20220930 470.0 PUT'])`
 
 Alternatively,
 
-`push_client.subscribe_quote(['AAPL 20230120 150.0 CALL', 'SPY 20220930 470.0 PUT'])`
+`push_client.subscribe_quote(['XYZX 20230120 150.0 CALL', 'SPY 20220930 470.0 PUT'])`
 
 ```python
 from tigeropen.push.push_client import PushClient
@@ -227,11 +227,11 @@ push_client.quote_bbo_changed = on_quote_bbo_changed
 push_client.connect(client_config.tiger_id, client_config.private_key)
 
 # Subscribe to option quotes
-push_client.subscribe_option(['AAPL 20240119 155.0 PUT', 'SPY 20221118 386.0 CALL'])
+push_client.subscribe_option(['XYZX 20240119 155.0 PUT', 'SPY 20221118 386.0 CALL'])
 
 
 # Unsubscribe
-push_client.unsubscribe_quote(['AAPL 20240119 155.0 PUT', 'SPY 20221118 386.0 CALL'])
+push_client.unsubscribe_quote(['XYZX 20240119 155.0 PUT', 'SPY 20221118 386.0 CALL'])
 # Disconnect, will cancel all subscriptions
 push_client.disconnect()
 ```
@@ -368,9 +368,9 @@ This interface is asynchronous. Use `PushClient.quote_depth_changed` to handle i
 
 **Parameters**
 
-| Parameter | Type        | Description                                                                                     |
-| --------- | ----------- | ----------------------------------------------------------------------------------------------- |
-| symbols   | `list[str]` | List of security symbols, for example: `['AAPL', 'BABA', 'ESmain', 'AAPL 20240209 180.0 CALL']` |
+| Parameter | Type        | Description              |
+| --------- | ----------- | ------------------------ |
+| symbols   | `list[str]` | List of security symbols |
 
 **Example**
 
@@ -539,9 +539,9 @@ To receive tick updates, implement the `PushClient.tick_changed` interface. Unli
 
 **Parameters**
 
-| Parameter | Type      | Description                                               |
-| --------- | --------- | --------------------------------------------------------- |
-| symbols   | list[str] | List of security symbols, for example: `['AAPL', 'BABA']` |
+| Parameter | Type      | Description              |
+| --------- | --------- | ------------------------ |
+| symbols   | list[str] | List of security symbols |
 
 **Example**
 
@@ -774,9 +774,9 @@ Full tick data is delivered using the following callback object:
 
 **Parameters**
 
-| Parameter | Type        | Description                                             |
-| --------- | ----------- | ------------------------------------------------------- |
-| symbols   | `list[str]` | List of security codes, for example: `['AAPL', 'BABA']` |
+| Parameter | Type        | Description            |
+| --------- | ----------- | ---------------------- |
+| symbols   | `list[str]` | List of security codes |
 
 To enable full tick mode, update the client configuration before initializing PushClient:
 
@@ -1026,7 +1026,7 @@ push_client.kline_changed = on_kline_changed
 
 push_client.connect(client_config.tiger_id, client_config.private_key)
 
-symbols = ['AAPL']
+symbols = ['XYZX']
 
 push_client.subscribe_kline(symbols)
 ```
@@ -1043,7 +1043,7 @@ push_client.subscribe_kline(symbols)
   "avg":168.778,
   "volume":"3664",
   "count":114,
-  "symbol":"AAPL",
+  "symbol":"XYZX",
   "amount":617820.6508,
   "serverTimestamp":"1712584569746"
 }
