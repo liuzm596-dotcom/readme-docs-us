@@ -209,7 +209,7 @@ Quote subscription subjects: `com.tigerbrokers.stock.openapi.client.struct.enums
 | ------------------- | ------------------------------------------------------------------------------------------------------------------- |
 | id                  | Order ID                                                                                                            |
 | account             | Account number                                                                                                      |
-| symbol              | Underlying symbol, e.g., 'AAPL', '00700', 'ES', 'CN'                                                                |
+| symbol              | Underlying symbol                                                                                                   |
 | expiry              | Only for options, CBBC                                                                                              |
 | strike              | Only for options, CBBC                                                                                              |
 | right               | Only for options, CBBC                                                                                              |
