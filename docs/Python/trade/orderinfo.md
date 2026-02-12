@@ -1487,7 +1487,8 @@ Get detailed transaction records of filled orders (only applicable to prime/pape
       </td>
 
       <td>
-        Expiry date (for options). Format 'YYYYMMDD', e.g. '220121'
+        Expiry date (for options).   
+        Format 'YYYYMMDD', e.g. '220121'
       </td>
     </tr>
 
