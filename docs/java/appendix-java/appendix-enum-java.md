@@ -367,13 +367,12 @@ Quote subscription subjects: `com.tigerbrokers.stock.openapi.client.struct.enums
 
 ### Quote Permission
 
-| Field                    | Description                       |
-| ------------------------ | --------------------------------- |
-| usQuoteBasic             | Nasdaq Basic                      |
-| usStockQuote             | US Stock Quote                    |
-| usStockQuoteLv2Totalview | Nasdaq Basic+TotalView            |
-| usOptionQuote            | Option L1 Real-time Quote         |
-| CBOEFuturesQuoteLv2      | Chicago Board Options Exchange L2 |
+| Field                    | Description               |
+| ------------------------ | ------------------------- |
+| usQuoteBasic             | Nasdaq Basic              |
+| usStockQuote             | US Stock Quote            |
+| usStockQuoteLv2Totalview | Nasdaq Basic+TotalView    |
+| usOptionQuote            | Option L1 Real-time Quote |
 
 <a id="order-desc" />
 
