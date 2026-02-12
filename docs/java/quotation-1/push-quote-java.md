@@ -988,7 +988,7 @@ Supports subscription for US market stocks
 ```java
 Set<String> symbols = new HashSet<>();
 //Trade tick stock subscription
-symbols.add("AAPL");
+symbols.add("XYZX");
 symbols.add("00700");
 
 client.subscribeTradeTick(symbols);
@@ -1134,7 +1134,7 @@ ticks data structure is as follows:
 **Callback Result Example**
 
 ```json
-{"symbol":"AAPL","ticks":[{"sn":"69745","time":"1712585464248","price":168.96,"volume":26,"type
+{"symbol":"XYZX","ticks":[{"sn":"69745","time":"1712585464248","price":168.96,"volume":26,"type
 ":"+","partCode":"t"},{"sn":"69746","time":"1712585464248","price":168.96,"volume":22,"type":"+","partCode":"t"}],"timestamp":"1712585464415"
 ,"source":"NLS"}
 ```
@@ -1173,7 +1173,7 @@ Supports subscription for US market stocks
 ```java
 Set<String> symbols = new HashSet<>();
 //Minute kline stock subscription
-symbols.add("AAPL");
+symbols.add("XYZX");
 symbols.add("00700");
 
 client.subscribeKline(symbols);
@@ -1216,7 +1216,7 @@ KlineData data structure is as follows:
   "avg": 168.778,
   "volume": "3664",
   "count": 114,
-  "symbol": "AAPL",
+  "symbol": "XYZX",
   "amount": 617820.6508,
   "serverTimestamp": "1712584569746"
 }
