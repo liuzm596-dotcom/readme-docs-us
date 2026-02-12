@@ -25,7 +25,7 @@ Install the latest version of JDK:
 1. Visit the Oracle official website download page: [https://www.oracle.com/java/technologies/downloads/](https://www.oracle.com/java/technologies/downloads/);
 2. Note that you need to select the corresponding installation package according to your operating system, download the installation package and install it following the prompts.
 
-## Getting Tiger Open API Java SDK
+## Getting TradeUP OpenAPI Java SDK
 
 **Method 1: Using Maven Repository (Recommended)**
 
