@@ -932,7 +932,7 @@ The response may also include partially filled orders in which the remaining unf
 
       <td>
         Market identifier.  
-        Accepts constants from `tigeropen.common.consts.Market`, e.g., `Market.US`.
+        Accepts constants from `tigeropen.common.consts.Market`, e.g., `Market.US`
       </td>
     </tr>
 
@@ -987,7 +987,8 @@ The response may also include partially filled orders in which the remaining unf
       </td>
 
       <td>
-        End time (inclusive). Millisecond timestamp or date string, e.g. `1639836000000`, `2019-06-07`, or `2019-06-07 23:00:00`
+        End time (inclusive).   
+        Millisecond timestamp or date string, e.g. `1639836000000`, `2019-06-07`, or `2019-06-07 23:00:00`
       </td>
     </tr>
 
@@ -1085,16 +1086,185 @@ Orders may be partially filled. In this case the order status may be `HELD`, `CA
 
 **Parameters**
 
-| Parameter Name | Type         | Required | Description                                                                                                                                           |
-| -------------- | ------------ | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| account        | str          | No       | Account ID. If not provided, uses the default account from client_config                                                                              |
-| sec_type       | SecurityType | No       | Security type. Can use constants from tigeropen.common.consts.SecurityType                                                                            |
-| market         | Market       | No       | Market. Can use constants from tigeropen.common.consts.Market, e.g. Market.US                                                                         |
-| symbol         | str          | No       | Security symbol                                                                                                                                       |
-| start_time     | str or int   | Yes      | Start time. Millisecond timestamp or datetime string, e.g. 1639386000000 or '2019-06-07 23:00:00' or '2019-06-07'                                     |
-| end_time       | str or int   | Yes      | End time. Millisecond timestamp or datetime string, e.g. 1639386000000 or '2019-06-07 23:00:00' or '2019-06-07'                                       |
-| sort_by        | OrderSortBy  | No       | Field for sorting and filtering start_time and end_time. Can import values from tigeropen.common.consts, e.g. LATEST_CREATED or LATEST_STATUS_UPDATED |
-| seg_type       | SegmentType  | No       | Account segment. Available: SegmentType.SEC for securities; SegmentType.FUT for commodities. Can import from tigeropen.common.consts.SegmentType      |
+<Table>
+  <thead>
+    <tr>
+      <th>
+        Parameter Name
+      </th>
+
+      <th>
+        Type
+      </th>
+
+      <th>
+        Required
+      </th>
+
+      <th>
+        Description
+      </th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr>
+      <td>
+        account
+      </td>
+
+      <td>
+        str
+      </td>
+
+      <td>
+        No
+      </td>
+
+      <td>
+        Account ID. If not provided, the default account from `client_config` is used
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        sec_type
+      </td>
+
+      <td>
+        SecurityType
+      </td>
+
+      <td>
+        No
+      </td>
+
+      <td>
+        Security type.  
+        Accepts constants from `tigeropen.common.consts.SecurityType`
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        market
+      </td>
+
+      <td>
+        Market
+      </td>
+
+      <td>
+        No
+      </td>
+
+      <td>
+        Market identifier.  
+        Accepts constants from `tigeropen.common.consts.Market`, e.g., `Market.US`
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        symbol
+      </td>
+
+      <td>
+        str
+      </td>
+
+      <td>
+        No
+      </td>
+
+      <td>
+        Security symbol
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        start_time
+      </td>
+
+      <td>
+        str or int
+      </td>
+
+      <td>
+        Yes
+      </td>
+
+      <td>
+        Start time (inclusive).  
+        Millisecond timestamp or date string, e.g. `1639836000000`, `2019-06-07`, or `2019-06-07 23:00:00`
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        end_time
+      </td>
+
+      <td>
+        str or int
+      </td>
+
+      <td>
+        Yes
+      </td>
+
+      <td>
+        End time (inclusive).  
+        Millisecond timestamp or date string, e.g. `1639836000000`, `2019-06-07`, or `2019-06-07 23:00:00`
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        sort_by
+      </td>
+
+      <td>
+        OrderSortBy
+      </td>
+
+      <td>
+        No
+      </td>
+
+      <td>
+        Sorting rule and time reference for start_time and end_time. Accepts values from `tigeropen.common.consts`  
+        Supported values include:
+        `LATEST_CREATED`
+        `LATEST_STATUS_UPDATED`
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        seg_type
+      </td>
+
+      <td>
+        SegmentType
+      </td>
+
+      <td>
+        No
+      </td>
+
+      <td>
+        Account segment:
+
+        * `SegmentType.SEC` — securities
+        * `SegmentType.FUT` — commodities
+
+        Values from `tigeropen.common.consts.SegmentType`
+      </td>
+    </tr>
+  </tbody>
+</Table>
 
 **Note**: The interval between start_time and end_time cannot exceed 90 days
 
