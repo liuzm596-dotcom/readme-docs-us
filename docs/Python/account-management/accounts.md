@@ -247,7 +247,7 @@ positions = trade_client.get_positions(sec_type=SecurityType.STK, currency=Curre
 print(len(positions))  # Number of position securities
 # First position contract
 position1 = positions[0]
-print(position1.contract.symbol)  # Contract symbol, e.g., AAPL, CL2303
+print(position1.contract.symbol)  # Contract symbol
 print(position1.contract.sec_type)  # Contract type, e.g., STK, OPT
 print(position1.contract.multiplier)  # Contract multiplier
 print(position1.average_cost)  # Position cost
@@ -462,7 +462,7 @@ positions = trade_client.get_positions(sec_type=SecurityType.STK, currency=Curre
 print(len(positions))  # Number of position instruments
 # First position contract
 position1 = positions[0]
-print(position1.contract.symbol)  # Contract symbol, e.g., AAPL, CL2303
+print(position1.contract.symbol)  # Contract symbol
 print(position1.contract.sec_type)  # Contract type, e.g., STK, OPT
 print(position1.contract.multiplier)  # Contract multiplier
 print(position1.average_cost)  # Position cost
