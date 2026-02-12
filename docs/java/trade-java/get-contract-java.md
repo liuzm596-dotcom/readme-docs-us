@@ -9,14 +9,14 @@ metadata:
 ---
 ## Contract Introduction
 
-A contract refers to the trading object or underlying asset (such as a stock or an option), which is uniformly formulated by the exchange. For example, when purchasing Tiger Brokers' stock, it can be uniquely identified through the symbol "TIGR" and market information (`market=US`, US market). Through contract information, we can uniquely determine an underlying asset when placing orders or obtaining market data. Common contracts include stock contracts, option contracts, etc.
+A contract refers to the trading object or underlying asset (such as a stock or an option), which is uniformly formulated by the exchange. For example, when purchasing XYZ Holding's stock, it can be uniquely identified through the symbol "XYZ" and market information (`market=US`, US market). Through contract information, we can uniquely determine an underlying asset when placing orders or obtaining market data. Common contracts include stock contracts, option contracts, etc.
 
 Most contracts (such as stocks, CFDs, or indices) can be uniquely determined by the following **four basic** attributes:
 
-* Symbol: Generally, US stocks, UK stocks and other contract codes are English letters, while Hong Kong stocks, A-shares and other contract codes are numbers. For example, Tiger Brokers' symbol is TIGR.
-* Security Type: Common contract types include: STK (stock), OPT (option). For example, Tiger Brokers' stock contract type is STK.
-* Currency: Common currencies include USD (US Dollar).
-* Exchange: STK-type contracts generally don't use the exchange field as orders are automatically routed.
+* Symbol: Generally, US stocks, UK stocks and other contract codes are English letters
+* Security Type: Common contract types include: STK (stock), OPT (option)
+* Currency: Common currencies include USD (US Dollar)
+* Exchange: STK type contracts generally don't use the exchange field as orders are automatically routed
 
 Some contracts (such as options) require additional information to be uniquely identified due to their more complex nature.
 
@@ -26,21 +26,21 @@ The following are several common types of contracts and their constituent elemen
 
 ```java
 ContractItem contract = new ContractItem();
-contract.setSymbol("TIGR");
+contract.setSymbol("XYZ");
 contract.setSecType("STK");
 contract.setCurrency("USD"); //Optional, defaults to USD when placing orders
-contract.setMarket("US"); //Optional, contract market including US (US market), HK (Hong Kong market), CN (China market), SG (Singapore market), AU (Australia market), etc. Defaults to US when placing orders
+contract.setMarket("US"); //Optional, Defaults to US when placing orders
 ```
 
 **Option**
 
-Tiger API's option contracts support **two** methods:
+TradeUP API's option contracts support **two** methods:
 
 * One is the four-element method: symbol (stock code), expiry (option expiration date), strike (option strike price), right (option direction).
 
 * The other is the standard OCC option contract format with a fixed length of 21 characters, containing four parts:
 
-  * The code of the related stock or ETF, such as (AAPL), fixed at six characters, with insufficient digits filled with spaces
+  * The code of the related stock or ETF, such as "XYZ", fixed at six characters, with insufficient digits filled with spaces
   * Option expiration date, 6 digits, format: yymmdd
   * Option type, value is P or C, representing put or call
   * Option strike price, value is price x 1000, fixed at 8 digits, with insufficient leading digits filled with 0
@@ -49,7 +49,7 @@ Tiger API's option contracts support **two** methods:
 
 ```java
 ContractItem contract = new ContractItem();
-contract.setSymbol("AAPL");
+contract.setSymbol("XYZ");
 contract.setSecType("OPT");
 contract.setCurrency("USD");
 contract.setExpiry("20180821");
@@ -77,7 +77,7 @@ Note that prime accounts return different numbers of `ContractItem` field values
 | Parameter  | Type   | Required | Description                                             |
 | ---------- | ------ | -------- | ------------------------------------------------------- |
 | account    | string | Yes      | User authorized account, e.g.: 572386                   |
-| symbol     | string | Yes      | Stock code, e.g.: 00700/AAPL                            |
+| symbol     | string | Yes      | Stock code, e.g.: XYZ                                   |
 | sec_type   | string | Yes      | STK/OPT                                                 |
 | currency   | string | No       | USD                                                     |
 | expiry     | string | No       | Expiration date, required for options, format: yyyyMMdd |
@@ -314,8 +314,8 @@ The data item fields are as follows:
 
       <td>
         `[{"begin":"0","end":"1",
-                                                                                                                                "tickSize":1.0E-4,"type":"CLOSED"},{"begin":"1","end":"Infinity",
-                                                                                                                                "tickSize":0.01,"type":"OPEN"}]`
+                                                                                                                                        "tickSize":1.0E-4,"type":"CLOSED"},{"begin":"1","end":"Infinity",
+                                                                                                                                        "tickSize":0.01,"type":"OPEN"}]`
       </td>
 
       <td>
@@ -530,12 +530,12 @@ The data item fields are as follows:
 TigerHttpClient client = TigerHttpClient.getInstance().clientConfig(ClientConfig.DEFAULT_CONFIG);
 
 // Get stock contract
-ContractRequest contractRequest = ContractRequest.newRequest(new ContractModel("AAPL"));
+ContractRequest contractRequest = ContractRequest.newRequest(new ContractModel("XYZ"));
 ContractResponse contractResponse = client.execute(contractRequest);
 System.out.println("return stock contract:" + JSONObject.toJSONString(contractResponse));
 
 // Get option contract
-ContractModel model = new ContractModel("AAPL", SecType.OPT.name(),Currency.USD.name(), "20211126", 150D, Right.CALL.name());
+ContractModel model = new ContractModel("XYZ", SecType.OPT.name(),Currency.USD.name(), "20211126", 150D, Right.CALL.name());
 contractRequest = ContractRequest.newRequest(model);
 contractResponse = client.execute(contractRequest);
 System.out.println("return option contract:" + JSONObject.toJSONString(contractResponse));
@@ -552,14 +552,14 @@ System.out.println("return option contract:" + JSONObject.toJSONString(contractR
         "closeOnly":false,
         "currency":"USD",
         "etf":false,
-        "identifier":"AAPL",
-        "localSymbol":"AAPL",
+        "identifier":"XYZ",
+        "localSymbol":"XYZ",
         "longInitialMargin":0.3,
         "longMaintenanceMargin":0.25,
         "marginable":true,
         "market":"US",
         "multiplier":1,
-        "name":"Apple",
+        "name":"XYZ Holding",
         "secType":"STK",
         "shortInitialMargin":0.35,
         "shortMaintenanceMargin":0.3,
@@ -608,13 +608,13 @@ Note that Prime accounts return different `ContractItem` fields. It's recommende
 
 `com.tigerbrokers.stock.openapi.client.https.request.contract.ContractsRequest`
 
-| Parameter  | Type           | Required | Description                                              |
-| ---------- | -------------- | -------- | -------------------------------------------------------- |
-| account    | string         | Yes      | User authorized account e.g.: 572386                     |
-| symbols    | `List<String>` | Yes      | Stock symbol list e.g.: 00700 / AAPL, max 50 per request |
-| sec_type   | string         | Yes      | STK                                                      |
-| currency   | string         | No       | USD                                                      |
-| secret_key | string         | No       | Trader secret key, for institutional users only          |
+| Parameter  | Type           | Required | Description                                      |
+| ---------- | -------------- | -------- | ------------------------------------------------ |
+| account    | string         | Yes      | User authorized account e.g.: 572386             |
+| symbols    | `List<String>` | Yes      | Stock symbol list e.g.: AAPL, max 50 per request |
+| sec_type   | string         | Yes      | STK                                              |
+| currency   | string         | No       | USD                                              |
+| secret_key | string         | No       | Trader secret key, for institutional users only  |
 
 **Return**
 
@@ -647,7 +647,7 @@ Data item fields:
       </td>
 
       <td>
-        CL2109/AAPL
+        XYZ
       </td>
 
       <td>
@@ -661,7 +661,7 @@ Data item fields:
       </td>
 
       <td>
-        LRN
+        XYZ
       </td>
 
       <td>
@@ -689,7 +689,7 @@ Data item fields:
       </td>
 
       <td>
-        K12 INC
+        XYZ Holding
       </td>
 
       <td>
@@ -830,8 +830,8 @@ Data item fields:
 
       <td>
         `[{"begin":"0","end":"1",
-                                                                                                                        "tickSize":1.0E-4,"type":"CLOSED"},{"begin":"1","end":"Infinity",
-                                                                                                                        "tickSize":0.01,"type":"OPEN"}]`
+                                                                                                                                "tickSize":1.0E-4,"type":"CLOSED"},{"begin":"1","end":"Infinity",
+                                                                                                                                "tickSize":0.01,"type":"OPEN"}]`
       </td>
 
       <td>
@@ -1027,8 +1027,8 @@ Data item fields:
 
 ```java
 List<String> symbols = new ArrayList<>();
-symbols.add("AAPL");
-symbols.add("TSLA");
+symbols.add("XYZ");
+symbols.add("YZX");
 ContractsModel models = new ContractsModel(symbols, SecType.STK.name());
 ContractsRequest contractsRequest = ContractsRequest.newRequest(models, "13810712");
 ContractsResponse contractsResponse = client.execute(contractsRequest);
@@ -1044,13 +1044,13 @@ System.out.println("return contracts:" + JSONObject.toJSONString(contractsRespon
         {
             "currency":"USD",
             "etf":false,
-            "identifier":"AAPL",
-            "localSymbol":"AAPL",
+            "identifier":"XYZ",
+            "localSymbol":"XYZ",
             "market":"US",
             "multiplier":1,
-            "name":"Apple Inc",
+            "name":"XYZ Holding",
             "secType":"STK",
-            "symbol":"AAPL",
+            "symbol":"XYZ",
             "tickSizes":[
                 {
                     "begin":"0",
@@ -1071,13 +1071,13 @@ System.out.println("return contracts:" + JSONObject.toJSONString(contractsRespon
         {
             "currency":"USD",
             "etf":false,
-            "identifier":"TSLA",
-            "localSymbol":"TSLA",
+            "identifier":"YZX",
+            "localSymbol":"YZX",
             "market":"US",
             "multiplier":1,
-            "name":"Tesla Motors",
+            "name":"YZX Inc",
             "secType":"STK",
-            "symbol":"TSLA",
+            "symbol":"YZX",
             "tickSizes":[
                 {
                     "begin":"0",
@@ -1093,7 +1093,7 @@ System.out.println("return contracts:" + JSONObject.toJSONString(contractsRespon
                 }
             ],
             "tradeable":true,
-            "tradingClass":"TSLA"
+            "tradingClass":"YZX"
         }
     ],
     "message":"success",
@@ -1105,7 +1105,7 @@ System.out.println("return contracts:" + JSONObject.toJSONString(contractsRespon
 
 ***
 
-## Get Options/Bull Bear Certificate Contract List
+## Get Options Contract List
 
 **Corresponding Request Class: QuoteContractRequest**
 
@@ -1114,29 +1114,29 @@ System.out.println("return contracts:" + JSONObject.toJSONString(contractsRespon
 | Parameter | Type   | Required | Description                                           |
 | --------- | ------ | -------- | ----------------------------------------------------- |
 | symbol    | string | Yes      | Stock symbol                                          |
-| sec_type  | string | Yes      | Contract type (OPT: options, IOPT)                    |
+| sec_type  | string | Yes      | Contract type (OPT: options)                          |
 | expiry    | String | No       | Expiration date, format: yyyyMMdd, required if OPT    |
 | lang      | string | No       | Language support: en_US, zh_CN, zh_TW, default: en_US |
 
 **Return Result:**
 
-| Name       | Type   | Description                                                         |
-| ---------- | ------ | ------------------------------------------------------------------- |
-| symbol     | string | Stock symbol                                                        |
-| name       | string | Contract name                                                       |
-| exchange   | string | Exchange                                                            |
-| market     | string | Market                                                              |
-| secType    | string | Contract type                                                       |
-| currency   | string | Currency                                                            |
-| expiry     | string | Expiration date (options, bull bear certificates), 20171117         |
-| right      | string | Option direction (options, bull bear certificates), PUT/CALL        |
-| strike     | string | Strike price                                                        |
-| multiplier | double | Multiplier, quantity per contract (options, bull bear certificates) |
+| Name       | Type   | Description                                 |
+| ---------- | ------ | ------------------------------------------- |
+| symbol     | string | Stock symbol                                |
+| name       | string | Contract name                               |
+| exchange   | string | Exchange                                    |
+| market     | string | Market                                      |
+| secType    | string | Contract type                               |
+| currency   | string | Currency                                    |
+| expiry     | string | Expiration date (options), 20171117         |
+| right      | string | Option direction (options), PUT/CALL        |
+| strike     | string | Strike price                                |
+| multiplier | double | Multiplier, quantity per contract (options) |
 
 **Request Example:**
 
 ```java
-QuoteContractResponse response = client.execute(QuoteContractRequest.newRequest("00700", SecType.WAR, "20211223"));
+QuoteContractResponse response = client.execute(QuoteContractRequest.newRequest("XYZ", SecType.OPT, "20211223"));
 if (response.isSuccess()) {
   System.out.println(response.getContractItems());
 } else {
@@ -1151,30 +1151,30 @@ if (response.isSuccess()) {
 	"code": 0,
 	"data": [{
 		"items": [{
-			"currency": "HKD",
-			"exchange": "SEHK",
+			"currency": "USD",
+			"exchange": "NYSE",
 			"expiry": "20211223",
-			"market": "HK",
-			"multiplier": 50000.0,
-			"name": "MSTENCT@EC2112B.C",
+			"market": "US",
+			"multiplier": 100.0,
+			"name": "XYZ 20211223 CALL 180.0",
 			"right": "CALL",
-			"secType": "WAR",
-			"strike": "719.38",
-			"symbol": "13745"
+			"secType": "OPT",
+			"strike": "180.0",
+			"symbol": "XYZ"
 		}, {
-			"currency": "HKD",
-			"exchange": "SEHK",
+			"currency": "USD",
+			"exchange": "NYSE",
 			"expiry": "20211223",
-			"market": "HK",
-			"multiplier": 5000.0,
-			"name": "JPTENCT@EC2112A.C",
+			"market": "US",
+			"multiplier": 100.0,
+			"name": "XYZ 20211223 CALL 190.0",
 			"right": "CALL",
-			"secType": "WAR",
-			"strike": "900.5",
-			"symbol": "13680"
+			"secType": "OPT",
+			"strike": "190.0",
+			"symbol": "XYZ"
 		}],
-		"secType": "WAR",
-		"symbol": "00700"
+		"secType": "OPT",
+		"symbol": "XYZ"
 	}],
 	"message": "success",
 	"sign": "bxQhZiWMsT9aSVTNtt2SXVeeh5w8Ypug/6UY3nL9N7LFKB1YxBVpQoKDJ4JloFojyb/CPCGT0fCXTxboDBTZvnA4stjbh1YqbNlz2lNqmHhpxYUKMdE+w2hFKVvoYMlMPCmsY5NqSQ3S/fsSzZrJyxBRPzZ+d+0qb7VSYw9yhho=",
