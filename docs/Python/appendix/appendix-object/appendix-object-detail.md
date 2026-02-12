@@ -383,7 +383,7 @@ Additional orders carried with the main order
 
 **Description**
 
-A contract refers to the trading object or underlying asset (such as a stock or an option), which is standardized by the exchange. For example, to purchase Tiger Brokers stock, it can be uniquely identified by the ticker symbol TIGR and market information (i.e., market='US', US market). Similarly, when purchasing options, other identifying fields may be needed. Through contract information, we can uniquely determine an underlying asset when placing orders or obtaining quotes. In the Open API Python SDK, contract information is stored through the tigeropen.trade.domain.contract.Contract object. The Contract object can be passed to utility functions for constructing Order objects, used for placing orders.
+A contract refers to the trading object or underlying asset (such as a stock or an option), which is standardized by the exchange. For example, to purchase Tiger Brokers stock, it can be uniquely identified by the ticker symbol TIGR and market information (i.e., market='US', US market). Similarly, when purchasing options, other identifying fields may be needed. Through contract information, we can uniquely determine an underlying asset when placing orders or obtaining quotes. In the OpenAPI Python SDK, contract information is stored through the tigeropen.trade.domain.contract.Contract object. The Contract object can be passed to utility functions for constructing Order objects, used for placing orders.
 
 Common contracts include stock contracts, option contracts, etc. Most contracts include the following elements:
 
