@@ -206,7 +206,7 @@ multiTagsRelationFilter.add(MultiTagsRelationFilter.builder()
 //Build stock screener request class
 String cursorId = null;
 MarketScannerRequest marketScannerRequest =  MarketScannerRequest.newRequest(
-  Market.HK, baseFilterList, null, null, multiTagsRelationFilter, null, 1, 200, null);
+  Market.US, baseFilterList, null, null, multiTagsRelationFilter, null, 1, 200, null);
 //Submit stock screener request and get response
 MarketScannerResponse marketScannerResponse = client.execute(marketScannerRequest);
 // For next request
@@ -235,11 +235,11 @@ System.out.println(JSONObject.toJSONString(marketScannerResponse));
                 "financialDataList":[
 
                 ],
-                "market":"HK",
+                "market":"US",
                 "multiTagDataList":[
                     {
                         "index":21,
-                        "value":"HK"
+                        "value":"US"
                     },
                     {
                         "index":2,
@@ -268,11 +268,11 @@ System.out.println(JSONObject.toJSONString(marketScannerResponse));
                 "financialDataList":[
 
                 ],
-                "market":"HK",
+                "market":"US",
                 "multiTagDataList":[
                     {
                         "index":21,
-                        "value":"HK"
+                        "value":"US"
                     },
                     {
                         "index":2,
@@ -384,7 +384,7 @@ List<MultiTagField> multiTagFieldList = new ArrayList<>();
 multiTagFieldList.add(MultiTagField.MultiTagField_Industry);
 
 MarketScannerTagsRequest request =  MarketScannerTagsRequest.newRequest(
-        Market.HK, multiTagFieldList);
+        Market.US, multiTagFieldList);
 MarketScannerTagsResponse response = client.execute(request);
 if (response.isSuccess()) {
   System.out.println(JSONObject.toJSONString(response)));
@@ -400,7 +400,7 @@ if (response.isSuccess()) {
     "code":0,
     "data":[
         {
-            "market":"HK",
+            "market":"US",
             "multiTagField":"MultiTagField_Industry",
             "tagList":[
                 {
