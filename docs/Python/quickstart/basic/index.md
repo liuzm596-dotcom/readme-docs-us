@@ -116,7 +116,7 @@ Order({'account': '164644', 'id': 14275856193552384, 'order_id': None, 'parent_i
 
 ## Subscribe to Market Data
 
-OpenAPI also supports a subscription-push method to receive market data and other information. Below is a sample implementation for subscribing to Apple and AMD stock market data, outputting market snapshots to the console, canceling subscription after 30 seconds, and then disconnecting from the server.
+OpenAPI also supports a subscription-push method to receive market data and other information. Below is a sample implementation for subscribing to a sample XYZX stock market data, outputting market snapshots to the console, canceling subscription after 30 seconds, and then disconnecting from the server.
 
 The usage is shown in the following example.
 
@@ -216,8 +216,8 @@ if __name__ == "__main__":
 
     # Establish connection
     push_client.connect(client_config.tiger_id, client_config.private_key)
-    # Subscribe to market data push, using Apple and AMD as examples
-    push_client.subscribe_quote(['AAPL', 'AMD'])
+    # Subscribe to market data push
+    push_client.subscribe_quote(['XYZX'])
 
     # Wait for push
     time.sleep(30)
