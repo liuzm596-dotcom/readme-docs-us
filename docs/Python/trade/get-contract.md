@@ -45,7 +45,9 @@ TradeUP API's option contracts support **two** methods:
   * Option type, value is P or C, representing put or call
   * Option strike price, value is price x 1000, fixed at 8 digits, padded with zeros if insufficient
 
-    ![](https://files.readme.io/fbb5253a47dd21ab150b28ea466528e7335149a5bafa76d7456bcd88b87db022-image.png)
+  ![](https://files.readme.io/6394cdee228f6ac6d730902b749ff625cb06ad0d7811a07307ee7fb0838b4ed7-20260213-095026.png)
+
+  <br />
 
 ***
 
