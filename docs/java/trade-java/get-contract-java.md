@@ -51,7 +51,7 @@ TradeUP API's option contracts support **two** methods:
 
 ```java
 ContractItem contract = new ContractItem();
-contract.setSymbol("XYZ");
+contract.setSymbol("XYZX");
 contract.setSecType("OPT");
 contract.setCurrency("USD");
 contract.setExpiry("20180821");
