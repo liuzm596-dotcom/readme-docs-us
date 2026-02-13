@@ -264,10 +264,10 @@ market_order(account, contract, action, quantity)
 
 **Parameters**
 
-| Parameter | Type                                     | Description                                                             |
-| --------- | ---------------------------------------- | ----------------------------------------------------------------------- |
-| account   | str                                      | Trading account, can use prime account, global account or paper account |
-| contract  | tigeropen.trade.domain.contract.Contract | Contract to trade                                                       |
+| Parameter | Type                                     | Description                                             |
+| --------- | ---------------------------------------- | ------------------------------------------------------- |
+| account   | str                                      | Trading account, can use prime account or paper account |
+| contract  | tigeropen.trade.domain.contract.Contract | Contract to trade                                       |
 
 **Returns**
 
