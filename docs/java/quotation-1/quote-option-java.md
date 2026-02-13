@@ -54,10 +54,7 @@ List<String> symbols = new ArrayList<>();
 symbols.add("VIX");
 OptionExpirationResponse response = client.execute(
         new OptionExpirationQueryRequest(symbols, Market.US));
-// HK market option. market parameter must be Market.HK
-// symbols.add("PAI.HK");
-// OptionExpirationResponse response = client.execute(
-//        new OptionExpirationQueryRequest(symbols, Market.HK));
+
 if (response.isSuccess()) {
   System.out.println(JSONObject.toJSONString(response));
 } else {
