@@ -334,12 +334,12 @@ Get option real-time quote interface. Maximum of 30 requests per batch.
 
 `OptionCommonModel` parameter structure:
 
-| Parameter | Type   | Required | Description                                                                                      |
-| --------- | ------ | -------- | ------------------------------------------------------------------------------------------------ |
-| symbol    | string | Yes      | Stock symbol, for Hong Kong stocks refer to "Get Hong Kong Option Names" interface return symbol |
-| right     | string | Yes      | Call or put (CALL/PUT)                                                                           |
-| expiry    | long   | Yes      | Expiration time                                                                                  |
-| strike    | string | Yes      | Strike price                                                                                     |
+| Parameter | Type   | Required | Description            |
+| --------- | ------ | -------- | ---------------------- |
+| symbol    | string | Yes      | Stock symbol           |
+| right     | string | Yes      | Call or put (CALL/PUT) |
+| expiry    | long   | Yes      | Expiration time        |
+| strike    | string | Yes      | Strike price           |
 
 **Response**
 `com.tigerbrokers.stock.openapi.client.https.request.option.OptionBriefResponse`[source](https://github.com/tigerfintech/openapi-java-sdk/blob/master/src/main/java/com/tigerbrokers/stock/openapi/client/https/response/option/OptionBriefResponse.java)
@@ -445,7 +445,7 @@ if (response.isSuccess()) {
 
 **Description**
 
-Get option depth market data, supports US and Hong Kong market options, batch requests support up to 30 items at once.
+Get option depth market data, supports US market options, batch requests support up to 30 items at once.
 
 **Parameters**
 
