@@ -432,8 +432,6 @@ Get the bid/ask N-level order data for specified securities, including order pri
 <Callout icon="⚠️" theme="warn">
   **CAUTION**
 
-  Hong Kong stocks: The closing auction period on trading days is 16:00-16:10, with actual closing time randomly between 16:08 and 16:10. The last depth quote data for the day is usually updated one to two minutes after 16:10.
-
   US stocks: Depth quotes include pre-market and after-hours trading information. No additional parameters are needed; real-time requests can obtain this data.
 </Callout>
 
@@ -1703,7 +1701,7 @@ Get stock hot trading rankings, data is updated approximately every 20 seconds.
 
 **Response**
 
-US stocks return 30 records, Hong Kong and Singapore stocks return 10 records.
+US stocks return 30 records.
 
 `com.tigerbrokers.stock.openapi.client.https.response.quote.QuoteTradeRankResponse`[source](https://github.com/tigerfintech/openapi-java-sdk/blob/master/src/main/java/com/tigerbrokers/stock/openapi/client/https/response/quote/QuoteTradeRankResponse.java)
 
