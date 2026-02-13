@@ -16,7 +16,7 @@ The related algorithms are based on the `quantlib` library, which needs to be in
 
 #### Usage Method 1: Import in Code
 
-`FDAmericanDividendOptionHelper` is the American option calculation class (including US stock options, Hong Kong stock options, and ETF options all use this class)
+`FDAmericanDividendOptionHelper` is the American option calculation class (including US stock options, and ETF options all use this class)
 `FDEuropeanDividendOptionHelper` is the European option calculation class (index options use this class)
 
 ```python
