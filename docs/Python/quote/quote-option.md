@@ -134,7 +134,7 @@ briefs = quote_client.get_option_briefs(['XYZX 230317C000135000'], market=Market
 
 ```text
            identifier symbol         expiry strike put_call  multiplier  ask_price     open  \ 
-NVDA  260116C00100000   NVDA  1768539600000  100.0     CALL         100      79.05       65  \  
+XYZX  260116C00100000   XYZX  1768539600000  100.0     CALL         100      79.05       65  \  
 
 ask_size  bid_price  bid_size  pre_close  latest_price latest_time  volume  open_interest \
     78.0        178      78.7       78.2          None          36   84175          78.09 \
