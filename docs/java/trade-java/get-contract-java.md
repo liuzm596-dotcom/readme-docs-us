@@ -45,7 +45,9 @@ TradeUP API's option contracts support **two** methods:
   * Option type, value is P or C, representing put or call
   * Option strike price, value is price x 1000, fixed at 8 digits, with insufficient leading digits filled with 0
 
-    ![](https://files.readme.io/ebadb11286d530457a6c827b58dec5213b36c103e5a2b3ccc7aa876aa63653ed-image.png)
+  ![](https://files.readme.io/fc03a9ecfbda900942203589f6694f2cb797d95b607f823fa8f604d3181fb324-20260213-095026.png)
+
+  <br />
 
 ```java
 ContractItem contract = new ContractItem();
@@ -314,8 +316,8 @@ The data item fields are as follows:
 
       <td>
         `[{"begin":"0","end":"1",
-                                                                                                                                                                "tickSize":1.0E-4,"type":"CLOSED"},{"begin":"1","end":"Infinity",
-                                                                                                                                                                "tickSize":0.01,"type":"OPEN"}]`
+                                                                                                                                                                        "tickSize":1.0E-4,"type":"CLOSED"},{"begin":"1","end":"Infinity",
+                                                                                                                                                                        "tickSize":0.01,"type":"OPEN"}]`
       </td>
 
       <td>
@@ -830,8 +832,8 @@ Data item fields:
 
       <td>
         `[{"begin":"0","end":"1",
-                                                                                                                                                        "tickSize":1.0E-4,"type":"CLOSED"},{"begin":"1","end":"Infinity",
-                                                                                                                                                        "tickSize":0.01,"type":"OPEN"}]`
+                                                                                                                                                                "tickSize":1.0E-4,"type":"CLOSED"},{"begin":"1","end":"Infinity",
+                                                                                                                                                                "tickSize":0.01,"type":"OPEN"}]`
       </td>
 
       <td>
