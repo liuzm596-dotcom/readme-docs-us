@@ -28,7 +28,7 @@ The specific data is saved in the returned data field, with the following meanin
 | Field       | Example                                                             | Description                                                                                       |
 | ----------- | ------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
 | account     | Prime: 50129912, Global: U5755619, Paper trading: 20191221901212121 | Trading capital account. Prime account is 5 to 10 digits, Paper trading account is 17 digits      |
-| capability  | RegTMargin                                                          | Account type (CASH: cash account, RegTMargin: Reg T margin account, PMGRN: portfolio margin)      |
+| capability  | RegTMargin                                                          | Account type (CASH: cash account, RegTMargin: Reg T margin account)                               |
 | status      | Funded                                                              | Account status, "Funded" for most cases. Status includes: Funded, Open, Pending, Rejected, Closed |
 | accountType | STANDARD                                                            | Account classification (STANDARD: prime account, PAPER: paper trading account)                    |
 
