@@ -298,9 +298,9 @@ client_config = TigerOpenClientConfig(props_path='/path/to/your/properties/file/
 
 trade_client = TradeClient(client_config)
 
-contract_leg1 = contract_leg(symbol='TSLA', sec_type='OPT', expiry='20230616', strike=220, put_call='CALL',
+contract_leg1 = contract_leg(symbol='XYZX', sec_type='OPT', expiry='20230616', strike=220, put_call='CALL',
                             action='BUY', ratio=1)
-contract_leg2 = contract_leg(symbol='TSLA', sec_type='OPT', expiry='20230616', strike=225, put_call='CALL',
+contract_leg2 = contract_leg(symbol='XYZX', sec_type='OPT', expiry='20230616', strike=225, put_call='CALL',
                             action='SELL', ratio=1)
 
 order = combo_order(client_config.account, [contract_leg1, contract_leg2], combo_type=ComboType.VERTICAL,
