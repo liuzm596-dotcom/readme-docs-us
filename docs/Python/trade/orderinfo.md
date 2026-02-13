@@ -194,6 +194,45 @@ This interface supports flexible filtering by security type, market, symbol, tim
 
     <tr>
       <td>
+        is_brief
+      </td>
+
+      <td>
+        bool
+      </td>
+
+      <td>
+        No
+      </td>
+
+      <td>
+        Whether to return brief order data  
+        <span style={{color:'#969696'}}>Global accounts only</span>
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        status
+      </td>
+
+      <td>
+        list[OrderStatus]
+      </td>
+
+      <td>
+        No
+      </td>
+
+      <td>
+        Filter by order status.  
+        Values from `tigeropen.common.consts.OrderStatus`  
+        <span style={{color:'#969696'}}>Global accounts only</span>
+      </td>
+    </tr>
+
+    <tr>
+      <td>
         sort_by
       </td>
 
@@ -390,11 +429,121 @@ Retrieve detailed information for an order using its global/local order id.
 
 **Parameters**
 
-| Parameter Name | Type | Required | Description                                                                          |
-| :------------- | :--- | :------- | :----------------------------------------------------------------------------------- |
-| account        | str  | No       | Account ID. If not provided, the default account from `client_config` is used        |
-| id             | int  | Yes      | Global order ID returned after order submission                                      |
-| show_charges   | bool | No       | Whether to include the list of order charges (`tigeropen.trade.domain.order.Charge`) |
+<Table align={["left","left","left","left"]}>
+  <thead>
+    <tr>
+      <th>
+        Parameter Name
+      </th>
+
+      <th>
+        Type
+      </th>
+
+      <th>
+        Required
+      </th>
+
+      <th>
+        Description
+      </th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr>
+      <td>
+        account
+      </td>
+
+      <td>
+        str
+      </td>
+
+      <td>
+        No
+      </td>
+
+      <td>
+        Account ID. If not provided, the default account from `client_config` is used
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        id
+      </td>
+
+      <td>
+        int
+      </td>
+
+      <td>
+        Yes
+      </td>
+
+      <td>
+        Global order ID returned after order submission
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        order_id
+      </td>
+
+      <td>
+        int
+      </td>
+
+      <td>
+        No
+      </td>
+
+      <td>
+        Local order ID  
+        <span style={{color:'#969696'}}>Global accounts only</span>
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        is_brief
+      </td>
+
+      <td>
+        bool
+      </td>
+
+      <td>
+        No
+      </td>
+
+      <td>
+        Whether to return brief order data  
+        <span style={{color:'#969696'}}>Global accounts only</span>
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        show_charges
+      </td>
+
+      <td>
+        bool
+      </td>
+
+      <td>
+        No
+      </td>
+
+      <td>
+        Whether to include the list of order charges (`tigeropen.trade.domain.order.Charge`)
+      </td>
+    </tr>
+  </tbody>
+</Table>
 
 **Returns**
 
@@ -1393,15 +1542,24 @@ Get detailed transaction records of filled orders (only applicable to prime/pape
       </td>
 
       <td>
-        Page token. Note: If this field is set (pass empty string initially, then pass next_page_token value), return structure changes - returns TransactionsResponse object with result list and page_token fields instead of transaction list
+        Page token  
+        Note: When using pagination, first pass an empty string to initiate the request. Then, in subsequent calls, pass the returned `next_page_token`.  
+
+        When page_token is used, the return becomes a `TransactionsResponse` object containing both the result list and `page_token` fields, instead of a transaction list
       </td>
     </tr>
   </tbody>
 </Table>
 
 **Returns**
-`list` or `TransactionsResponse`
-If page_token is not None in the request, returns TransactionsResponse object (TransactionsResponse.result field contains transaction list, TransactionsResponse.next_page_token contains next page token). Otherwise returns transaction list.
+`list` or `TransactionsResponse` object
+
+If `page_token` is provided (including an empty string), this method returns a `TransactionsResponse` object
+
+* `TransactionsResponse.result` contains the list of transactions
+* `TransactionsResponse.next_page_token` contains the value for the next request
+
+If `page_token` is not provided, the method returns a list of `Transaction` objects
 
 Each element in the list is a `Transaction` object. For detailed field descriptions, see [Transaction](/docs/appendix-object-detail#transaction)
 
