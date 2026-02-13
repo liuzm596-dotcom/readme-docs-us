@@ -1291,7 +1291,7 @@ Get stock popular trading rankings, data is updated approximately every 20 secon
 
 `pandas.DataFrame`
 
-US stocks return 30 records, Hong Kong and Singapore stocks return 10 records, structure as follows:
+US stocks return 30 records, structure as follows:
 
 | Field                       | Type  | Description                                                                                                                                                                                                                |
 | --------------------------- | ----- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
