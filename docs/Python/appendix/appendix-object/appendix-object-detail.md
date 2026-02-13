@@ -1,5 +1,5 @@
 ---
-title: Objects - IY in progress
+title: Objects - IY
 deprecated: false
 hidden: false
 link:
