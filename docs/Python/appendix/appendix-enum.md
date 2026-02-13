@@ -156,7 +156,6 @@ class Order:
 | ---------- | -------------------- |
 | CASH       | Cash Account         |
 | RegTMargin | Reg T Margin Account |
-| PMGRN      | Portfolio Margin     |
 
 <br />
 
