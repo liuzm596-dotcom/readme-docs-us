@@ -200,34 +200,34 @@ The returned data can be accessed through the `OptionChainResponse.getOptionChai
 
 `OptionRealTimeQuote` object structure:
 
-| Name          | Type   | Description                                    |
-| ------------- | ------ | ---------------------------------------------- |
-| identifier    | string | Option identifier, e.g.: AAPL  210115C00095000 |
-| strike        | double | Strike price                                   |
-| right         | string | Option direction, PUT/CALL                     |
-| askPrice      | double | Ask price                                      |
-| askSize       | int    | Ask size                                       |
-| bidPrice      | double | Bid price                                      |
-| bidSize       | int    | Bid size                                       |
-| lastTimestamp | long   | Last trade timestamp, e.g.: 1543343800698      |
-| latestPrice   | double | Latest price                                   |
-| multiplier    | double | Multiplier, US options default 100             |
-| openInterest  | int    | Open interest                                  |
-| preClose      | double | Previous trading day's closing price           |
-| volume        | long   | Volume                                         |
-| impliedVol    | double | Implied volatility                             |
-| delta         | double | delta                                          |
-| gamma         | double | gamma                                          |
-| theta         | double | theta                                          |
-| vega          | double | vega                                           |
-| rho           | double | rho                                            |
+| Name          | Type   | Description                               |
+| ------------- | ------ | ----------------------------------------- |
+| identifier    | string | Option identifier                         |
+| strike        | double | Strike price                              |
+| right         | string | Option direction, PUT/CALL                |
+| askPrice      | double | Ask price                                 |
+| askSize       | int    | Ask size                                  |
+| bidPrice      | double | Bid price                                 |
+| bidSize       | int    | Bid size                                  |
+| lastTimestamp | long   | Last trade timestamp, e.g.: 1543343800698 |
+| latestPrice   | double | Latest price                              |
+| multiplier    | double | Multiplier, US options default 100        |
+| openInterest  | int    | Open interest                             |
+| preClose      | double | Previous trading day's closing price      |
+| volume        | long   | Volume                                    |
+| impliedVol    | double | Implied volatility                        |
+| delta         | double | delta                                     |
+| gamma         | double | gamma                                     |
+| theta         | double | theta                                     |
+| vega          | double | vega                                      |
+| rho           | double | rho                                       |
 
 Specific fields can be accessed through the object's get methods, such as `getSymbol()`, or converted to string through json methods.
 
 **Example**
 
 ```java
-OptionChainModel basicModel = new OptionChainModel("AAPL", "2024-07-26",  TimeZoneId.NewYork);
+OptionChainModel basicModel = new OptionChainModel("XYZX", "2024-07-26",  TimeZoneId.NewYork);
 OptionChainFilterModel filterModel = new OptionChainFilterModel()
   .inTheMoney(true)
   .impliedVolatility(0.1537, 0.8282)
@@ -266,7 +266,7 @@ if (response.isSuccess()) {
             "bidSize": 66,
             "delta": -0.503388,
             "gamma": 0.037062,
-            "identifier": "AAPL  240726P00210000",
+            "identifier": "XYZX  240726P00210000",
             "impliedVol": 0.183129,
             "lastTimestamp": 1719345582586,
             "latestPrice": 4.6,
@@ -289,7 +289,7 @@ if (response.isSuccess()) {
             "bidSize": 260,
             "delta": -0.686314,
             "gamma": 0.03523,
-            "identifier": "AAPL  240726P00215000",
+            "identifier": "XYZX  240726P00215000",
             "impliedVol": 0.18012,
             "lastTimestamp": 1719345365800,
             "latestPrice": 7.8,
@@ -305,7 +305,7 @@ if (response.isSuccess()) {
           }
         }
       ],
-      "symbol": "AAPL"
+      "symbol": "XYZX"
     }
   ],
   "message": "success",
@@ -505,7 +505,7 @@ Specific fields can be accessed through object's get methods, such as `getSymbol
 
 ```java
 OptionCommonModel model = new OptionCommonModel();
-model.setSymbol("AAPL");
+model.setSymbol("XYZX");
 model.setRight("PUT");
 model.setStrike("210.0");
 model.setExpiry("2024-06-28", TimeZoneId.NewYork);
@@ -800,14 +800,14 @@ Specific fields can be accessed through object's get methods, such as `getSymbol
 ```java
 List<OptionCommonModel> modelList = new ArrayList<>();
 OptionCommonModel model1 = new OptionCommonModel();
-model1.setSymbol("AAPL");
+model1.setSymbol("XYZX");
 model1.setRight("PUT");
 model1.setStrike("185.0");
 model1.setExpiry("2024-03-08", TimeZoneId.NewYork);
 modelList.add(model1);
 
 OptionCommonModel model2 = new OptionCommonModel();
-model2.setSymbol("AAPL");
+model2.setSymbol("XYZX");
 model2.setRight("CALL");
 model2.setStrike("185.0");
 model2.setExpiry("2024-03-08", TimeZoneId.NewYork);
@@ -852,7 +852,7 @@ if (response.isSuccess()) {
 		}],
 		"right": "put",
 		"strike": "185.0",
-		"symbol": "AAPL"
+		"symbol": "XYZX"
 	}, {
 		"expiry": 1709874000000,
 		"items": [{
@@ -878,7 +878,7 @@ if (response.isSuccess()) {
 		}],
 		"right": "call",
 		"strike": "185.0",
-		"symbol": "AAPL"
+		"symbol": "XYZX"
 	}],
 	"message": "success",
 	"success": true,
@@ -959,7 +959,7 @@ Specific fields can be accessed through the object's get methods, such as `getSy
 
 ```java
 OptionKlineModel model = new OptionKlineModel();
-model.setSymbol("AAPL");
+model.setSymbol("XYZX");
 model.setRight("CALL");
 model.setStrike("170.0");
 model.setExpiry("2024-06-28", TimeZoneId.NewYork);
@@ -1072,7 +1072,7 @@ if (response.isSuccess()) {
             "period": "1min",
             "right": "CALL",
             "strike": "170.0",
-            "symbol": "AAPL"
+            "symbol": "XYZX"
         }
     ],
     "message": "success",
