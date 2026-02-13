@@ -325,7 +325,7 @@ Option symbol format: Option symbols support 2 formats
 Set<String> symbols = new HashSet<>();
 //One way to subscribe to options
 symbols.add("XYZX 20230317 150.0 CALL");
-symbols.add("ALB.HK 20250730 117.50 CALL");
+symbols.add("XYZX.US 20250730 117.50 CALL");
 //Another way to subscribe to options
 symbols.add("SPY   190508C00290000");
 
