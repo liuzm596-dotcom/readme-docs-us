@@ -194,45 +194,6 @@ This interface supports flexible filtering by security type, market, symbol, tim
 
     <tr>
       <td>
-        is_brief
-      </td>
-
-      <td>
-        bool
-      </td>
-
-      <td>
-        No
-      </td>
-
-      <td>
-        Whether to return brief order data  
-        <span style={{color:'#969696'}}>Global accounts only</span>
-      </td>
-    </tr>
-
-    <tr>
-      <td>
-        status
-      </td>
-
-      <td>
-        list[OrderStatus]
-      </td>
-
-      <td>
-        No
-      </td>
-
-      <td>
-        Filter by order status.  
-        Values from `tigeropen.common.consts.OrderStatus`  
-        <span style={{color:'#969696'}}>Global accounts only</span>
-      </td>
-    </tr>
-
-    <tr>
-      <td>
         sort_by
       </td>
 
@@ -429,121 +390,11 @@ Retrieve detailed information for an order using its global/local order id.
 
 **Parameters**
 
-<Table align={["left","left","left","left"]}>
-  <thead>
-    <tr>
-      <th>
-        Parameter Name
-      </th>
-
-      <th>
-        Type
-      </th>
-
-      <th>
-        Required
-      </th>
-
-      <th>
-        Description
-      </th>
-    </tr>
-  </thead>
-
-  <tbody>
-    <tr>
-      <td>
-        account
-      </td>
-
-      <td>
-        str
-      </td>
-
-      <td>
-        No
-      </td>
-
-      <td>
-        Account ID. If not provided, the default account from `client_config` is used
-      </td>
-    </tr>
-
-    <tr>
-      <td>
-        id
-      </td>
-
-      <td>
-        int
-      </td>
-
-      <td>
-        Yes
-      </td>
-
-      <td>
-        Global order ID returned after order submission
-      </td>
-    </tr>
-
-    <tr>
-      <td>
-        order_id
-      </td>
-
-      <td>
-        int
-      </td>
-
-      <td>
-        No
-      </td>
-
-      <td>
-        Local order ID  
-        <span style={{color:'#969696'}}>Global accounts only</span>
-      </td>
-    </tr>
-
-    <tr>
-      <td>
-        is_brief
-      </td>
-
-      <td>
-        bool
-      </td>
-
-      <td>
-        No
-      </td>
-
-      <td>
-        Whether to return brief order data  
-        <span style={{color:'#969696'}}>Global accounts only</span>
-      </td>
-    </tr>
-
-    <tr>
-      <td>
-        show_charges
-      </td>
-
-      <td>
-        bool
-      </td>
-
-      <td>
-        No
-      </td>
-
-      <td>
-        Whether to include the list of order charges (`tigeropen.trade.domain.order.Charge`)
-      </td>
-    </tr>
-  </tbody>
-</Table>
+| Parameter Name | Type | Required | Description                                                                          |
+| :------------- | :--- | :------- | :----------------------------------------------------------------------------------- |
+| account        | str  | No       | Account ID. If not provided, the default account from `client_config` is used        |
+| id             | int  | Yes      | Global order ID returned after order submission                                      |
+| show_charges   | bool | No       | Whether to include the list of order charges (`tigeropen.trade.domain.order.Charge`) |
 
 **Returns**
 
@@ -987,7 +838,7 @@ The response may also include partially filled orders in which the remaining unf
       </td>
 
       <td>
-        End time (inclusive).   
+        End time (inclusive).  
         Millisecond timestamp or date string, e.g. `1639836000000`, `2019-06-07`, or `2019-06-07 23:00:00`
       </td>
     </tr>
@@ -1086,7 +937,7 @@ Orders may be partially filled. In this case the order status may be `HELD`, `CA
 
 **Parameters**
 
-<Table>
+<Table align={["left","left","left","left"]}>
   <thead>
     <tr>
       <th>
@@ -1487,7 +1338,7 @@ Get detailed transaction records of filled orders (only applicable to prime/pape
       </td>
 
       <td>
-        Expiry date (for options).   
+        Expiry date (for options).  
         Format 'YYYYMMDD', e.g. '220121'
       </td>
     </tr>
