@@ -269,7 +269,7 @@ rho                    expiry_date
 
 **Description**
 
-Get option depth market data. Supports US and Hong Kong market options.
+Get option depth market data. Supports US market options.
 
 **Request Frequency**
 
