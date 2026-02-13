@@ -705,12 +705,12 @@ push_client.full_tick_changed = on_full_tick_changed
 push_client.connect(client_config.tiger_id, client_config.private_key)
 
 # Subscribe to tick-by-tick transaction data
-push_client.subscribe_tick(['AMD', 'MSFT', '00700'])
+push_client.subscribe_tick(['XYZX', '00700'])
 
 
 time.sleep(10)
 # Unsubscribe
-push_client.unsubscribe_tick(['AMD', 'MSFT'])
+push_client.unsubscribe_tick(['XYZX'])
 # Disconnect, will cancel all subscriptions
 push_client.disconnect()
 ```
