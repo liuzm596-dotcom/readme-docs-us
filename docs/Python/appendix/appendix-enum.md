@@ -581,22 +581,6 @@ class FinancialField(FilterField):
     ShortInterest = 51, "shortInterest"
     # Short Interest Percentage
     ShortInterestPre = 52, "shortInterestPre"
-    # Hong Kong Stock Connect Holding Percentage = Hong Kong Stock Connect (Shenzhen) Holding Percentage = Hong Kong Stock Connect (Shanghai) Holding Percentage
-    HK_StockConnectRate = 53, "hkStockConnectRate"
-    # Shanghai-Hong Kong Stock Connect Holding Percentage
-    SH_StockConnectRate = 54, "shStockConnectRate"
-    # Shenzhen-Hong Kong Stock Connect Holding Percentage
-    SZ_StockConnectRate = 55, "szStockConnectRate"
-    # Operating Profit Percentage
-    Operating_Profits_Rate = 56, "operatingProfitsRate"
-    # Hong Kong Stock Connect (Shanghai) Net Buying Amount
-    HK_StockShConnectInflow = 57, "hkStockShConnectInflow"
-    # Hong Kong Stock Connect (Shenzhen) Net Buying Amount
-    HK_StockSzConnectInflow = 58, "hkStockSzConnectInflow"
-    # Shanghai-Hong Kong Stock Connect Net Buying Amount
-    SH_StockConnectInflow = 59, "shStockConnectInflow"
-    # Shenzhen-Hong Kong Stock Connect Net Buying Amount
-    SZ_StockConnectInflow = 60, "szStockConnectInflow"
     # Annualized Return Since Listing ETF
     ListingAnnualReturn = 61, "listingAnnualReturn"
     # 1-Year Annualized Return ETF
