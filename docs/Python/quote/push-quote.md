@@ -31,7 +31,7 @@ This interface operates asynchronously. Use the following callbacks to handle in
 * `PushClient.quote_changed` handles basic quote updates (`QuoteBasicData`)
 * `PushClient.quote_bbo_changed` handles best bid/offer updates (`QuoteBBOData`)
 
-> **Note:** Subscription to US/Hong Kong stock index quotes is not supported
+> **Note:** Subscription to US stock index quotes is not supported
 
 **Parameters**
 
