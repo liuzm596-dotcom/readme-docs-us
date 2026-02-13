@@ -1046,13 +1046,13 @@ System.out.println("return contracts:" + JSONObject.toJSONString(contractsRespon
         {
             "currency":"USD",
             "etf":false,
-            "identifier":"XYZ",
-            "localSymbol":"XYZ",
+            "identifier":"XYZX",
+            "localSymbol":"XYZX",
             "market":"US",
             "multiplier":1,
             "name":"XYZ Holding",
             "secType":"STK",
-            "symbol":"XYZ",
+            "symbol":"XYZX",
             "tickSizes":[
                 {
                     "begin":"0",
@@ -1138,7 +1138,7 @@ System.out.println("return contracts:" + JSONObject.toJSONString(contractsRespon
 **Request Example:**
 
 ```java
-QuoteContractResponse response = client.execute(QuoteContractRequest.newRequest("XYZ", SecType.OPT, "20211223"));
+QuoteContractResponse response = client.execute(QuoteContractRequest.newRequest("XYZX", SecType.OPT, "20211223"));
 if (response.isSuccess()) {
   System.out.println(response.getContractItems());
 } else {
@@ -1162,21 +1162,21 @@ if (response.isSuccess()) {
 			"right": "CALL",
 			"secType": "OPT",
 			"strike": "180.0",
-			"symbol": "XYZ"
+			"symbol": "XYZX"
 		}, {
 			"currency": "USD",
 			"exchange": "NYSE",
 			"expiry": "20211223",
 			"market": "US",
 			"multiplier": 100.0,
-			"name": "XYZ  211223P00190000",
+			"name": "XYZX  211223P00190000",
 			"right": "CALL",
 			"secType": "OPT",
 			"strike": "190.0",
-			"symbol": "XYZ"
+			"symbol": "XYZX"
 		}],
 		"secType": "OPT",
-		"symbol": "XYZ"
+		"symbol": "XYZX"
 	}],
 	"message": "success",
 	"sign": "bxQhZiWMsT9aSVTNtt2SXVeeh5w8Ypug/6UY3nL9N7LFKB1YxBVpQoKDJ4JloFojyb/CPCGT0fCXTxboDBTZvnA4stjbh1YqbNlz2lNqmHhpxYUKMdE+w2hFKVvoYMlMPCmsY5NqSQ3S/fsSzZrJyxBRPzZ+d+0qb7VSYw9yhho=",
