@@ -119,16 +119,10 @@ TigerHttpResponse response = client.execute(request);
       "expireAt": 1698767999000
     },
     {
-      "name": "hkStockQuoteLv2",
-      "expireAt": 1698767999000
-    },
-    {
+      
       "name": "usOptionQuote",
       "expireAt": 1698767999000
-    },
-    {
-      "name": "hkStockQuoteLv2",
-      "expireAt": -1
+  
     }
   ]
 }
