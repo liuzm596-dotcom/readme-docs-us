@@ -54,7 +54,7 @@ You can use utility functions from `tigeropen.common.util.order_utils`, such as 
 | ----------------- | ----- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------- | --------------------------------------------------- | --------------------------------------------------- | --------------------------------------------------- |
 | account           | str   | User authorized account: 402901                                                                                                                                                                                                                                                                                                          | <span style={{color: '#0099ff'}}>Required</span>    | <span style={{color: '#0099ff'}}>Required</span>    | <span style={{color: '#0099ff'}}>Required</span>    | <span style={{color: '#0099ff'}}>Required</span>    |
 | order_id          | int   | Order number, used to prevent duplicate orders. Can be obtained through the order number interface. If 0 is passed, the server will automatically generate an order number. When passing 0, duplicate order prevention is not possible, please choose carefully                                                                          | Optional                                            | Optional                                            | Optional                                            | Optional                                            |
-| symbol            | str   | Stock symbol e.g.: AAPL; (For callable bull bear contracts when sec_type, use the 5-digit number below the name in the app bull bear contract list)                                                                                                                                                                                      | <span style={{color: '#0099ff'}}>Required</span>    | <span style={{color: '#0099ff'}}>Required</span>    | <span style={{color: '#0099ff'}}>Required</span>    | <span style={{color: '#0099ff'}}>Required</span>    |
+| symbol            | str   | Stock symbol (For callable bull bear contracts when sec_type, use the 5-digit number below the name in the app bull bear contract list)                                                                                                                                                                                                  | <span style={{color: '#0099ff'}}>Required</span>    | <span style={{color: '#0099ff'}}>Required</span>    | <span style={{color: '#0099ff'}}>Required</span>    | <span style={{color: '#0099ff'}}>Required</span>    |
 | sec_type          | str   | Contract type (STK Stock, OPT US Stock Options)                                                                                                                                                                                                                                                                                          | <span style={{color: '#0099ff'}}>Required</span>    | <span style={{color: '#0099ff'}}>Required</span>    | <span style={{color: '#0099ff'}}>Required</span>    | <span style={{color: '#0099ff'}}>Required</span>    |
 | action            | str   | Trading direction BUY/SELL                                                                                                                                                                                                                                                                                                               | <span style={{color: '#0099ff'}}>Required</span>    | <span style={{color: '#0099ff'}}>Required</span>    | <span style={{color: '#0099ff'}}>Required</span>    | <span style={{color: '#0099ff'}}>Required</span>    |
 | order_type        | str   | Order type. MKT (Market Order), LMT (Limit Order), STP (Stop Order), STP_LMT (Stop-Limit Order)                                                                                                                                                                                                                                          | MKT                                                 | LMT                                                 | STP                                                 | STP_LMT                                             |
@@ -95,7 +95,7 @@ from tigeropen.common.util.contract_utils import stock_contract, option_contract
 contract = stock_contract(symbol='XYZX', currency='USD')
 
 # Options
-contract = option_contract(identifier='AAPL  190118P00160000')
+contract = option_contract(identifier='XYZX  190118P00160000')
 contract = option_contract_by_symbol('JD', expiry='20211015', strike=45.0, put_call='PUT', currency='USD')
 ```
 
@@ -115,7 +115,7 @@ client_config = TigerOpenClientConfig(props_path='/path/to/your/properties/file/
 trade_client = TradeClient(client_config)
 
 # Generate stock contract
-contract = stock_contract(symbol='AAPL', currency='USD')
+contract = stock_contract(symbol='XYZX', currency='USD')
 # Generate order object
 order = limit_order(account=client_config.account, contract=contract, action='BUY', limit_price=0.1, quantity=1)
 
@@ -123,7 +123,7 @@ order = limit_order(account=client_config.account, contract=contract, action='BU
 oid = trade_client.place_order(order)
 
 print(order)
-# >>> Order({'account': '111111', 'id': 2498911111111111111, 'order_id': None, 'parent_id': None, 'order_time': None, 'reason': None, 'trade_time': None, 'action': 'BUY', 'quantity': 1, 'filled': 0, 'avg_fill_price': 0, 'commission': None, 'realized_pnl': None, 'trail_stop_price': None, 'limit_price': 0.1, 'aux_price': None, 'trailing_percent': None, 'percent_offset': None, 'order_type': 'LMT', 'time_in_force': None, 'outside_rth': None, 'order_legs': None, 'algo_params': None, 'secret_key': None, 'contract': AAPL/STK/USD, 'status': 'NEW', 'remaining': 1})
+# >>> Order({'account': '111111', 'id': 2498911111111111111, 'order_id': None, 'parent_id': None, 'order_time': None, 'reason': None, 'trade_time': None, 'action': 'BUY', 'quantity': 1, 'filled': 0, 'avg_fill_price': 0, 'commission': None, 'realized_pnl': None, 'trail_stop_price': None, 'limit_price': 0.1, 'aux_price': None, 'trailing_percent': None, 'percent_offset': None, 'order_type': 'LMT', 'time_in_force': None, 'outside_rth': None, 'order_legs': None, 'algo_params': None, 'secret_key': None, 'contract': XYZX/STK/USD, 'status': 'NEW', 'remaining': 1})
 print(order.status)  # Order status
 print(order.reason)  # If order fails, reason contains the failure reason
 
@@ -150,7 +150,7 @@ client_config = TigerOpenClientConfig(props_path='/path/to/your/properties/file/
 trade_client = TradeClient(client_config)
 
 # Generate stock contract
-contract = stock_contract(symbol='AAPL', currency='USD')
+contract = stock_contract(symbol='XYZX', currency='USD')
 # Generate order object
 order = market_order(account=client_config.account, contract=contract, action='BUY', quantity=1)
 
@@ -174,7 +174,7 @@ client_config = TigerOpenClientConfig(props_path='/path/to/your/properties/file/
 trade_client = TradeClient(client_config)
 
 # Generate stock contract
-contract = stock_contract(symbol='AAPL', currency='USD')
+contract = stock_contract(symbol='XYZX', currency='USD')
 # Generate order object
 order = market_order_by_amount(account=client_config.account, contract=contract, action='BUY', amount=100)
 
@@ -198,7 +198,7 @@ client_config = TigerOpenClientConfig(props_path='/path/to/your/properties/file/
 trade_client = TradeClient(client_config)
 
 # Generate stock contract
-contract = stock_contract(symbol='AAPL', currency='USD')
+contract = stock_contract(symbol='XYZX', currency='USD')
 # Generate order object
 order = stop_order(account=client_config.account, contract=contract, action='SELL', aux_price=1, quantity=1)
 
@@ -222,7 +222,7 @@ client_config = TigerOpenClientConfig(props_path='/path/to/your/properties/file/
 trade_client = TradeClient(client_config)
 
 # Generate stock contract
-contract = stock_contract(symbol='AAPL', currency='USD')
+contract = stock_contract(symbol='XYZX', currency='USD')
 # Generate order object
 order = stop_limit_order(account=client_config.account, contract=contract, action='SELL', limit_price=200.0, aux_price=180.0, quantity=1)
 
@@ -247,7 +247,7 @@ client_config = TigerOpenClientConfig(props_path='/path/to/your/properties/file/
 trade_client = TradeClient(client_config)
 
 # Generate stock contract
-contract = stock_contract(symbol='AAPL', currency='USD')
+contract = stock_contract(symbol='XYZX', currency='USD')
 # Generate order object
 order = limit_order(account=client_config.account, contract=contract, action='BUY', limit_price=120, quantity=1)
 
@@ -276,9 +276,9 @@ client_config = TigerOpenClientConfig(props_path='/path/to/your/properties/file/
 trade_client = TradeClient(client_config)
     
 # Generate options contract
-contract = option_contract(identifier='AAPL  190118P00160000')
+contract = option_contract(identifier='XYZX  190118P00160000')
 # Or
-contract = option_contract_by_symbol('AAPL', '20200110', strike=280.0, put_call='PUT', currency='USD')
+contract = option_contract_by_symbol('XYZX', '20200110', strike=280.0, put_call='PUT', currency='USD')
 
 # Generate order object
 order = limit_order(account=client_config.account, contract=contract, action='BUY', limit_price=0.1, quantity=1)
@@ -320,7 +320,7 @@ client_config = TigerOpenClientConfig(props_path='/path/to/your/properties/file/
 trade_client = TradeClient(client_config)
 
 # Get stock contract (not recommended)
-contract = trade_client.get_contract('AAPL', sec_type=SecurityType.STK)
+contract = trade_client.get_contract('XYZX', sec_type=SecurityType.STK)
 # Get order object (not recommended)
 order = trade_client.create_order(account=client_config.account, contract=contract, action='SELL', order_type='LMT', quantity=1, limit_price=200.0)
 # Place order
@@ -343,7 +343,7 @@ client_config = TigerOpenClientConfig(props_path='/path/to/your/properties/file/
 trade_client = TradeClient(client_config)
 
 # Generate stock contract
-contract = stock_contract(symbol='AAPL', currency='USD')
+contract = stock_contract(symbol='XYZX', currency='USD')
 # Generate order object
 order = limit_order(account=client_config.account, contract=contract, action='BUY', limit_price=0.1, quantity=1)
 # Set custom order remark
@@ -387,7 +387,7 @@ client_config = TigerOpenClientConfig(props_path='/path/to/your/properties/file/
 trade_client = TradeClient(client_config)
 
 # Get stock contract
-contract = trade_client.get_contract(symbol='AAPL', sec_type=SecurityType.STK)
+contract = trade_client.get_contract(symbol='XYZX', sec_type=SecurityType.STK)
 limit_price = 150.173
 
 # Check if price matches contract tick specifications
@@ -416,7 +416,7 @@ client_config = TigerOpenClientConfig(props_path='/path/to/your/properties/file/
 trade_client = TradeClient(client_config)
 
 # Generate stock contract
-contract = stock_contract(symbol='AAPL', currency='USD')
+contract = stock_contract(symbol='XYZX', currency='USD')
 # Generate order object
 order = limit_order(account=client_config.account, contract=contract, action='BUY', limit_price=170, quantity=5)
 # quantity_scale set to 1, actual order quantity is 5 * 10^-1 = 0.5 shares; if quantity_scale is set to 2, actual order quantity is 5 * 10^-2 = 0.05 shares
@@ -466,7 +466,7 @@ client_config = TigerOpenClientConfig(props_path='/path/to/your/properties/file/
 trade_client = TradeClient(client_config)
 
 
-contract = stock_contract(symbol='AAPL', currency='USD')
+contract = stock_contract(symbol='XYZX', currency='USD')
 order = openapi_client.create_order(account, contract, 'BUY', 'LMT', 100, limit_price=5.0)
 
 trade_client.place_order(order)
