@@ -1625,11 +1625,11 @@ Transaction({'account': 111111, 'order_id': 19837920138101760, 'contract': XYZX/
 
 **Description**
 
-Preview order, returns whether the order can be submitted (i.e., whether the order can be filled) and asset information.
+Preview order, returns whether the order can be filled and asset information.
 
 **Parameters**
 Same as order placement interface, an `Order` object.
-Currently does not support OCA orders.
+_Currently does not support OCA orders._
 
 **Returns**
 
