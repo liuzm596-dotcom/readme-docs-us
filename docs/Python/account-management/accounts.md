@@ -650,7 +650,7 @@ client_config = TigerOpenClientConfig(props_path='/path/to/your/properties/file/
 trade_client = TradeClient(client_config)
 
 
-contract = stock_contract(symbol='MSFT', currency='USD')
+contract = stock_contract(symbol='XYZX', currency='USD')
 order = limit_order(account=client_config.account, contract=contract, action='BUY', limit_price=50, quantity=1)
 res = trade_client.get_estimate_tradable_quantity(order)
 print(res)
