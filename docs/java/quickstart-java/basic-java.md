@@ -320,7 +320,7 @@ public class SubscribeDemo {
 
 
         //One form of options
-        symbols.add("TSLA 20190614 200.0 CALL");
+        symbols.add("XYZX 20190614 200.0 CALL");
         //Another form of options (21 digits)
         symbols.add("SPY   190508C00290000");
         client.subscribeOption(symbols);
