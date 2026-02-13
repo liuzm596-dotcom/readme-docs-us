@@ -1523,7 +1523,7 @@ if (response.isSuccess()) {
 
 // Last 10 days capital net inflow data
 QuoteCapitalFlowRequest request = QuoteCapitalFlowRequest.newRequest(
-  "00700", Market.HK, CapitalPeriod.day);
+  "XYZX", Market.US, CapitalPeriod.day);
 request.setLimit(10);
 QuoteCapitalFlowResponse response = client.execute(request);
 if (response.isSuccess()) {
