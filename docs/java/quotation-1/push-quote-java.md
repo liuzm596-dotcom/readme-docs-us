@@ -1914,10 +1914,8 @@ Callback data structure is as follows:
 
     ],
     "subscribedTradeTickSymbols":[
-        "PDD",
-        "AMD",
-        "SPY",
-        "01810"
+        "XYZX"
+     
     ],
     "tradeTickLimit":20,
     "tradeTickUsed":4,
