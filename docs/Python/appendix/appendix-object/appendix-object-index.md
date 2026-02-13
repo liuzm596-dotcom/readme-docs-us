@@ -25,15 +25,6 @@ metadata:
 | [Segment](/docs/appendix-object-detail#segment)                   | tigeropen.trade.domain.prime_account.Segment          | Assets divided by trading varieties (stocks) |
 | [CurrencyAsset](/docs/appendix-object-detail#currencyasset)       | tigeropen.trade.domain.prime_account.CurrencyAsset    | Cash asset information                       |
 
-**Global Account**
-
-| Object Name                                                             | Reference Path                                  | Description                    |
-| ----------------------------------------------------------------------- | ----------------------------------------------- | ------------------------------ |
-| [PortfolioAccount](/docs/appendix-object-detail#portfolioaccountglobal) | tigeropen.trade.domain.account.PortfolioAccount | Account asset information      |
-| [Account](/docs/appendix-object-detail#accountglobal)                   | tigeropen.trade.domain.account.Account          | Summarized account information |
-| [SecuritySegment](/docs/appendix-object-detail#securitysegmentglobal)   | tigeropen.trade.domain.account.SecuritySegment  | Stock asset information        |
-| [MarketValue](/docs/appendix-object-detail#marketvalueglobal)           | tigeropen.trade.domain.account.MarketValue      | Market value object            |
-
 # Trading Classes
 
 | Object Name                                       | Reference Path                           | Description             |
