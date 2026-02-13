@@ -71,7 +71,7 @@ Position Change Callback
 | Field         | Type   | Description                                                                                                             |
 | ------------- | ------ | ----------------------------------------------------------------------------------------------------------------------- |
 | account       | String | Funding account                                                                                                         |
-| symbol        | String | Position symbol code, e.g., 'AAPL', '00700', 'ES', 'CN'                                                                 |
+| symbol        | String | Position symbol code                                                                                                    |
 | expiry        | String | For options, CBBC only                                                                                                  |
 | strike        | String | For options, CBBC only                                                                                                  |
 | right         | String | For options, CBBC only                                                                                                  |
@@ -99,7 +99,7 @@ Order Change Callback
 | ------------------- | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | id                  | long           | Order ID                                                                                                                                                                                                                                                                                                                                                |
 | account             | String         | Funding account                                                                                                                                                                                                                                                                                                                                         |
-| symbol              | String         | Position symbol code, e.g., 'AAPL', '00700', 'ES', 'CN'                                                                                                                                                                                                                                                                                                 |
+| symbol              | String         | Position symbol code                                                                                                                                                                                                                                                                                                                                    |
 | expiry              | String         | For options, CBBC only                                                                                                                                                                                                                                                                                                                                  |
 | strike              | String         | For options, CBBC only                                                                                                                                                                                                                                                                                                                                  |
 | right               | String         | For options, CBBC only                                                                                                                                                                                                                                                                                                                                  |
@@ -147,7 +147,7 @@ Order Transaction Detail Report Callback
 | id             | long   | Order execution ID                                           |
 | orderId        | long   | Order ID                                                     |
 | account        | String | Funding account                                              |
-| symbol         | String | Position symbol code, e.g., 'AAPL', '00700', 'ES', 'CN'      |
+| symbol         | String | Position symbol code                                         |
 | identifier     | String | Symbol identifier. For stocks, identifier is same as symbol. |
 | multiplier     | int    | Quantity per lot (options specific)                          |
 | action         | String | Buy/sell direction. BUY for buy, SELL for sell               |
@@ -292,7 +292,7 @@ assetChange:
   "timestamp": "1669888806020"
 }
 // position change
-positionChange:{"account":"13810712","symbol":"AAPL","identifier":"AAPL","multiplier":1,"market":"US","currency":"USD","segment":"S","secType":"STK","position":"4","averageCost":75.0,"latestPrice":147.23,"marketValue":588.92,"unrealizedPnl":288.92,"timestamp":"1669888802018"}
+positionChange:{"account":"13810712","symbol":"XYZX","identifier":"XYZX","multiplier":1,"market":"US","currency":"USD","segment":"S","secType":"STK","position":"4","averageCost":75.0,"latestPrice":147.23,"marketValue":588.92,"unrealizedPnl":288.92,"timestamp":"1669888802018"}
 
 // order change
 orderStatusChange:{"id":"28875370355884032","account":"736845","symbol":"CL","identifier":"CL2312","multiplier":1000,"action":"BUY","market":"US","currency":"USD","segment":"C","secType":"FUT","orderType":"LMT","isLong":true,"totalQuantity":"1","filledQuantity":"1","avgFillPrice":77.76,"limitPrice":77.76,"status":"Filled","outsideRth":true,"name":"WTI Crude Oil 2312","source":"android","commissionAndFee":4.0,"openTime":"1669200792000","timestamp":"1669200782221"}
@@ -306,8 +306,8 @@ positionChange:
 ```json
 {
   "account": "13810712",
-  "symbol": "AAPL",
-  "identifier": "AAPL",
+  "symbol": "XYZX",
+  "identifier": "XYZX",
   "multiplier": 1,
   "market": "US",
   "currency": "USD",
