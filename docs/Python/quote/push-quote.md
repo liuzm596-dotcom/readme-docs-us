@@ -843,7 +843,7 @@ Each element in `ticks` has the following data structure:
 **Callback Data Example**
 
 ```
-symbol: "NVDA"
+symbol: "XYZX"
 ticks {
   sn: 2381
   time: 1712669401076
