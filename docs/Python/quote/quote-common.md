@@ -184,7 +184,7 @@ print(result)
     "code" : "SPY",
     "last_request_timestamp" : "1750851341848"
   }, {
-    "code" : "AAPL",
+    "code" : "XYZX",
     "last_request_timestamp" : "1750851341848"
   }, {
     "code" : "F",
