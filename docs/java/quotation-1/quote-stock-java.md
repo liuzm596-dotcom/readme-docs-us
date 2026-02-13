@@ -373,7 +373,7 @@ Status (trading status) values:
 **Example**
 
 ```java
-QuoteRealTimeQuoteResponse response = client.execute(QuoteRealTimeQuoteRequest.newRequest(List.of("AAPL"), true));
+QuoteRealTimeQuoteResponse response = client.execute(QuoteRealTimeQuoteRequest.newRequest(List.of("XYZX"), true));
 if (response.isSuccess()) {
   System.out.println(Arrays.toString(response.getRealTimeQuoteItems().toArray()));
 } else {
@@ -625,7 +625,7 @@ Specific fields can be accessed through object's get methods, such as `getTime()
 TigerHttpClient client = TigerHttpClient.getInstance().clientConfig(
       ClientConfig.DEFAULT_CONFIG);
 List<String> symbols = new ArrayList<>();
-symbols.add("AAPL");
+symbols.add("XYZX");
 QuoteTradeTickRequest request = QuoteTradeTickRequest.newRequest(symbols, 0, 30, 10);
 request.setTradeSession(TradeSession.Regular);
 QuoteTradeTickResponse response = client.execute(request);
@@ -955,7 +955,7 @@ Specific fields can be accessed through object's get methods, such as `getSymbol
 TigerHttpClient client = TigerHttpClient.getInstance().clientConfig(
       ClientConfig.DEFAULT_CONFIG);
 List<String> symbols = new ArrayList<>();
-symbols.add("AAPL");
+symbols.add("XYZX");
 QuoteKlineResponse response = client.execute(QuoteKlineRequest.newRequest(symbols, KType.day, "2023-05-16", "2023-05-19")
         .withLimit(1000)
         .withRight(RightOption.br));
@@ -1003,7 +1003,7 @@ if (response.isSuccess()) {
                 }
             ],
             "period":"day",
-            "symbol":"AAPL"
+            "symbol":"XYZX"
         }
     ],
     "message":"success",
@@ -1017,7 +1017,7 @@ if (response.isSuccess()) {
 
 ```java
     List<String> symbols = new ArrayList<>();
-    symbols.add("AAPL");
+    symbols.add("XYZX");
     QuoteKlineRequest request = QuoteKlineRequest.newRequest(symbols, KType.min1,
         "2022-04-25 00:00:00",
         "2022-04-28 00:00:00", TimeZoneId.NewYork);
@@ -1058,7 +1058,7 @@ Default 1000 per page, pagination query for 10000 records merged and returned on
 
 ```java
   List<KlinePoint> list =
-      PageTokenUtil.getKlineByPage("AAPL", KType.min1,
+      PageTokenUtil.getKlineByPage("XYZX", KType.min1,
           "2022-04-25 00:00:00",
           "2022-04-28 00:00:00", TimeZoneId.NewYork,
           RightOption.br, 10, 30, PageTokenUtil.DEFAULT_TIME_INTERVAL);
@@ -1120,7 +1120,7 @@ Timeline data intraday fields:
 ```java
 TigerHttpClient client = TigerHttpClient.getInstance().clientConfig(
       ClientConfig.DEFAULT_CONFIG);
-QuoteTimelineResponse response = client.execute(QuoteTimelineRequest.newRequest(List.of("AAPL"), 1544129760000L));
+QuoteTimelineResponse response = client.execute(QuoteTimelineRequest.newRequest(List.of("XYZX"), 1544129760000L));
 if (response.isSuccess()) {
   System.out.println(Arrays.toString(response.getTimelineItems().toArray()));
 } else {
@@ -1135,7 +1135,7 @@ if (response.isSuccess()) {
   "code": 0,
   "data": [
     {
-      "symbol": "AAPL",
+      "symbol": "XYZX",
       "preMarket": {
         "endTime": 1544106600000,
         "beginTime": 1544086800000,
@@ -1248,7 +1248,7 @@ Timeline data items field TimelinePoint:
 TigerHttpClient client = TigerHttpClient.getInstance().clientConfig(
       ClientConfig.DEFAULT_CONFIG);
 List<String> symbols = new ArrayList<>();
-symbols.add("AAPL");
+symbols.add("XYZX");
 QuoteHistoryTimelineRequest request = QuoteHistoryTimelineRequest.newRequest(symbols, "20220420");
 request.withRight(RightOption.br);
 QuoteHistoryTimelineResponse response = client.execute(request);
@@ -1268,7 +1268,7 @@ if (response.isSuccess()) {
     "timestamp":1651737871819,
     "data":[
         {
-            "symbol":"AAPL",
+            "symbol":"XYZX",
             "items":[
                 {
                     "time":1650461400000,
@@ -1321,7 +1321,7 @@ This interface is a free delayed quote interface that does not require purchasin
 
 ```java
 List<String> symbols = new ArrayList<>();
-symbols.add("AAPL");
+symbols.add("XYZX");
 symbols.add("TSLA");
 QuoteDelayRequest delayRequest = QuoteDelayRequest.newRequest(symbols);
 QuoteDelayResponse response = client.execute(delayRequest);
@@ -1366,7 +1366,7 @@ Specific fields of `QuoteDelayItem` can be accessed through the object's get met
     "low": 156.36,
     "open": 159.565,
     "preClose": 161.94,
-    "symbol": "AAPL",
+    "symbol": "XYZX",
     "time": 1637949600000,
     "volume": 76959752
   },
@@ -1513,7 +1513,7 @@ TigerHttpClient client = TigerHttpClient.getInstance().clientConfig(
       ClientConfig.DEFAULT_CONFIG);
 // Real-time data
 QuoteCapitalFlowRequest request = QuoteCapitalFlowRequest.newRequest(
-  "AAPL", Market.US, CapitalPeriod.intraday);
+  "XYZX", Market.US, CapitalPeriod.intraday);
 QuoteCapitalFlowResponse response = client.execute(request);
 if (response.isSuccess()) {
   System.out.println(JSONObject.toJSON(response.getCapitalFlowItem()));
