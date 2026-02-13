@@ -64,7 +64,7 @@ Find the MCP entry in the tool you are using, select **Manual Configuration**, a
   </Tab>
 
   <Tab title="Institutional Clients">
-    Please replace your tiger id, your private key, your secret key, and your account id with your actual values; **Hong Kong clients should also replace the TBHK 2fa token with the actual value, other clients should delete this line**; also, if you want the server to run in **read-only mode** (disable trading operations), set `TIGERMCP_READONLY` to true, otherwise set to false.
+    Please replace your tiger id, your private key, your secret key, and your account id with your actual values; also, if you want the server to run in **read-only mode** (disable trading operations), set `TIGERMCP_READONLY` to true, otherwise set to false.
 
     ```json
     {
