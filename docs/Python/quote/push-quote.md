@@ -295,11 +295,11 @@ push_client.quote_depth_changed = on_quote_depth_changed
 push_client.connect(client_config.tiger_id, client_config.private_key)
 
 # Subscribe to market depth quotes
-push_client.subscribe_depth_quote(['AMD', 'MSFT'])
+push_client.subscribe_depth_quote(['XYZX'])
 
 
 # Unsubscribe
-push_client.unsubscribe_depth_quote(['AMD', 'MSFT'])
+push_client.unsubscribe_depth_quote(['XYZX'])
 # Disconnect, will cancel all subscriptions
 push_client.disconnect()
 ```
@@ -463,12 +463,12 @@ push_client.tick_changed = on_tick_changed
 push_client.connect(client_config.tiger_id, client_config.private_key)
 
 # Subscribe to tick-by-tick transaction data
-push_client.subscribe_tick(['AMD', 'MSFT'])
+push_client.subscribe_tick(['XYZX'])
 
 
 time.sleep(10)
 # Unsubscribe
-push_client.unsubscribe_tick(['AMD', 'MSFT'])
+push_client.unsubscribe_tick(['XYZX'])
 # Disconnect, will cancel all subscriptions
 push_client.disconnect()
 ```
