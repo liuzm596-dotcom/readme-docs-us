@@ -1669,7 +1669,7 @@ def query_subscribed_callback(data):
     """
     data example:
         {'subscribed_symbols': ['QQQ'], 'limit': 1200, 'used': 1, 'symbol_focus_keys': {'qqq': ['open', 'prev_close', 'low', 'volume', 'latest_price', 'close', 'high']},
-         'subscribed_quote_depth_symbols': ['NVDA'], 'quote_depth_limit': 20, 'quote_depth_used': 1,
+         'subscribed_quote_depth_symbols': ['XYZX'], 'quote_depth_limit': 20, 'quote_depth_used': 1,
          'subscribed_trade_tick_symbols': ['QQQ', 'AMD', '00700'], 'trade_tick_limit': 1200, 'trade_tick_used': 3}
     """
     print(f'subscribed data:{data}')
@@ -1685,7 +1685,7 @@ push_client.connect(client_config.tiger_id, client_config.private_key)
 # Subscribe to quotes
 push_client.subscribe_quote(['QQQ'])
 # Subscribe to depth quotes
-push_client.subscribe_depth_quote(['NVDA'])
+push_client.subscribe_depth_quote(['XYZX'])
 push_client.subscribe_depth_quote(['HSImain'])
 
 # Subscribe to tick data
@@ -1702,7 +1702,7 @@ time.sleep(10)
 
 ```python
 {'subscribed_symbols': ['QQQ'], 'limit': 1200, 'used': 1,
- 'subscribed_ask_bid_symbols': ['NVDA'], 'ask_bid_limit': 20, 'ask_bid_used': 1,
+ 'subscribed_ask_bid_symbols': ['XYZX'], 'ask_bid_limit': 20, 'ask_bid_used': 1,
  'subscribed_trade_tick_symbols': ['QQQ', 'AMD', '00700'], 'trade_tick_limit': 1200, 'trade_tick_used': 3
  }
 ```
