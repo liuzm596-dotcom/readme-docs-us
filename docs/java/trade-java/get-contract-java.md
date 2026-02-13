@@ -121,7 +121,7 @@ The data item fields are as follows:
       </td>
 
       <td>
-        Unique identifier, stock identifier is the same as symbol, option is a 21-character identifier 
+        Unique identifier, stock identifier is the same as symbol, option is a 21-character identifier
       </td>
     </tr>
 
@@ -314,8 +314,8 @@ The data item fields are as follows:
 
       <td>
         `[{"begin":"0","end":"1",
-                                                                                                                                                        "tickSize":1.0E-4,"type":"CLOSED"},{"begin":"1","end":"Infinity",
-                                                                                                                                                        "tickSize":0.01,"type":"OPEN"}]`
+                                                                                                                                                                "tickSize":1.0E-4,"type":"CLOSED"},{"begin":"1","end":"Infinity",
+                                                                                                                                                                "tickSize":0.01,"type":"OPEN"}]`
       </td>
 
       <td>
@@ -403,7 +403,7 @@ The data item fields are as follows:
       </td>
 
       <td>
-        Short maintenance margin ratio (has value for prime accounts, no value for global account contracts)
+        Short maintenance margin ratio (has value for prime accounts)
       </td>
     </tr>
 
@@ -830,8 +830,8 @@ Data item fields:
 
       <td>
         `[{"begin":"0","end":"1",
-                                                                                                                                                "tickSize":1.0E-4,"type":"CLOSED"},{"begin":"1","end":"Infinity",
-                                                                                                                                                "tickSize":0.01,"type":"OPEN"}]`
+                                                                                                                                                        "tickSize":1.0E-4,"type":"CLOSED"},{"begin":"1","end":"Infinity",
+                                                                                                                                                        "tickSize":0.01,"type":"OPEN"}]`
       </td>
 
       <td>
@@ -919,7 +919,7 @@ Data item fields:
       </td>
 
       <td>
-        Short maintenance margin ratio (has value for prime accounts, no value for global account contracts)
+        Short maintenance margin ratio (has value for prime accounts)
       </td>
     </tr>
 
