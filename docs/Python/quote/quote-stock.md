@@ -1044,10 +1044,10 @@ For frequency limits, please refer to: [API Request Limits](/docs/ratelimit#/)
 
 **Parameters**
 
-| Parameter | Type                                      | Required | Description                                                                                                            |
-| --------- | ----------------------------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------- |
-| symbols   | `list[str]`                               | Yes      | List of security codes, currently only supports US stock delayed quotes. e.g. ['XYZX', 'MSFT'], maximum 50 per request |
-| lang      | [Language](/docs/appendix-enum#/language) | No       | Supported language, can use enum constants from tigeropen.common.consts.Language, default English                      |
+| Parameter | Type                                      | Required | Description                                                                                                    |
+| --------- | ----------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------------- |
+| symbols   | `list[str]`                               | Yes      | List of security codes, currently only supports US stock delayed quotes. e.g. ['XYZX'], maximum 50 per request |
+| lang      | [Language](/docs/appendix-enum#/language) | No       | Supported language, can use enum constants from tigeropen.common.consts.Language, default English              |
 
 **Returns**
 
