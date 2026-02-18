@@ -711,21 +711,6 @@ public enum FinancialField {
     FinancialField_ShortInterest(51, "shortInterest"),
     /** Short interest percentage */
     FinancialField_ShortInterestPre(52, "shortInterestPre"),
-    /** Hong Kong Stock Connect holding ratio = Hong Kong Stock Connect (Shenzhen) holding ratio = Hong Kong Stock Connect (Shanghai) holding ratio */
-    FinancialField_HK_StockConnectRate(53, "hkStockConnectRate"),
-    /** Shanghai Stock Connect holding ratio */
-    FinancialField_SH_StockConnectRate(54, "shStockConnectRate"),
-    /** Shenzhen Stock Connect holding ratio */
-    FinancialField_SZ_StockConnectRate(55, "szStockConnectRate"),
-    /** Operating profit percentage */
-    FinancialField_Operating_Profits_Rate(56, "operatingProfitsRate"),
-    /** Hong Kong Stock Connect (Shanghai) net buying amount */
-    FinancialField_HK_StockShConnectInflow(57, "hkStockShConnectInflow"),
-    /** Hong Kong Stock Connect (Shenzhen) net buying amount */
-    FinancialField_HK_StockSzConnectInflow(58, "hkStockSzConnectInflow"),
-    /** Shanghai Stock Connect net buying amount */
-    FinancialField_SH_StockConnectInflow(59, "shStockConnectInflow"),
-    /** Shenzhen Stock Connect net buying amount */
     FinancialField_SZ_StockConnectInflow(60, "szStockConnectInflow"),
     /** Annualized return since listing ETF */
     FinancialField_ListingAnnualReturn(61, "listingAnnualReturn"),
