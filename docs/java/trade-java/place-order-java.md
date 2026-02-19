@@ -79,11 +79,11 @@ Trading order placement interface. For information on how to select underlying a
 
 ```java
 // US stock contract
-ContractItem contract = ContractItem.buildStockContract("XYZ", "USD");
+ContractItem contract = ContractItem.buildStockContract("XYZX", "USD");
 
 // US stock option contract
-ContractItem contract = ContractItem.buildOptionContract("XYZ  190118P00160000");
-ContractItem contract = ContractItem.buildOptionContract("XYZ", "20211119", 150.0D, "CALL");
+ContractItem contract = ContractItem.buildOptionContract("XYZX  190118P00160000");
+ContractItem contract = ContractItem.buildOptionContract("XYZX", "20211119", 150.0D, "CALL");
 
 ```
 
@@ -95,7 +95,7 @@ ContractItem contract = ContractItem.buildOptionContract("XYZ", "20211119", 150.
 
 ```java
 // get contract(use default account)
-ContractRequest contractRequest = ContractRequest.newRequest(new ContractModel("XYZ"));
+ContractRequest contractRequest = ContractRequest.newRequest(new ContractModel("XYZX"));
 ContractResponse contractResponse = client.execute(contractRequest);
 ContractItem contract = contractResponse.getItem();
 // market order(use default account)
@@ -104,7 +104,7 @@ TradeOrderResponse response = client.execute(request);
 System.out.println(JSONObject.toJSONString(response));
 
 // get contract(use account parameter)
-ContractRequest contractRequest = ContractRequest.newRequest(new ContractModel("XYZ"), "402901");
+ContractRequest contractRequest = ContractRequest.newRequest(new ContractModel("XYZX"), "402901");
 ContractResponse contractResponse = client.execute(contractRequest);
 ContractItem contract = contractResponse.getItem();
 // market order(use account parameter)
@@ -189,7 +189,7 @@ response = client.execute(request);
 System.out.println(JSONObject.toJSONString(response));
 
 // Options can use additional stop loss limit orders
-ContractItem optionContract = ContractItem.buildOptionContract("XYZ", "20211231", 175.0D, "CALL");
+ContractItem optionContract = ContractItem.buildOptionContract("XYZX", "20211231", 175.0D, "CALL");
 request = TradeOrderRequest.buildLimitOrder("402901", optionContract, ActionType.BUY, 1, 2.0d);
 // Add additional stop loss limit order, where the first price 1.7 is the trigger price, and the second price 1.69 is the limit price for the additional stop loss order (currently only supports prime accounts)
 TradeOrderRequest.addStopLossLimitOrder(request, 1.7D, 1.69D, TimeInForce.DAY);
@@ -201,11 +201,11 @@ System.out.println(JSONObject.toJSONString(response));
 
 ```java
 List<ContractLeg> contractLegs = new ArrayList<>();
-ContractLeg leg1 = new ContractLeg(SecType.OPT, "XYZ",
+ContractLeg leg1 = new ContractLeg(SecType.OPT, "XYZX",
     "170.0", "20231013", Right.CALL,
     ActionType.BUY, 1);
 contractLegs.add(leg1);
-ContractLeg leg2 = new ContractLeg(SecType.OPT, "XYZ",
+ContractLeg leg2 = new ContractLeg(SecType.OPT, "XYZX",
     "170.0", "20231013", Right.PUT,
     ActionType.BUY, 1);
 contractLegs.add(leg2);
