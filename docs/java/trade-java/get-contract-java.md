@@ -9,7 +9,7 @@ metadata:
 ---
 ## Contract Introduction
 
-A contract refers to the trading object or underlying asset (such as a stock or an option), which is uniformly formulated by the exchange. For example, when purchasing XYZ Holding's stock, it can be uniquely identified through the symbol "XYZ" and market information (`market=US`, US market). Through contract information, we can uniquely determine an underlying asset when placing orders or obtaining market data. Common contracts include stock contracts, option contracts, etc.
+A contract refers to the trading object or underlying asset (such as a stock or an option), which is uniformly formulated by the exchange. For example, when purchasing XYZ Holding's stock, it can be uniquely identified through the symbol "XYZX" and market information (`market=US`, US market). Through contract information, we can uniquely determine an underlying asset when placing orders or obtaining market data. Common contracts include stock contracts, option contracts, etc.
 
 Most contracts (such as stocks, CFDs, or indices) can be uniquely determined by the following **four basic** attributes:
 
@@ -26,7 +26,7 @@ The following are several common types of contracts and their constituent elemen
 
 ```java
 ContractItem contract = new ContractItem();
-contract.setSymbol("XYZ");
+contract.setSymbol("XYZX");
 contract.setSecType("STK");
 contract.setCurrency("USD"); //Optional, defaults to USD when placing orders
 contract.setMarket("US"); //Optional, Defaults to US when placing orders
@@ -40,7 +40,7 @@ TradeUP API's option contracts support **two** methods:
 
 * The other is the standard OCC option contract format with a fixed length of 21 characters, containing four parts:
 
-  * The code of the related stock or ETF, such as "XYZ", fixed at six characters, with insufficient digits filled with spaces
+  * The code of the related stock or ETF, such as "XYZX", fixed at six characters, with insufficient digits filled with spaces
   * Option expiration date, 6 digits, format: yymmdd
   * Option type, value is P or C, representing put or call
   * Option strike price, value is price x 1000, fixed at 8 digits, with insufficient leading digits filled with 0
@@ -79,7 +79,7 @@ Note that prime accounts return different numbers of `ContractItem` field values
 | Parameter  | Type   | Required | Description                                             |
 | ---------- | ------ | -------- | ------------------------------------------------------- |
 | account    | string | Yes      | User authorized account, e.g.: 572386                   |
-| symbol     | string | Yes      | Stock code, e.g.: XYZ                                   |
+| symbol     | string | Yes      | Stock code, e.g.: XYZX                                  |
 | sec_type   | string | Yes      | STK/OPT                                                 |
 | currency   | string | No       | USD                                                     |
 | expiry     | string | No       | Expiration date, required for options, format: yyyyMMdd |
@@ -316,8 +316,8 @@ The data item fields are as follows:
 
       <td>
         `[{"begin":"0","end":"1",
-                                                                                                                                                                        "tickSize":1.0E-4,"type":"CLOSED"},{"begin":"1","end":"Infinity",
-                                                                                                                                                                        "tickSize":0.01,"type":"OPEN"}]`
+                                                                                                                                                                                "tickSize":1.0E-4,"type":"CLOSED"},{"begin":"1","end":"Infinity",
+                                                                                                                                                                                "tickSize":0.01,"type":"OPEN"}]`
       </td>
 
       <td>
@@ -532,12 +532,12 @@ The data item fields are as follows:
 TigerHttpClient client = TigerHttpClient.getInstance().clientConfig(ClientConfig.DEFAULT_CONFIG);
 
 // Get stock contract
-ContractRequest contractRequest = ContractRequest.newRequest(new ContractModel("XYZ"));
+ContractRequest contractRequest = ContractRequest.newRequest(new ContractModel("XYZX"));
 ContractResponse contractResponse = client.execute(contractRequest);
 System.out.println("return stock contract:" + JSONObject.toJSONString(contractResponse));
 
 // Get option contract
-ContractModel model = new ContractModel("XYZ", SecType.OPT.name(),Currency.USD.name(), "20211126", 150D, Right.CALL.name());
+ContractModel model = new ContractModel("XYZX", SecType.OPT.name(),Currency.USD.name(), "20211126", 150D, Right.CALL.name());
 contractRequest = ContractRequest.newRequest(model);
 contractResponse = client.execute(contractRequest);
 System.out.println("return option contract:" + JSONObject.toJSONString(contractResponse));
@@ -554,8 +554,8 @@ System.out.println("return option contract:" + JSONObject.toJSONString(contractR
         "closeOnly":false,
         "currency":"USD",
         "etf":false,
-        "identifier":"XYZ",
-        "localSymbol":"XYZ",
+        "identifier":"XYZX",
+        "localSymbol":"XYZX",
         "longInitialMargin":0.3,
         "longMaintenanceMargin":0.25,
         "marginable":true,
@@ -649,7 +649,7 @@ Data item fields:
       </td>
 
       <td>
-        XYZ
+        XYZX
       </td>
 
       <td>
@@ -663,7 +663,7 @@ Data item fields:
       </td>
 
       <td>
-        XYZ
+        XYZX
       </td>
 
       <td>
@@ -832,8 +832,8 @@ Data item fields:
 
       <td>
         `[{"begin":"0","end":"1",
-                                                                                                                                                                "tickSize":1.0E-4,"type":"CLOSED"},{"begin":"1","end":"Infinity",
-                                                                                                                                                                "tickSize":0.01,"type":"OPEN"}]`
+                                                                                                                                                                        "tickSize":1.0E-4,"type":"CLOSED"},{"begin":"1","end":"Infinity",
+                                                                                                                                                                        "tickSize":0.01,"type":"OPEN"}]`
       </td>
 
       <td>
@@ -1029,7 +1029,7 @@ Data item fields:
 
 ```java
 List<String> symbols = new ArrayList<>();
-symbols.add("XYZ");
+symbols.add("XYZX");
 symbols.add("YZX");
 ContractsModel models = new ContractsModel(symbols, SecType.STK.name());
 ContractsRequest contractsRequest = ContractsRequest.newRequest(models, "13810712");
@@ -1158,7 +1158,7 @@ if (response.isSuccess()) {
 			"expiry": "20211223",
 			"market": "US",
 			"multiplier": 100.0,
-			"name": "XYZ  211223P00180000",
+			"name": "XYZX  211223P00180000",
 			"right": "CALL",
 			"secType": "OPT",
 			"strike": "180.0",
