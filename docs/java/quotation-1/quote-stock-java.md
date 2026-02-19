@@ -300,7 +300,7 @@ if (response.isSuccess()) {
   "code": 0,
   "message": "success",
   "timestamp": 1525938835697,
-  "data": [{"name":"XYZ Corp","symbol":"XYZ"},{"name":"YZX Holdings","symbol":"YZX"}]
+  "data": [{"name":"XYZ Corp","symbol":"XYZX"},{"name":"YZX Holdings","symbol":"YZX"}]
 }
 ```
 
@@ -390,7 +390,7 @@ if (response.isSuccess()) {
         {
             "askPrice":174.8,
             "latestPrice":175.08,
-            "symbol":"XYZ",
+            "symbol":"XYZX",
             "bidSize":200,
             "bidPrice":174.71,
             "volume":116803357,
@@ -1656,7 +1656,7 @@ TigerHttpClient client = TigerHttpClient.getInstance().clientConfig(
       ClientConfig.DEFAULT_CONFIG);
 
 QuoteCapitalDistributionRequest request = QuoteCapitalDistributionRequest.newRequest(
-    "XYZ", Market.US);
+    "XYZX", Market.US);
 QuoteCapitalDistributionResponse response = client.execute(request);
 if (response.isSuccess()) {
   System.out.println(JSONObject.toJSON(response.getCapitalDistributionItem()));
@@ -1671,7 +1671,7 @@ if (response.isSuccess()) {
 {
   "inBig": 721190520,
   "netInflow": 481406280,
-  "symbol": "XYZ",
+  "symbol": "XYZX",
   "outBig": 464624440,
   "outAll": 3639820460,
   "inAll": 4121226740,
