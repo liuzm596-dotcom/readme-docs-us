@@ -157,12 +157,12 @@ Order object. Order queries will return this object, and placing/modifying order
 
 `tigeropen.trade.domain.order.Charge` Object Properties
 
-| Property      | Type                                      | Description                                           |
-| ------------- | ----------------------------------------- | ----------------------------------------------------- |
-| category      | str                                       | Fee category (TIGER/THIRD_PARTY)                      |
-| category_desc | str                                       | Fee category description: Tiger Charge; Third Parties |
-| total         | float                                     | Total fees for current category                       |
-| details       | tigeropen.trade.domain.order.ChargeDetail | Fee details                                           |
+| Property      | Type                                      | Description                                                 |
+| ------------- | ----------------------------------------- | ----------------------------------------------------------- |
+| category      | str                                       | Fee category (TIGER/THIRD_PARTY)                            |
+| category_desc | str                                       | Fee category description: TradeUP Charges; Third Party Fees |
+| total         | float                                     | Total fees for current category                             |
+| details       | tigeropen.trade.domain.order.ChargeDetail | Fee details                                                 |
 
 `tigeropen.trade.domain.order.ChargeDetail` Object Properties
 
