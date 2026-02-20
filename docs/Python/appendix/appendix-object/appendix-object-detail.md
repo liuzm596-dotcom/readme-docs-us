@@ -233,7 +233,8 @@ Assets are divided by stock trading instruments, with each part being a Segment.
       <td>
         Overnight margin.   
         The margin required when checking accounts starting 15 minutes before market close. To meet regulatory margin requirements, the initial margin and maintenance margin requirements will increase to a minimum of 50% during the 15 minutes before market close. TradeUP's overnight margin ratios are all above 50%. If the account's equity with loan is below overnight margin, the account risks forced liquidation during the 15 minutes before market close.
-        Algorithm: ∑(Individual stock overnight maintenance margin). Individual stock maintenance margin rates can be queried by users at "Stock Details Page - Quote Area - Click Margin Trading Symbol". Example: Tiger's account total assets are $100,000, Apple's opening margin ratio is 40%, intraday maintenance margin is 20%, intraday full position buying Apple totaling $250,000, during the 15 minutes before market close (overnight period) maintenance margin ratio will be raised to 50%, at this time the user's overnight margin is: $250,000 × 50% = $125,000, the user's equity with loan is $100,000, which is less than $125,000, the user will be liquidated for some stocks.
+        Algorithm: ∑(Individual stock overnight maintenance margin). Individual stock maintenance margin rates can be queried by users at "Stock Details Page - Quote Area - Click Margin Trading Symbol".   
+        Example: Tiger's account total assets are $100,000, Apple's opening margin ratio is 40%, intraday maintenance margin is 20%, intraday full position buying Apple totaling $250,000, during the 15 minutes before market close (overnight period) maintenance margin ratio will be raised to 50%, at this time the user's overnight margin is: $250,000 × 50% = $125,000, the user's equity with loan is $100,000, which is less than $125,000, the user will be liquidated for some stocks.
       </td>
     </tr>
 
@@ -263,7 +264,8 @@ Assets are divided by stock trading instruments, with each part being a Segment.
       </td>
 
       <td>
-        Realized profit and loss is the sum of realized profit and loss of individual stocks and derivatives that have been reduced during the current holding cycle. Realized profit and loss = Σ[(Selling price - Buying price) × Number of shares sold - Commission
+        Realized profit and loss is the sum of realized profit and loss of individual stocks and derivatives that have been reduced during the current holding cycle.   
+        Realized profit and loss = Σ[(Selling price - Buying price) × Number of shares sold - Commission
       </td>
     </tr>
 
@@ -277,7 +279,14 @@ Assets are divided by stock trading instruments, with each part being a Segment.
       </td>
 
       <td>
-        Current excess liquidity. Current excess liquidity is an indicator measuring the current account's potential liquidation risk. The lower the current excess liquidity, the higher the account's liquidation risk. When it is less than 0, some positions will be forcibly liquidated. The specific algorithm is: Current excess liquidity = Equity with loan - Account maintenance margin. To meet regulatory margin requirements, we will increase initial margin and maintenance margin requirements to a minimum of 50% during the 15 minutes before market close. Example: (1) Customer total assets $10,000, bought Apple $12,000 (assuming Apple's opening and maintenance margin ratio is 50%). Current excess liquidity = Total assets 10,000 - Account maintenance margin 6,000 = 4,000. (2) As the stock falls, assume the stock market value drops to 8,000, at this time current excess liquidity = Total assets (-2,000 + 8,000) - Account maintenance margin 4,000 = 2,000. (3) At this time the user bought another $1,000 US stock options, then the account's current excess liquidity remains 2,000 - 1,000 = 1,000. If your account is forcibly liquidated, it will be executed at market price during forced liquidation, and the liquidated stock targets are decided by the broker. Please pay attention to risk control values and leverage indicators.
+        Current excess liquidity.   
+        Current excess liquidity is an indicator measuring the current account's potential liquidation risk. The lower the current excess liquidity, the higher the account's liquidation risk. When it is less than 0, some positions will be forcibly liquidated. The specific algorithm is: Current excess liquidity = Equity with loan - Account maintenance margin. To meet regulatory margin requirements, we will increase initial margin and maintenance margin requirements to a minimum of 50% during the 15 minutes before market close.   
+
+        Example:     
+
+        (1) Customer total assets $10,000, bought Apple $12,000 (assuming Apple's opening and maintenance margin ratio is 50%). Current excess liquidity = Total assets 10,000 - Account maintenance margin 6,000 = 4,000.   
+        (2) As the stock falls, assume the stock market value drops to 8,000, at this time current excess liquidity = Total assets (-2,000 + 8,000) - Account maintenance margin 4,000 = 2,000.   
+        (3) At this time the user bought another $1,000 US stock options, then the account's current excess liquidity remains 2,000 - 1,000 = 1,000. If your account is forcibly liquidated, it will be executed at market price during forced liquidation, and the liquidated stock targets are decided by the broker. Please pay attention to risk control values and leverage indicators.
       </td>
     </tr>
 
