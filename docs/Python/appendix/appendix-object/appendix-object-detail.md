@@ -35,29 +35,321 @@ Assets are divided by stock trading instruments, with each part being a Segment.
 
 **Object Properties**
 
-| Property Name                 | Type  | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| :---------------------------- | :---- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| currency                      | str   | Currency, such as USD                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
-| capability                    | str   | Account type, margin account: RegTMargin, cash account: Cash. Margin accounts support margin trading, unlimited T+0 trading times, maximum buying power of up to 4x intraday and 2x overnight.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| category                      | str   | Trading instrument category S: (Securities stocks)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| cash_balance                  | float | Cash amount. The cash amount is the sum of current cash balances in all currencies. If your current account has generated financing or borrowing, please note that interest is generally calculated daily and settled monthly, specifically calculated based on financing days. Accumulated daily, unified deduction around the 5th of the following month, so before deducting interest, the cash balance users see has not deducted interest. If the cash balance is zero before deducting interest, there may be a debt after deduction, i.e., the cash balance becomes negative.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| cash_available_for_trade      | float | Available funds. Available funds are used to check whether **opening positions** or IPO subscriptions are possible. Opening positions refers to trading behaviors such as buying stocks long, selling stocks short through margin lending, etc. Note that available funds do not equal available cash. It is a value calculated using total assets, option position market value, frozen funds, and initial margin. When available funds are greater than 0, it means the account can open positions. Available funds × 4 is the account's maximum available buying power. Algorithm: Available funds = Total assets - US stock option market value - Current total position initial margin - Frozen funds. The initial margin algorithm is ∑(Individual stock position market value × Current stock opening margin ratio). Example: Tiger's current account total assets are $10,000, holding $1,000 US stock options, holding Apple with total market value of $2,000, Apple's initial margin ratio is currently 45%, no frozen funds, Tiger's available funds = 10,000 - 1,000 - 2,000 × 45% = $8,100                                                                                                                                                                                                                                                                                                         |
-| cash_available_for_withdrawal | float | Cash amount that can be withdrawn from the current account                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| buying_power                  | float | Maximum buying power. Maximum buying power is the account's maximum available purchase amount. The maximum buying power value can be used to estimate how much stock the account can buy at most, but since each stock has different maximum leverage multiples, the actual buying power available when purchasing individual stocks must be calculated based on the specific stock's margin ratio. Algorithm: Maximum buying power = 4 × Available funds. Example: Tiger's available funds are $100,000, then Tiger's maximum buying power is $400,000. If Apple's current stock price is $250 per share and Apple's initial margin ratio is 30%, Tiger can buy at most $100,000/30% = $333,400 of Apple. If Apple's initial margin ratio is 25%, Tiger can buy at most $100,000/25% = $400,000 of Apple. Margin accounts have at most four times the buying power of funds (funds not used as margin) intraday and at most two times buying power overnight                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| gross_position_value          | float | Total securities value, which is the sum of the total market value of securities held in the account, i.e., the total market value of all positions. Algorithm: Sum of all position market values; Note: All position market values are calculated in the main currency; Example 1: If Tiger simultaneously holds Apple worth $3,000 (i.e., long) and Google worth -$1,000 (i.e., short), Tiger's total securities value = $3,000 Apple + (-$1,000 Google) = $2,000; Example 2: Tiger holds Apple worth $10,000 and Apple long options worth $5,000, Tiger's total securities value = 10,000 + 5,000 = $15,000                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| equity_with_loan              | float | Total equity with loan value, i.e., ELV. ELV is a data indicator used to calculate opening and closing positions; Algorithm: Cash account = Cash balance, Margin account = Cash balance + Total securities market value - US stock option market value; ELV = Total assets - US stock options                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| net_liquidation               | float | Total assets (net liquidation value). Total assets is the sum of our account's net liquidation cash balance and total securities market value, usually used to indicate how many assets are currently in the account. Algorithm: Total assets = Total securities market value + Cash balance + Accrued dividends - Accrued interest; Example: Tiger's account has $1,000 cash, holds Apple positions worth $1,000 (i.e., long Apple), no pending dividends and financing interest and undeducted interest, then Tiger's total assets = Cash 1,000 + Position value 1,000 = $2,000. If Tiger's account has $1,000 cash and shorts Apple worth $1,000, at this time the total securities market value is -$1,000, cash is $2,000, user's total assets = Cash 2,000 + (Position market value -1,000), total account assets amount to $1,000.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| init_margin                   | float | Initial margin. The sum of initial margin requirements for all current position contracts. When first executing trades, opening positions is only allowed when equity with loan is greater than initial margin. To meet regulatory margin requirements, we will increase initial margin and maintenance margin requirements to a minimum of 50% during the 15 minutes before market close.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| maintain_margin               | float | Maintenance margin. The sum of maintenance margin requirements for all current position contracts. When holding positions, forced liquidation will be triggered when equity with loan is less than maintenance margin. To meet regulatory margin requirements, we will increase initial margin and maintenance margin requirements to a minimum of 50% during the 15 minutes before market close.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
-| overnight_margin              | float | Overnight margin. Overnight margin is the margin required when checking accounts starting 15 minutes before market close. To meet regulatory margin requirements, we will increase initial margin and maintenance margin requirements to a minimum of 50% during the 15 minutes before market close. Tiger International's overnight margin ratios are all above 50%. If the account's equity with loan is below overnight margin, the account risks forced liquidation during the 15 minutes before market close. Algorithm: ∑(Individual stock overnight maintenance margin). Individual stock maintenance margin rates can be queried by users at "Stock Details Page - Quote Area - Click Margin Trading Symbol". Example: Tiger's account total assets are $100,000, Apple's opening margin ratio is 40%, intraday maintenance margin is 20%, intraday full position buying Apple totaling $250,000, during the 15 minutes before market close (overnight period) maintenance margin ratio will be raised to 50%, at this time the user's overnight margin is: $250,000 × 50% = $125,000, the user's equity with loan is $100,000, which is less than $125,000, the user will be liquidated for some stocks.                                                                                                                                                                                                |
-| unrealized_pl                 | float | Position profit and loss. Definition: Unrealized profit and loss amount of held individual stocks and derivatives; Algorithm: Current price × Number of shares - Position cost                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| realized_pl                   | float | Realized profit and loss is the sum of realized profit and loss of individual stocks and derivatives that have been reduced during the current holding cycle. Realized profit and loss = Σ[(Selling price - Buying price) × Number of shares sold - Commission                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| excess_liquidation            | float | Current excess liquidity. Current excess liquidity is an indicator measuring the current account's potential liquidation risk. The lower the current excess liquidity, the higher the account's liquidation risk. When it is less than 0, some positions will be forcibly liquidated. The specific algorithm is: Current excess liquidity = Equity with loan - Account maintenance margin. To meet regulatory margin requirements, we will increase initial margin and maintenance margin requirements to a minimum of 50% during the 15 minutes before market close. Example: (1) Customer total assets $10,000, bought Apple $12,000 (assuming Apple's opening and maintenance margin ratio is 50%). Current excess liquidity = Total assets 10,000 - Account maintenance margin 6,000 = 4,000. (2) As the stock falls, assume the stock market value drops to 8,000, at this time current excess liquidity = Total assets (-2,000 + 8,000) - Account maintenance margin 4,000 = 2,000. (3) At this time the user bought another $1,000 US stock options, then the account's current excess liquidity remains 2,000 - 1,000 = 1,000. If your account is forcibly liquidated, it will be executed at market price during forced liquidation, and the liquidated stock targets are decided by the broker. Please pay attention to risk control values and leverage indicators.                                   |
-| overnight_liquidation         | float | Overnight excess liquidity. Overnight excess liquidity refers to the value calculated by Equity with loan - Overnight margin. To meet regulatory margin requirements, we will increase initial margin and maintenance margin requirements to a minimum of 50% during the 15 minutes before market close. If the account's overnight excess liquidity is below 0, there is a risk of forced liquidation of some positions starting 15 minutes before market close. If your account is forcibly liquidated, it will be executed at market price during forced liquidation, and the liquidated stock targets are decided by the broker. Please pay attention to risk control values and leverage indicators.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| leverage                      | float | Leverage. Leverage is an important indicator measuring account risk level, which can help users quickly understand account financing ratio and risk level; Algorithm: Leverage = Sum of absolute values of securities market values / Total assets; Note 1: Margin accounts have maximum leverage of 4x intraday and 2x overnight; Note 2: Tiger considers historical volatility, liquidity and risk factors, and not every stock can be bought with 4x leverage. Generally, long margin ratios range from 25%-100%. Stocks with margin ratio equal to 25% can be understood as 4x leverage buying, stocks with margin ratio equal to 100% can be understood as 0x leverage buying, i.e., buying entirely with cash. Note that short selling margin may exceed 100%. Note 3: Individual stock margin ratios can be queried by users at "Stock Details Page - Quote Area - Click Margin Trading Symbol"; Example: Tiger's account total assets $100,000, wants to buy Apple, Apple's current individual stock long initial margin ratio is 50% (1/50% = 2x leverage), Tiger can buy at most $200,000 market value of Apple stock; Tiger wants to short Google, Google's short selling margin ratio is 200%, Tiger can short at most 10/200% = $50,000 of Google stock; Tiger wants to buy Microsoft, Microsoft's initial margin is 100% (1/100% = 1x leverage), Tiger can buy at most $100,000 of Microsoft stock |
-| currency_assets               | dict  | Account asset information classified by trading currency, is a dict with currency as key, value is CurrencyAsset object                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| uncollected                   | float | Funds in transit                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| locked_funds                  | float | Locked funds                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+<Table align={["left","left","left"]}>
+  <thead>
+    <tr>
+      <th>
+        Property Name
+      </th>
+
+      <th>
+        Type
+      </th>
+
+      <th>
+        Description
+      </th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr>
+      <td>
+        currency
+      </td>
+
+      <td>
+        str
+      </td>
+
+      <td>
+        Currency, such as USD
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        capability
+      </td>
+
+      <td>
+        str
+      </td>
+
+      <td>
+        Account type, margin account: RegTMargin, cash account: Cash. Margin accounts support margin trading, unlimited T+0 trading times, maximum buying power of up to 4x intraday and 2x overnight.
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        category
+      </td>
+
+      <td>
+        str
+      </td>
+
+      <td>
+        Trading instrument category S: (Securities stocks)
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        cash_balance
+      </td>
+
+      <td>
+        float
+      </td>
+
+      <td>
+        Cash amount. The cash amount is the sum of current cash balances in all currencies. If your current account has generated financing or borrowing, please note that interest is generally calculated daily and settled monthly, specifically calculated based on financing days. Accumulated daily, unified deduction around the 5th of the following month, so before deducting interest, the cash balance users see has not deducted interest. If the cash balance is zero before deducting interest, there may be a debt after deduction, i.e., the cash balance becomes negative.
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        cash_available_for_trade
+      </td>
+
+      <td>
+        float
+      </td>
+
+      <td>
+        Available funds. Available funds are used to check whether **opening positions** or IPO subscriptions are possible. Opening positions refers to trading behaviors such as buying stocks long, selling stocks short through margin lending, etc. Note that available funds do not equal available cash. It is a value calculated using total assets, option position market value, frozen funds, and initial margin. When available funds are greater than 0, it means the account can open positions. Available funds × 4 is the account's maximum available buying power. Algorithm: Available funds = Total assets - US stock option market value - Current total position initial margin - Frozen funds. The initial margin algorithm is ∑(Individual stock position market value × Current stock opening margin ratio). Example: Tiger's current account total assets are $10,000, holding $1,000 US stock options, holding Apple with total market value of $2,000, Apple's initial margin ratio is currently 45%, no frozen funds, Tiger's available funds = 10,000 - 1,000 - 2,000 × 45% = $8,100
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        cash_available_for_withdrawal
+      </td>
+
+      <td>
+        float
+      </td>
+
+      <td>
+        Cash amount that can be withdrawn from the current account
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        buying_power
+      </td>
+
+      <td>
+        float
+      </td>
+
+      <td>
+        Maximum buying power. Maximum buying power is the account's maximum available purchase amount. The maximum buying power value can be used to estimate how much stock the account can buy at most, but since each stock has different maximum leverage multiples, the actual buying power available when purchasing individual stocks must be calculated based on the specific stock's margin ratio. Algorithm: Maximum buying power = 4 × Available funds. Example: Tiger's available funds are $100,000, then Tiger's maximum buying power is $400,000. If Apple's current stock price is $250 per share and Apple's initial margin ratio is 30%, Tiger can buy at most $100,000/30% = $333,400 of Apple. If Apple's initial margin ratio is 25%, Tiger can buy at most $100,000/25% = $400,000 of Apple. Margin accounts have at most four times the buying power of funds (funds not used as margin) intraday and at most two times buying power overnight
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        gross_position_value
+      </td>
+
+      <td>
+        float
+      </td>
+
+      <td>
+        Total securities value, which is the sum of the total market value of securities held in the account, i.e., the total market value of all positions. Algorithm: Sum of all position market values; Note: All position market values are calculated in the main currency; Example 1: If Tiger simultaneously holds Apple worth $3,000 (i.e., long) and Google worth -$1,000 (i.e., short), Tiger's total securities value = $3,000 Apple + (-$1,000 Google) = $2,000; Example 2: Tiger holds Apple worth $10,000 and Apple long options worth $5,000, Tiger's total securities value = 10,000 + 5,000 = $15,000
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        equity_with_loan
+      </td>
+
+      <td>
+        float
+      </td>
+
+      <td>
+        Total equity with loan value, i.e., ELV. ELV is a data indicator used to calculate opening and closing positions; Algorithm: Cash account = Cash balance, Margin account = Cash balance + Total securities market value - US stock option market value; ELV = Total assets - US stock options
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        net_liquidation
+      </td>
+
+      <td>
+        float
+      </td>
+
+      <td>
+        Total assets (net liquidation value). Total assets is the sum of our account's net liquidation cash balance and total securities market value, usually used to indicate how many assets are currently in the account. Algorithm: Total assets = Total securities market value + Cash balance + Accrued dividends - Accrued interest; Example: Tiger's account has $1,000 cash, holds Apple positions worth $1,000 (i.e., long Apple), no pending dividends and financing interest and undeducted interest, then Tiger's total assets = Cash 1,000 + Position value 1,000 = $2,000. If Tiger's account has $1,000 cash and shorts Apple worth $1,000, at this time the total securities market value is -$1,000, cash is $2,000, user's total assets = Cash 2,000 + (Position market value -1,000), total account assets amount to $1,000.
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        init_margin
+      </td>
+
+      <td>
+        float
+      </td>
+
+      <td>
+        Initial margin. The sum of initial margin requirements for all current position contracts. When first executing trades, opening positions is only allowed when equity with loan is greater than initial margin. To meet regulatory margin requirements, we will increase initial margin and maintenance margin requirements to a minimum of 50% during the 15 minutes before market close.
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        maintain_margin
+      </td>
+
+      <td>
+        float
+      </td>
+
+      <td>
+        Maintenance margin. The sum of maintenance margin requirements for all current position contracts. When holding positions, forced liquidation will be triggered when equity with loan is less than maintenance margin. To meet regulatory margin requirements, we will increase initial margin and maintenance margin requirements to a minimum of 50% during the 15 minutes before market close.
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        overnight_margin
+      </td>
+
+      <td>
+        float
+      </td>
+
+      <td>
+        Overnight margin.   
+        The margin required when checking accounts starting 15 minutes before market close. To meet regulatory margin requirements, the initial margin and maintenance margin requirements will increase to a minimum of 50% during the 15 minutes before market close. TradeUP's overnight margin ratios are all above 50%. If the account's equity with loan is below overnight margin, the account risks forced liquidation during the 15 minutes before market close.
+        Algorithm: ∑(Individual stock overnight maintenance margin). Individual stock maintenance margin rates can be queried by users at "Stock Details Page - Quote Area - Click Margin Trading Symbol". Example: Tiger's account total assets are $100,000, Apple's opening margin ratio is 40%, intraday maintenance margin is 20%, intraday full position buying Apple totaling $250,000, during the 15 minutes before market close (overnight period) maintenance margin ratio will be raised to 50%, at this time the user's overnight margin is: $250,000 × 50% = $125,000, the user's equity with loan is $100,000, which is less than $125,000, the user will be liquidated for some stocks.
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        unrealized_pl
+      </td>
+
+      <td>
+        float
+      </td>
+
+      <td>
+        Position profit and loss. Definition: Unrealized profit and loss amount of held individual stocks and derivatives; Algorithm: Current price × Number of shares - Position cost
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        realized_pl
+      </td>
+
+      <td>
+        float
+      </td>
+
+      <td>
+        Realized profit and loss is the sum of realized profit and loss of individual stocks and derivatives that have been reduced during the current holding cycle. Realized profit and loss = Σ[(Selling price - Buying price) × Number of shares sold - Commission
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        excess_liquidation
+      </td>
+
+      <td>
+        float
+      </td>
+
+      <td>
+        Current excess liquidity. Current excess liquidity is an indicator measuring the current account's potential liquidation risk. The lower the current excess liquidity, the higher the account's liquidation risk. When it is less than 0, some positions will be forcibly liquidated. The specific algorithm is: Current excess liquidity = Equity with loan - Account maintenance margin. To meet regulatory margin requirements, we will increase initial margin and maintenance margin requirements to a minimum of 50% during the 15 minutes before market close. Example: (1) Customer total assets $10,000, bought Apple $12,000 (assuming Apple's opening and maintenance margin ratio is 50%). Current excess liquidity = Total assets 10,000 - Account maintenance margin 6,000 = 4,000. (2) As the stock falls, assume the stock market value drops to 8,000, at this time current excess liquidity = Total assets (-2,000 + 8,000) - Account maintenance margin 4,000 = 2,000. (3) At this time the user bought another $1,000 US stock options, then the account's current excess liquidity remains 2,000 - 1,000 = 1,000. If your account is forcibly liquidated, it will be executed at market price during forced liquidation, and the liquidated stock targets are decided by the broker. Please pay attention to risk control values and leverage indicators.
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        overnight_liquidation
+      </td>
+
+      <td>
+        float
+      </td>
+
+      <td>
+        Overnight excess liquidity. Overnight excess liquidity refers to the value calculated by Equity with loan - Overnight margin. To meet regulatory margin requirements, we will increase initial margin and maintenance margin requirements to a minimum of 50% during the 15 minutes before market close. If the account's overnight excess liquidity is below 0, there is a risk of forced liquidation of some positions starting 15 minutes before market close. If your account is forcibly liquidated, it will be executed at market price during forced liquidation, and the liquidated stock targets are decided by the broker. Please pay attention to risk control values and leverage indicators.
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        leverage
+      </td>
+
+      <td>
+        float
+      </td>
+
+      <td>
+        Leverage. Leverage is an important indicator measuring account risk level, which can help users quickly understand account financing ratio and risk level; Algorithm: Leverage = Sum of absolute values of securities market values / Total assets; Note 1: Margin accounts have maximum leverage of 4x intraday and 2x overnight; Note 2: Tiger considers historical volatility, liquidity and risk factors, and not every stock can be bought with 4x leverage. Generally, long margin ratios range from 25%-100%. Stocks with margin ratio equal to 25% can be understood as 4x leverage buying, stocks with margin ratio equal to 100% can be understood as 0x leverage buying, i.e., buying entirely with cash. Note that short selling margin may exceed 100%. Note 3: Individual stock margin ratios can be queried by users at "Stock Details Page - Quote Area - Click Margin Trading Symbol"; Example: Tiger's account total assets $100,000, wants to buy Apple, Apple's current individual stock long initial margin ratio is 50% (1/50% = 2x leverage), Tiger can buy at most $200,000 market value of Apple stock; Tiger wants to short Google, Google's short selling margin ratio is 200%, Tiger can short at most 10/200% = $50,000 of Google stock; Tiger wants to buy Microsoft, Microsoft's initial margin is 100% (1/100% = 1x leverage), Tiger can buy at most $100,000 of Microsoft stock
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        currency_assets
+      </td>
+
+      <td>
+        dict
+      </td>
+
+      <td>
+        Account asset information classified by trading currency, is a dict with currency as key, value is CurrencyAsset object
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        uncollected
+      </td>
+
+      <td>
+        float
+      </td>
+
+      <td>
+        Funds in transit
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        locked_funds
+      </td>
+
+      <td>
+        float
+      </td>
+
+      <td>
+        Locked funds
+      </td>
+    </tr>
+  </tbody>
+</Table>
 
 <br />
 
@@ -388,7 +680,7 @@ A contract refers to the trading object or underlying asset (such as a stock or 
 Common contracts include stock contracts, option contracts, etc. Most contracts include the following elements:
 
 * Symbol - Generally, US and UK contract codes are alphabetic, e.g., XYZX.
-* Security Type - Common contract types include: STK (stock), OPT (option), CASH, e.g., Tiger Brokers stock contract type is STK.
+* Security Type - Common contract types include: STK (stock), OPT (option), CASH, e.g., stock contract type is STK.
 * Currency - Common currencies include USD (US Dollar)
 * Exchange - STK type contracts generally don't use the exchange field as orders are automatically routed.
 
