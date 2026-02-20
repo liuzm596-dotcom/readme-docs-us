@@ -203,12 +203,12 @@ Order data items properties:
 
 **`Charge` Description:**
 
-| Name         | Example      | Description                            |
-| ------------ | ------------ | -------------------------------------- |
-| category     | TIGER        | Fee category: TIGER/THIRD_PARTY        |
-| categoryDesc | Tiger Charge | Fee category description               |
-| total        | 18           | Total fee for current category         |
-| details      |              | Fee details. See `ChargeDetails` below |
+| Name         | Example     | Description                            |
+| ------------ | ----------- | -------------------------------------- |
+| category     | TIGER       | Fee category: TradeUP/Third-Party Fees |
+| categoryDesc | TradeUP Fee | Fee category description               |
+| total        | 18          | Total fee for current category         |
+| details      |             | Fee details. See `ChargeDetails` below |
 
 **`ChargeDetails` Description:**
 
