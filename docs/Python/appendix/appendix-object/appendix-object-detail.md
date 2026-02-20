@@ -247,7 +247,9 @@ Assets are divided by stock trading instruments, with each part being a Segment.
       </td>
 
       <td>
-        Position profit and loss. Definition: Unrealized profit and loss amount of held individual stocks and derivatives; Algorithm: Current price × Number of shares - Position cost
+        Position profit and loss.   
+        The unrealized profit and loss amount of held individual stocks and derivatives.
+        Determined using Current price × Number of shares - Position cost
       </td>
     </tr>
 
