@@ -205,7 +205,7 @@ Order data items properties:
 
 | Name         | Example     | Description                            |
 | ------------ | ----------- | -------------------------------------- |
-| category     | TIGER       | Fee category: TradeUP/Third-Party Fees |
+| category     | TradeUP     | Fee category: TradeUP/Third-Party Fees |
 | categoryDesc | TradeUP Fee | Fee category description               |
 | total        | 18          | Total fee for current category         |
 | details      |             | Fee details. See `ChargeDetails` below |
