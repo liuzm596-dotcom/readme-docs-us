@@ -1,5 +1,5 @@
 ---
-title: Object
+title: Objects
 deprecated: false
 hidden: false
 link:
