@@ -177,7 +177,9 @@ Assets are divided by stock trading instruments, with each part being a Segment.
       </td>
 
       <td>
-        Total equity with loan value, i.e., ELV. ELV is a data indicator used to calculate opening and closing positions; Algorithm: Cash account = Cash balance, Margin account = Cash balance + Total securities market value - US stock option market value; ELV = Total assets - US stock options
+        Total equity with loan value (ELV). ELV is a data indicator used to calculate opening and closing positions  
+        Cash accounts: ELV = Cash balance  
+        Margin accounts: ELV = Cash balance + Total securities market value - US stock option market value (equivalently ELV = Total assets - US stock options)
       </td>
     </tr>
 
@@ -191,7 +193,8 @@ Assets are divided by stock trading instruments, with each part being a Segment.
       </td>
 
       <td>
-        Total assets (net liquidation value). Total assets is the sum of our account's net liquidation cash balance and total securities market value, usually used to indicate how many assets are currently in the account. Algorithm: Total assets = Total securities market value + Cash balance + Accrued dividends - Accrued interest; Example: Tiger's account has $1,000 cash, holds Apple positions worth $1,000 (i.e., long Apple), no pending dividends and financing interest and undeducted interest, then Tiger's total assets = Cash 1,000 + Position value 1,000 = $2,000. If Tiger's account has $1,000 cash and shorts Apple worth $1,000, at this time the total securities market value is -$1,000, cash is $2,000, user's total assets = Cash 2,000 + (Position market value -1,000), total account assets amount to $1,000.
+        Total asset value (NLV).
+        The sum of the account's net liquidation cash balance and total securities market value. 
       </td>
     </tr>
 
@@ -205,7 +208,8 @@ Assets are divided by stock trading instruments, with each part being a Segment.
       </td>
 
       <td>
-        Initial margin. The sum of initial margin requirements for all current position contracts. When first executing trades, opening positions is only allowed when equity with loan is greater than initial margin. To meet regulatory margin requirements, we will increase initial margin and maintenance margin requirements to a minimum of 50% during the 15 minutes before market close.
+        Initial margin.   
+        Sum of initial margin requirements for all current position contracts. When first executing trades, opening positions is only allowed when equity with loan is greater than initial margin. 
       </td>
     </tr>
 
@@ -219,7 +223,8 @@ Assets are divided by stock trading instruments, with each part being a Segment.
       </td>
 
       <td>
-        Maintenance margin. The sum of maintenance margin requirements for all current position contracts. When holding positions, forced liquidation will be triggered when equity with loan is less than maintenance margin. To meet regulatory margin requirements, we will increase initial margin and maintenance margin requirements to a minimum of 50% during the 15 minutes before market close.
+        Maintenance margin.   
+        The sum of maintenance margin requirements for all current positions. When holding positions, forced liquidation will be triggered when equity with loan is less than maintenance margin. 
       </td>
     </tr>
 
@@ -233,10 +238,8 @@ Assets are divided by stock trading instruments, with each part being a Segment.
       </td>
 
       <td>
-        Overnight margin.  
-        The margin required when checking accounts starting 15 minutes before market close. To meet regulatory margin requirements, the initial margin and maintenance margin requirements will increase to a minimum of 50% during the 15 minutes before market close. TradeUP's overnight margin ratios are all above 50%. If the account's equity with loan is below overnight margin, the account risks forced liquidation during the 15 minutes before market close.
-        Algorithm: ∑(Individual stock overnight maintenance margin).
-        Example: Tiger's account total assets are $100,000, Apple's opening margin ratio is 40%, intraday maintenance margin is 20%, intraday full position buying Apple totaling $250,000, during the 15 minutes before market close (overnight period) maintenance margin ratio will be raised to 50%, at this time the user's overnight margin is: $250,000 × 50% = $125,000, the user's equity with loan is $100,000, which is less than $125,000, the user will be liquidated for some stocks.
+        Overnight margin.
+        The minimum amount of money required in the account if you want to hold a margin trade after the market closes. 
       </td>
     </tr>
 
@@ -251,8 +254,7 @@ Assets are divided by stock trading instruments, with each part being a Segment.
 
       <td>
         Position profit and loss.  
-        The unrealized profit and loss amount of held individual stocks and derivatives.
-        Determined using Current price × Number of shares - Position cost
+        The unrealized profit and loss amount of held individual stocks and derivatives. 
       </td>
     </tr>
 
@@ -266,8 +268,8 @@ Assets are divided by stock trading instruments, with each part being a Segment.
       </td>
 
       <td>
-        Realized profit and loss is the sum of realized profit and loss of individual stocks and derivatives that have been reduced during the current holding cycle.  
-        Realized profit and loss = Σ[(Selling price - Buying price) × Number of shares sold - Commission
+        The total profit or loss you have locked in by closing positions.
+        It includes gains or losses from stocks and derivatives that you sold or closed during the current holding cycle.
       </td>
     </tr>
 
@@ -282,13 +284,7 @@ Assets are divided by stock trading instruments, with each part being a Segment.
 
       <td>
         Current excess liquidity.  
-        Current excess liquidity is an indicator measuring the current account's potential liquidation risk. The lower the current excess liquidity, the higher the account's liquidation risk. When it is less than 0, some positions will be forcibly liquidated. The specific algorithm is: Current excess liquidity = Equity with loan - Account maintenance margin. To meet regulatory margin requirements, we will increase initial margin and maintenance margin requirements to a minimum of 50% during the 15 minutes before market close.
-
-        Example:
-
-        (1) Customer total assets $10,000, bought Apple $12,000 (assuming Apple's opening and maintenance margin ratio is 50%). Current excess liquidity = Total assets 10,000 - Account maintenance margin 6,000 = 4,000.  
-        (2) As the stock falls, assume the stock market value drops to 8,000, at this time current excess liquidity = Total assets (-2,000 + 8,000) - Account maintenance margin 4,000 = 2,000.  
-        (3) At this time the user bought another $1,000 US stock options, then the account's current excess liquidity remains 2,000 - 1,000 = 1,000. If your account is forcibly liquidated, it will be executed at market price during forced liquidation, and the liquidated stock targets are decided by the broker. Please pay attention to risk control values and leverage indicators.
+        An indicator measuring the current account's potential liquidation risk. The lower the current excess liquidity, the higher the account's liquidation risk. When it falls lower than 0, some positions will be forcibly liquidated. 
       </td>
     </tr>
 
@@ -303,8 +299,7 @@ Assets are divided by stock trading instruments, with each part being a Segment.
 
       <td>
         Overnight excess liquidity.  
-        Overnight excess liquidity refers to the value calculated by Equity with loan - Overnight margin. To meet regulatory margin requirements, we will increase initial margin and maintenance margin requirements to a minimum of 50% during the 15 minutes before market close.  
-        If the account's overnight excess liquidity is below 0, there is a risk of forced liquidation of some positions starting 15 minutes before market close. If your account is forcibly liquidated, it will be executed at market price during forced liquidation, and the liquidated stock targets are decided by the broker. Please pay attention to risk control values and leverage indicators.
+        This value shows how much liquidity your account has after meeting overnight margin requirements. It helps indicate whether your positions are safe to hold after the market closes. 
       </td>
     </tr>
 
@@ -318,11 +313,7 @@ Assets are divided by stock trading instruments, with each part being a Segment.
       </td>
 
       <td>
-        Leverage.  
-        Leverage is an important indicator measuring account risk level, which can help users quickly understand account financing ratio and risk level; Algorithm: Leverage = Sum of absolute values of securities market values / Total assets;  
-        Note 1: Margin accounts have maximum leverage of 4x intraday and 2x overnight;  
-        Note 2: Tiger considers historical volatility, liquidity and risk factors, and not every stock can be bought with 4x leverage. Generally, long margin ratios range from 25%-100%. Stocks with margin ratio equal to 25% can be understood as 4x leverage buying, stocks with margin ratio equal to 100% can be understood as 0x leverage buying, i.e., buying entirely with cash. Note that short selling margin may exceed 100%.  
-        Note 3: Individual stock margin ratios can be queried by users at "Stock Details Page - Quote Area - Click Margin Trading Symbol"; Example: Tiger's account total assets $100,000, wants to buy Apple, Apple's current individual stock long initial margin ratio is 50% (1/50% = 2x leverage), Tiger can buy at most $200,000 market value of Apple stock; Tiger wants to short Google, Google's short selling margin ratio is 200%, Tiger can short at most 10/200% = $50,000 of Google stock; Tiger wants to buy Microsoft, Microsoft's initial margin is 100% (1/100% = 1x leverage), Tiger can buy at most $100,000 of Microsoft stock
+        Leverage shows how much buying power your account is using relative to your total assets.
       </td>
     </tr>
 
