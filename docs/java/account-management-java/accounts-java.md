@@ -1,5 +1,5 @@
 ---
-title: Query Account Information
+title: Query Account Information ✓
 deprecated: false
 hidden: false
 link:
