@@ -163,7 +163,7 @@ Assets are divided by stock trading instruments, with each part being a Segment.
       </td>
 
       <td>
-        Total securities value, which is the sum of the total market value of securities held in the account, i.e., the total market value of all positions. Algorithm: Sum of all position market values; Note: All position market values are calculated in the main currency; Example 1: If Tiger simultaneously holds Apple worth $3,000 (i.e., long) and Google worth -$1,000 (i.e., short), Tiger's total securities value = $3,000 Apple + (-$1,000 Google) = $2,000; Example 2: Tiger holds Apple worth $10,000 and Apple long options worth $5,000, Tiger's total securities value = 10,000 + 5,000 = $15,000
+        Total securities value. The sum of the total market value of securities held in the account.
       </td>
     </tr>
 
