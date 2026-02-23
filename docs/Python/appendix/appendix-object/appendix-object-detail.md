@@ -120,7 +120,7 @@ Assets are divided by stock trading instruments, with each part being a Segment.
 
       <td>
         Available funds.
-        Used to check whether opening positions or IPO subscriptions is possible. Calculated using total assets, option position market value, frozen funds, and initial margin. 
+        Used to check whether opening positions or IPO subscriptions are possible. Calculated using total assets, option position market value, frozen funds, and initial margin.
       </td>
     </tr>
 
@@ -148,7 +148,7 @@ Assets are divided by stock trading instruments, with each part being a Segment.
       </td>
 
       <td>
-        Maximum buying power.   
+        Maximum buying power.  
         Account's maximum available purchase amount. Margin accounts have at most four times the buying power of available funds (funds not used as margin) intraday.
       </td>
     </tr>
@@ -177,9 +177,7 @@ Assets are divided by stock trading instruments, with each part being a Segment.
       </td>
 
       <td>
-        Total equity with loan value (ELV). ELV is a data indicator used to calculate opening and closing positions  
-        Cash accounts: ELV = Cash balance  
-        Margin accounts: ELV = Cash balance + Total securities market value - US stock option market value (equivalently ELV = Total assets - US stock options)
+        Total equity with loan value, i.e., ELV. ELV is a data indicator used to calculate opening and closing positions. Algorithm: Cash account = Cash balance, Margin account = Cash balance + Total securities market value - US stock option market value; ELV = Total assets - US stock options
       </td>
     </tr>
 
@@ -193,8 +191,7 @@ Assets are divided by stock trading instruments, with each part being a Segment.
       </td>
 
       <td>
-        Total asset value (NLV).
-        The sum of the account's net liquidation cash balance and total securities market value. 
+        Total assets (net liquidation value). Total assets are the sum of the account's net liquidation cash balance and total securities market value, usually used to indicate how many assets are currently in the account. Algorithm: Total assets = Total securities market value + Cash balance + Accrued dividends - Accrued interest; Example: If an account has $1,000 cash, holds Apple positions worth $1,000 (i.e., long Apple), no pending dividends and financing interest, and undeducted interest, then the account's total assets = Cash 1,000 + Position value 1,000 = $2,000. If Tiger's account has $1,000 cash and shorts Apple worth $1,000, at this time, the total securities market value is -$1,000, cash is $2,000, user's total assets = Cash 2,000 + (Position market value -1,000), total account assets amount to $1,000.
       </td>
     </tr>
 
@@ -208,8 +205,7 @@ Assets are divided by stock trading instruments, with each part being a Segment.
       </td>
 
       <td>
-        Initial margin.   
-        Sum of initial margin requirements for all current position contracts. When first executing trades, opening positions is only allowed when equity with loan is greater than initial margin. 
+        Initial margin. The sum of initial margin requirements for all current position contracts. When first executing trades, opening positions is only allowed when equity with loan is greater than the initial margin. To meet regulatory margin requirements, we will increase initial margin and maintenance margin requirements to a minimum of 50% during the 15 minutes before market close.
       </td>
     </tr>
 
@@ -223,8 +219,7 @@ Assets are divided by stock trading instruments, with each part being a Segment.
       </td>
 
       <td>
-        Maintenance margin.   
-        The sum of maintenance margin requirements for all current positions. When holding positions, forced liquidation will be triggered when equity with loan is less than maintenance margin. 
+        Maintenance margin. The sum of maintenance margin requirements for all current position contracts. When holding positions, forced liquidation will be triggered when equity with a loan is less than the maintenance margin. To meet regulatory margin requirements, we will increase initial margin and maintenance margin requirements to a minimum of 50% during the 15 minutes before market close.
       </td>
     </tr>
 
@@ -238,8 +233,10 @@ Assets are divided by stock trading instruments, with each part being a Segment.
       </td>
 
       <td>
-        Overnight margin.
-        The minimum amount of money required in the account if you want to hold a margin trade after the market closes. 
+        Overnight margin.  
+        The margin required when checking accounts starts 15 minutes before market close. To meet regulatory margin requirements, the initial margin and maintenance margin requirements will increase to a minimum of 50% during the 15 minutes before market close. TradeUP's overnight margin ratios are all above 50%. If the account's equity with a loan is below the overnight margin, the account risks forced liquidation during the 15 minutes before market close.
+        Algorithm: ∑(Individual stock overnight maintenance margin).
+        Example: Tiger's account total assets are $100,000, Apple's opening margin ratio is 40%, intraday maintenance margin is 20%, intraday full position buying Apple totaling $250,000, during the 15 minutes before market close (overnight period) maintenance margin ratio will be raised to 50%, at this time the user's overnight margin is: $250,000 × 50% = $125,000, the user's equity with loan is $100,000, which is less than $125,000, the user will be liquidated for some stocks.
       </td>
     </tr>
 
@@ -254,7 +251,8 @@ Assets are divided by stock trading instruments, with each part being a Segment.
 
       <td>
         Position profit and loss.  
-        The unrealized profit and loss amount of held individual stocks and derivatives. 
+        The unrealized profit and loss amount of held individual stocks and derivatives.
+        Determined using Current price × Number of shares - Position cost
       </td>
     </tr>
 
@@ -268,8 +266,8 @@ Assets are divided by stock trading instruments, with each part being a Segment.
       </td>
 
       <td>
-        The total profit or loss you have locked in by closing positions.
-        It includes gains or losses from stocks and derivatives that you sold or closed during the current holding cycle.
+        Realized profit and loss is the sum of realized profit and loss of individual stocks and derivatives that have been reduced during the current holding cycle.  
+        Realized profit and loss = Σ[(Selling price - Buying price) × Number of shares sold - Commission]
       </td>
     </tr>
 
@@ -284,7 +282,13 @@ Assets are divided by stock trading instruments, with each part being a Segment.
 
       <td>
         Current excess liquidity.  
-        An indicator measuring the current account's potential liquidation risk. The lower the current excess liquidity, the higher the account's liquidation risk. When it falls lower than 0, some positions will be forcibly liquidated. 
+        Current excess liquidity is an indicator measuring the current account's potential liquidation risk. The lower the current excess liquidity, the higher the account's liquidation risk. When it is less than 0, some positions will be forcibly liquidated. The specific algorithm is: Current excess liquidity = Equity with loan - Account maintenance margin. To meet regulatory margin requirements, we will increase initial margin and maintenance margin requirements to a minimum of 50% during the 15 minutes before market close.
+
+        Example:
+
+        (1) Customer total assets $10,000, bought Apple $12,000 (assuming Apple's opening and maintenance margin ratio is 50%). Current excess liquidity = Total assets 10,000 - Account maintenance margin 6,000 = 4,000.  
+        (2) As the stock falls, assume the stock market value drops to 8,000. At this time, current excess liquidity = Total assets (-2,000 + 8,000) - Account maintenance margin 4,000 = 2,000.  
+        (3) At this time, the user bought another $1,000 US stock options, then the account's current excess liquidity remains 2,000 - 1,000 = 1,000. If your account is forcibly liquidated, it will be executed at market price during forced liquidation, and the liquidated stock targets are decided by the broker. Please pay attention to risk control values and leverage indicators.
       </td>
     </tr>
 
@@ -299,7 +303,8 @@ Assets are divided by stock trading instruments, with each part being a Segment.
 
       <td>
         Overnight excess liquidity.  
-        This value shows how much liquidity your account has after meeting overnight margin requirements. It helps indicate whether your positions are safe to hold after the market closes. 
+        Overnight excess liquidity refers to the value calculated by Equity with loan - Overnight margin. To meet regulatory margin requirements, we will increase initial margin and maintenance margin requirements to a minimum of 50% during the 15 minutes before market close.  
+        If the account's overnight excess liquidity is below 0, there is a risk of forced liquidation of some positions starting 15 minutes before market close. If your account is forcibly liquidated, it will be executed at market price during forced liquidation, and the liquidated stock targets are decided by the broker. Please pay attention to risk control values and leverage indicators.
       </td>
     </tr>
 
@@ -313,7 +318,11 @@ Assets are divided by stock trading instruments, with each part being a Segment.
       </td>
 
       <td>
-        Leverage shows how much buying power your account is using relative to your total assets.
+        Leverage.  
+        Leverage is an important indicator measuring account risk level, which can help users quickly understand account financing ratio and risk level; Algorithm: Leverage = (Sum of absolute values of securities market values) / Total assets;  
+        Note 1: Margin accounts have maximum leverage of 4x intraday and 2x overnight;  
+        Note 2: Tiger considers historical volatility, liquidity and risk factors, and not every stock can be bought with 4x leverage. Generally, long margin ratios range from 25%-100%. Stocks with margin ratio equal to 25% can be understood as 4x leverage buying, stocks with margin ratio equal to 100% can be understood as 0x leverage buying, i.e., buying entirely with cash. Note that short selling margin may exceed 100%.  
+        Note 3: Individual stock margin ratios can be queried by users at "Stock Details Page - Quote Area - Click Margin Trading Symbol"; Example: Tiger's account total assets $100,000, wants to buy Apple, Apple's current individual stock long initial margin ratio is 50% (1/50% = 2x leverage), Tiger can buy at most $200,000 market value of Apple stock; Tiger wants to short Google, Google's short selling margin ratio is 200%, Tiger can short at most 10/200% = $50,000 of Google stock; Tiger wants to buy Microsoft, Microsoft's initial margin is 100% (1/100% = 1x leverage), Tiger can buy at most $100,000 of Microsoft stock
       </td>
     </tr>
 
@@ -393,292 +402,27 @@ Account position information. Includes contract, position quantity, cost, profit
 
 **Object Properties**
 
-<Table>
-  <thead>
-    <tr>
-      <th>
-        Property Name
-      </th>
-
-      <th>
-        Type
-      </th>
-
-      <th>
-        Description
-      </th>
-    </tr>
-  </thead>
-
-  <tbody>
-    <tr>
-      <td>
-        account
-      </td>
-
-      <td>
-        str
-      </td>
-
-      <td>
-        Corresponding account ID
-      </td>
-    </tr>
-
-    <tr>
-      <td>
-        contract
-      </td>
-
-      <td>
-        tigeropen.trade.domain.contract.Contract
-      </td>
-
-      <td>
-        Contract object
-      </td>
-    </tr>
-
-    <tr>
-      <td>
-        position_qty
-      </td>
-
-      <td>
-        float
-      </td>
-
-      <td>
-        Position quantity
-      </td>
-    </tr>
-
-    <tr>
-      <td>
-        quantity
-      </td>
-
-      <td>
-        int
-      </td>
-
-      <td>
-        _**(Deprecated)**_ Position quantity.   
-        If a position has decimals, must be combined with position_scale
-      </td>
-    </tr>
-
-    <tr>
-      <td>
-        position_scale
-      </td>
-
-      <td>
-        int
-      </td>
-
-      <td>
-        _**(Deprecated)**_ Position quantity decimal offset. If position=11123, positionScale=2, then actual position=11123*10^(-2)=111.23
-      </td>
-    </tr>
-
-    <tr>
-      <td>
-        average_cost
-      </td>
-
-      <td>
-        float
-      </td>
-
-      <td>
-        Average cost including commission
-      </td>
-    </tr>
-
-    <tr>
-      <td>
-        market_value
-      </td>
-
-      <td>
-        float
-      </td>
-
-      <td>
-        Market value
-      </td>
-    </tr>
-
-    <tr>
-      <td>
-        salable_qty
-      </td>
-
-      <td>
-        float
-      </td>
-
-      <td>
-        Sellable quantity
-      </td>
-    </tr>
-
-    <tr>
-      <td>
-        average_cost_of_carry
-      </td>
-
-      <td>
-        float
-      </td>
-
-      <td>
-        Cumulative position cost (A-share calculation method)
-      </td>
-    </tr>
-
-    <tr>
-      <td>
-        market_price
-      </td>
-
-      <td>
-        float
-      </td>
-
-      <td>
-        Market price
-      </td>
-    </tr>
-
-    <tr>
-      <td>
-        is_level0_price
-      </td>
-
-      <td>
-        boolean
-      </td>
-
-      <td>
-        Whether it is lv0 (delayed) quotes
-      </td>
-    </tr>
-
-    <tr>
-      <td>
-        realized_pnl
-      </td>
-
-      <td>
-        float
-      </td>
-
-      <td>
-        Realized P&L under FIFO mode
-      </td>
-    </tr>
-
-    <tr>
-      <td>
-        unrealized_pnl
-      </td>
-
-      <td>
-        float
-      </td>
-
-      <td>
-        Unrealized P&L
-      </td>
-    </tr>
-
-    <tr>
-      <td>
-        unrealized_pnl_by_cost_of_carry
-      </td>
-
-      <td>
-        float
-      </td>
-
-      <td>
-        Unrealized P&L (A-share calculation method)
-      </td>
-    </tr>
-
-    <tr>
-      <td>
-        unrealized_pnl_percent_by_cost_of_carry
-      </td>
-
-      <td>
-        float
-      </td>
-
-      <td>
-        Unrealized P&L percentage (A-share calculation method)
-      </td>
-    </tr>
-
-    <tr>
-      <td>
-        today_pnl
-      </td>
-
-      <td>
-        float
-      </td>
-
-      <td>
-        Today's P&L amount
-      </td>
-    </tr>
-
-    <tr>
-      <td>
-        today_pnl_percent
-      </td>
-
-      <td>
-        float
-      </td>
-
-      <td>
-        Today's P&L percentage
-      </td>
-    </tr>
-
-    <tr>
-      <td>
-        yesterday_pnl
-      </td>
-
-      <td>
-        float
-      </td>
-
-      <td>
-        Fund yesterday's P&L
-      </td>
-    </tr>
-
-    <tr>
-      <td>
-        last_close_price
-      </td>
-
-      <td>
-        float
-      </td>
-
-      <td>
-        Last intraday close price (forward adjusted), for US stocks intraday it's previous trading day's close price
-      </td>
-    </tr>
-  </tbody>
-</Table>
+| Property Name                           | Type                                     | Description                                                                                                                  |
+| --------------------------------------- | ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| account                                 | str                                      | Corresponding account ID                                                                                                     |
+| contract                                | tigeropen.trade.domain.contract.Contract | Contract object                                                                                                              |
+| position_qty                            | float                                    | Position quantity                                                                                                            |
+| quantity                                | int                                      | Position quantity (deprecated). When the actual position has decimals, need to combine with position_scale                   |
+| position_scale                          | int                                      | Position quantity decimal offset (deprecated). If position=11123, positionScale=2, then actual position=11123*10^(-2)=111.23 |
+| average_cost                            | float                                    | Average cost including commission                                                                                            |
+| market_value                            | float                                    | Market value                                                                                                                 |
+| salable_qty                             | float                                    | Sellable quantity                                                                                                            |
+| average_cost_of_carry                   | float                                    | Cumulative position cost (A-share calculation method)                                                                        |
+| market_price                            | float                                    | Market price                                                                                                                 |
+| is_level0_price                         | boolean                                  | Whether it is lv0 (delayed) quotes                                                                                           |
+| realized_pnl                            | float                                    | Realized P&L under FIFO mode                                                                                                 |
+| unrealized_pnl                          | float                                    | Unrealized P&L                                                                                                               |
+| unrealized_pnl_by_cost_of_carry         | float                                    | Unrealized P&L (A-share calculation method)                                                                                  |
+| unrealized_pnl_percent_by_cost_of_carry | float                                    | Unrealized P&L percentage (A-share calculation method)                                                                       |
+| today_pnl                               | float                                    | Today's P&L amount                                                                                                           |
+| today_pnl_percent                       | float                                    | Today's P&L percentage                                                                                                       |
+| yesterday_pnl                           | float                                    | Fund yesterday's P&L                                                                                                         |
+| last_close_price                        | float                                    | Last intraday close price (forward adjusted), for US stocks intraday it's previous trading day's close price                 |
 
 <br />
 
@@ -950,14 +694,14 @@ Additional orders carried with the main order
 
 **Description**
 
-A contract refers to the trading object or underlying asset (such as a stock or an option), which is standardized by the exchange.Similarly, when purchasing options, other identifying fields may be needed. Through contract information, we can uniquely determine an underlying asset when placing orders or obtaining quotes. In the OpenAPI Python SDK, contract information is stored through the tigeropen.trade.domain.contract.Contract object. The Contract object can be passed to utility functions for constructing Order objects, used for placing orders.
+A contract refers to the trading object or underlying asset (such as a stock or an option), which is standardized by the exchange. Similarly, when purchasing options, other identifying fields may be needed. Through contract information, we can uniquely determine an underlying asset when placing orders or obtaining quotes. In the OpenAPI Python SDK, contract information is stored through the tigeropen.trade.domain.contract.Contract object. The Contract object can be passed to utility functions for constructing Order objects, used for placing orders.
 
 Common contracts include stock contracts, option contracts, etc. Most contracts include the following elements:
 
 * Symbol - Generally, US and UK contract codes are alphabetic, e.g., XYZX.
 * Security Type - Common contract types include: STK (stock), OPT (option), CASH, e.g., stock contract type is STK.
 * Currency - Common currencies include USD (US Dollar)
-* Exchange - STK type contracts generally don't use the exchange field as orders are automatically routed.
+* Exchange - STK type contracts generally don't use the exchange field, as orders are automatically routed.
 
 Most stocks, CFDs, or indices pairs can be uniquely determined by these four attributes. Due to their nature, more complex contracts (such as options) require some additional information. Here are several common contract types and their constituent elements:
 
@@ -1016,16 +760,16 @@ Option filter parameter object
 
 **Object Properties**
 
-| Parameter          | Type  | Required | Description                                                                                                                                                               |
-| :----------------- | :---- | :------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| implied_volatility | float | No       | Implied volatility, reflects market expectations of future stock price volatility, higher implied volatility indicates more expected stock price volatility               |
-| in_the_money       | bool  | No       | Whether in the money                                                                                                                                                      |
-| open_interest      | int   | No       | Open interest, number of uncleared contracts held by market participants at the end of each trading day. Reflects market depth and liquidity                              |
-| delta              | float | No       | Delta, reflects the impact of stock price changes on option price changes. For every $1 change in stock price, option price changes approximately delta. Range -1.0 ~ 1.0 |
-| gamma              | float | No       | Gamma, reflects the impact of stock price changes on delta. For every $1 change in stock price, delta changes by gamma                                                    |
-| theta              | float | No       | Theta, reflects the impact of time changes on option price changes. For every day reduction in time, option price changes approximately theta                             |
-| vega               | float | No       | Vega, reflects the impact of volatility on option price changes. For every 1% change in volatility, option price changes approximately vega                               |
-| rho                | float | No       | Rho, reflects the impact of risk-free interest rate on option price changes. For every 1% change in risk-free interest rate, option price changes approximately rho       |
+| Parameter          | Type  | Required | Description                                                                                                                                                                  |
+| :----------------- | :---- | :------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| implied_volatility | float | No       | Implied volatility, reflects market expectations of future stock price volatility. Higher implied volatility indicates more expected stock price volatility                  |
+| in_the_money       | bool  | No       | Whether in the money                                                                                                                                                         |
+| open_interest      | int   | No       | Open interest, number of uncleared contracts held by market participants at the end of each trading day. Reflects market depth and liquidity                                 |
+| delta              | float | No       | Delta reflects the impact of stock price changes on option price changes. For every $1 change in stock price, the option price changes approximately delta. Range -1.0 ~ 1.0 |
+| gamma              | float | No       | Gamma, reflects the impact of stock price changes on delta. For every $1 change in stock price, delta changes by gamma                                                       |
+| theta              | float | No       | Theta reflects the impact of time changes on option price changes. For every day reduction in time, the option price changes approximately theta                             |
+| vega               | float | No       | Vega reflects the impact of volatility on option price changes. For every 1% change in volatility, the option price changes approximately vega                               |
+| rho                | float | No       | Rho reflects the impact of risk-free interest rate on option price changes. For every 1% change in risk-free interest rate, the option price changes approximately rho       |
 
 <br />
 
@@ -1041,7 +785,7 @@ Option filter parameter object
 | expiry              | Options, CBBC only                                                                                               |
 | strike              | Options, CBBC only                                                                                               |
 | right               | Options, CBBC only                                                                                               |
-| identifier          | Asset identifier. Stock identifier is same as symbol.                                                            |
+| identifier          | Asset identifier. Stock identifier is the same as the symbol.                                                    |
 | multiplier          | Quantity per lot, options, CBBC only                                                                             |
 | action              | Buy/sell direction. BUY for buy, SELL for sell                                                                   |
 | market              | Market. US                                                                                                       |
