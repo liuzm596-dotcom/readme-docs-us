@@ -257,7 +257,6 @@ Assets are divided by stock trading instruments, with each part being a Segment.
       <td>
         Position profit and loss.  
         The unrealized profit and loss amount of held individual stocks and derivatives.
-        Determined using Current price × Number of shares - Position cost
       </td>
     </tr>
 
