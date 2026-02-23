@@ -177,7 +177,14 @@ Assets are divided by stock trading instruments, with each part being a Segment.
       </td>
 
       <td>
-        Total equity with loan value, i.e., ELV. ELV is a data indicator used to calculate opening and closing positions. Algorithm: Cash account = Cash balance, Margin account = Cash balance + Total securities market value - US stock option market value; ELV = Total assets - US stock options
+        Total equity with loan value (ELV). ELV is used to calculate opening and closing positions.
+
+        Cash accounts:
+        ELV = Cash balance
+
+        Margin accounts:
+        ELV = Cash balance + Total securities market value – US stock options market value
+        (equivalently: ELV = Total assets – US stock options)
       </td>
     </tr>
 
