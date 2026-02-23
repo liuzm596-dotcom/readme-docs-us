@@ -159,11 +159,11 @@ The status of partially filled orders is complex. When the order status is not F
 
 `com.tigerbrokers.stock.openapi.client.struct.enums.AssetQuoteType`
 
-| Type      | Description                                                                                                             |
-| --------- | ----------------------------------------------------------------------------------------------------------------------- |
-| ETH       | Includes pre-market, regular hours, and after-hours quotes; uses T-1 after-hours closing price during overnight session |
-| RTH       | Regular hours quotes only; uses regular hours closing price during pre-market, after-hours, and overnight sessions      |
-| OVERNIGHT | Includes overnight quotes; uses overnight quotes during overnight session                                               |
+| Type      | Description                                                                                                                     |
+| --------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| ETH       | Includes pre-market, regular hours, and after-hours quotes; uses the T-1 after-hours closing price during the overnight session |
+| RTH       | Regular hours quotes only; uses regular hours closing price during pre-market, after-hours, and overnight sessions              |
+| OVERNIGHT | Includes overnight quotes; uses overnight quotes during overnight session                                                       |
 
 <a id="subscription-subject" />
 
@@ -213,7 +213,7 @@ Quote subscription subjects: `com.tigerbrokers.stock.openapi.client.struct.enums
 | expiry              | Only for options, CBBC                                                                                              |
 | strike              | Only for options, CBBC                                                                                              |
 | right               | Only for options, CBBC                                                                                              |
-| identifier          | Underlying identifier. For stocks, identifier is the same as symbol.                                                |
+| identifier          | Underlying identifier. For stocks, the identifier is the same as the symbol.                                        |
 | multiplier          | Units per lot, only for options, CBBC                                                                               |
 | action              | Buy/sell direction. BUY means buy, SELL means sell                                                                  |
 | market              | Market. US                                                                                                          |
