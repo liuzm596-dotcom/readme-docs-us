@@ -105,7 +105,7 @@ Assets are divided by stock trading instruments, with each part being a Segment.
       </td>
 
       <td>
-        Cash amount. The cash amount is the sum of current cash balances in all currencies. If your current account has generated financing or borrowing, please note that interest is generally calculated daily and settled monthly, specifically calculated based on financing days. Accumulated daily, unified deduction around the 5th of the following month, so before deducting interest, the cash balance users see has not deducted interest. If the cash balance is zero before deducting interest, there may be a debt after deduction, i.e., the cash balance becomes negative.
+        Account cash balance
       </td>
     </tr>
 
@@ -119,7 +119,8 @@ Assets are divided by stock trading instruments, with each part being a Segment.
       </td>
 
       <td>
-        Available funds. Available funds are used to check whether **opening positions** or IPO subscriptions are possible. Opening positions refers to trading behaviors such as buying stocks long, selling stocks short through margin lending, etc. Note that available funds do not equal available cash. It is a value calculated using total assets, option position market value, frozen funds, and initial margin. When available funds are greater than 0, it means the account can open positions. Available funds × 4 is the account's maximum available buying power. Algorithm: Available funds = Total assets - US stock option market value - Current total position initial margin - Frozen funds. The initial margin algorithm is ∑(Individual stock position market value × Current stock opening margin ratio). Example: Tiger's current account total assets are $10,000, holding $1,000 US stock options, holding Apple with total market value of $2,000, Apple's initial margin ratio is currently 45%, no frozen funds, Tiger's available funds = 10,000 - 1,000 - 2,000 × 45% = $8,100
+        Available funds.
+        Used to check whether opening positions or IPO subscriptions is possible. Calculated using total assets, option position market value, frozen funds, and initial margin. 
       </td>
     </tr>
 
@@ -147,7 +148,8 @@ Assets are divided by stock trading instruments, with each part being a Segment.
       </td>
 
       <td>
-        Maximum buying power. Maximum buying power is the account's maximum available purchase amount. The maximum buying power value can be used to estimate how much stock the account can buy at most, but since each stock has different maximum leverage multiples, the actual buying power available when purchasing individual stocks must be calculated based on the specific stock's margin ratio. Algorithm: Maximum buying power = 4 × Available funds. Example: Tiger's available funds are $100,000, then Tiger's maximum buying power is $400,000. If Apple's current stock price is $250 per share and Apple's initial margin ratio is 30%, Tiger can buy at most $100,000/30% = $333,400 of Apple. If Apple's initial margin ratio is 25%, Tiger can buy at most $100,000/25% = $400,000 of Apple. Margin accounts have at most four times the buying power of funds (funds not used as margin) intraday and at most two times buying power overnight
+        Maximum buying power.   
+        Account's maximum available purchase amount. Margin accounts have at most four times the buying power of available funds (funds not used as margin) intraday.
       </td>
     </tr>
 
