@@ -212,7 +212,7 @@ Assets are divided by stock trading instruments, with each part being a Segment.
       </td>
 
       <td>
-        Initial margin. The sum of initial margin requirements for all current position contracts. When first executing trades, opening positions is only allowed when equity with loan is greater than the initial margin. To meet regulatory margin requirements, we will increase initial margin and maintenance margin requirements to a minimum of 50% during the 15 minutes before market close.
+        Initial margin. The sum of initial margin requirements for all current position contracts. When first executing trades, opening positions is only allowed when equity with loan is greater than the initial margin.
       </td>
     </tr>
 
