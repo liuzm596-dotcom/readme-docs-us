@@ -241,9 +241,7 @@ Assets are divided by stock trading instruments, with each part being a Segment.
 
       <td>
         Overnight margin.  
-        The margin required when checking accounts starts 15 minutes before market close. To meet regulatory margin requirements, the initial margin and maintenance margin requirements will increase to a minimum of 50% during the 15 minutes before market close. TradeUP's overnight margin ratios are all above 50%. If the account's equity with a loan is below the overnight margin, the account risks forced liquidation during the 15 minutes before market close.
-        Algorithm: ∑(Individual stock overnight maintenance margin).
-        Example: Tiger's account total assets are $100,000, Apple's opening margin ratio is 40%, intraday maintenance margin is 20%, intraday full position buying Apple totaling $250,000, during the 15 minutes before market close (overnight period) maintenance margin ratio will be raised to 50%, at this time the user's overnight margin is: $250,000 × 50% = $125,000, the user's equity with loan is $100,000, which is less than $125,000, the user will be liquidated for some stocks.
+        The minimum amount of money required in your account if you want to hold a margin trade after the market closes.
       </td>
     </tr>
 
