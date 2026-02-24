@@ -306,9 +306,8 @@ Assets are divided by stock trading instruments, with each part being a Segment.
       </td>
 
       <td>
-        Overnight excess liquidity.  
-        Overnight excess liquidity refers to the value calculated by Equity with loan - Overnight margin. To meet regulatory margin requirements, we will increase initial margin and maintenance margin requirements to a minimum of 50% during the 15 minutes before market close.  
-        If the account's overnight excess liquidity is below 0, there is a risk of forced liquidation of some positions starting 15 minutes before market close. If your account is forcibly liquidated, it will be executed at market price during forced liquidation, and the liquidated stock targets are decided by the broker. Please pay attention to risk control values and leverage indicators.
+        Overnight excess liquidity.
+        Hhow much liquidity your account has after meeting overnight margin requirements. It helps indicate whether your positions are safe to hold after the market closes.
       </td>
     </tr>
 
