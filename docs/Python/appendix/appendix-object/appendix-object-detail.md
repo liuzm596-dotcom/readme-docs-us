@@ -321,11 +321,9 @@ Assets are divided by stock trading instruments, with each part being a Segment.
       </td>
 
       <td>
-        Leverage.  
-        Leverage is an important indicator measuring account risk level, which can help users quickly understand account financing ratio and risk level; Algorithm: Leverage = (Sum of absolute values of securities market values) / Total assets;  
-        Note 1: Margin accounts have maximum leverage of 4x intraday and 2x overnight;  
-        Note 2: Tiger considers historical volatility, liquidity and risk factors, and not every stock can be bought with 4x leverage. Generally, long margin ratios range from 25%-100%. Stocks with margin ratio equal to 25% can be understood as 4x leverage buying, stocks with margin ratio equal to 100% can be understood as 0x leverage buying, i.e., buying entirely with cash. Note that short selling margin may exceed 100%.  
-        Note 3: Individual stock margin ratios can be queried by users at "Stock Details Page - Quote Area - Click Margin Trading Symbol"; Example: Tiger's account total assets $100,000, wants to buy Apple, Apple's current individual stock long initial margin ratio is 50% (1/50% = 2x leverage), Tiger can buy at most $200,000 market value of Apple stock; Tiger wants to short Google, Google's short selling margin ratio is 200%, Tiger can short at most 10/200% = $50,000 of Google stock; Tiger wants to buy Microsoft, Microsoft's initial margin is 100% (1/100% = 1x leverage), Tiger can buy at most $100,000 of Microsoft stock
+        Leverage shows how much buying power your account is using relative to your total assets. It helps you quickly understand your account’s risk level and how much of your funds are being borrowed.
+
+        Leverage = (Sum of absolute market values of all securities) / Total assets
       </td>
     </tr>
 
