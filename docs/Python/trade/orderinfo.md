@@ -1543,7 +1543,7 @@ Get detailed transaction records of filled orders (only applicable to prime/pape
 
       <td>
         Page token  
-        Note: When using pagination, first pass an empty string to initiate the request. Then, in subsequent calls, pass the returned `next_page_token`.  
+        Note: When using pagination, first pass an empty string to initiate the request. Then, in subsequent calls, pass the returned `next_page_token`.
 
         When page_token is used, the return becomes a `TransactionsResponse` object containing both the result list and `page_token` fields, instead of a transaction list
       </td>
@@ -1618,71 +1618,3 @@ Transaction({'account': 111111, 'order_id': 19837920138101760, 'contract': XYZX/
 ```
 
 ***
-
-## preview_order Preview Order
-
-`TradeClient.preview_order(order)`
-
-**Description**
-
-Preview order, returns whether the order can be filled and asset information.
-
-**Parameters**
-Same as order placement interface, an `Order` object.
-_Currently does not support OCA orders._
-
-**Returns**
-
-| Field                   | Type  | Description                               |
-| ----------------------- | ----- | ----------------------------------------- |
-| account                 | str   | Account ID                                |
-| init_margin             | float | Initial margin after order placement      |
-| maint_margin            | float | Maintenance margin after order placement  |
-| equity_with_loan        | float | Borrowable equity after order placement   |
-| init_margin_before      | float | Initial margin before order placement     |
-| maint_margin_before     | float | Maintenance margin before order placement |
-| equity_with_loan_before | float | Borrowable equity before order placement  |
-| margin_currency         | str   | Margin currency                           |
-| commission              | float | Estimated commission                      |
-| gst                     | float | Estimated GST                             |
-| commission_currency     | str   | Estimated commission currency             |
-| available_ee            | float | Available remaining equity                |
-| excess_liquidity        | float | Excess liquidity                          |
-| overnight_liquidation   | float | Overnight excess liquidity                |
-| is_pass                 | bool  | Whether order can be submitted            |
-| message                 | str   | Error reason if order cannot be submitted |
-
-**Example**
-
-```python
-from tigeropen.common.util.contract_utils import stock_contract
-from tigeropen.trade.trade_client import TradeClient
-from tigeropen.tiger_open_config import TigerOpenClientConfig
-client_config = TigerOpenClientConfig(props_path='/path/to/your/properties/file/')
-
-trade_client = TradeClient(client_config)
-contract = stock_contract(symbol='XYZX', currency='USD')
-order = limit_order(account=client_config.account, contract=contract, action='BUY', limit_price=170, quantity=5)
-
-result = trade_client.preview_order(order)
-print(result)
-```
-
-**Return Example**
-
-```python
-{"account": "111111", "init_margin": 3937.6255463, "maint_margin": 3437.6255463, "equity_with_loan": 1250864.63784,
-  "init_margin_before": 937.6255463, "maint_margin_before": 937.6255463, "equity_with_loan_before": 1250890.48784,
-  "margin_currency": "USD", "commission": 23.72, "commission_currency": "USD",
-  "available_ee": 1246927.0122936, "excess_liquidity": 1247427.0122936, "overnight_liquidation": 1247427.0122936,
-  "gst": 2.13, "is_pass": True
-}
-
-{'account': '111111', 'init_margin': 10000004816.402893, 'maint_margin': 10000004816.402893,
- 'equity_with_loan': -24603909.5121613, 'init_margin_before': 937.6255463,
- 'maint_margin_before': 937.6255463, 'equity_with_loan_before': 1250890.48784, 
- 'margin_currency': 'USD', 'commission': 23720000.0, 'commission_currency': 'USD',
- 'available_ee': -10024608725.915054, 'excess_liquidity': -10024608725.915054, 
- 'overnight_liquidation': -10024608725.915054, 'gst': 2134800.0,
- 'is_pass': False, 'message': 'Insufficient available funds or buying power'}
-```
