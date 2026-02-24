@@ -55,7 +55,6 @@ code=4 msg=rate limit error(current limiting interface:<interface_name>, up to 6
 | Get Depth Quotes (get_depth_quote)                       |
 | Get Single Contract (get_contract)                       |
 | Get Batch Contracts (get_contracts)                      |
-| Get Derivative Contracts (get_derivative_contracts)      |
 | Get Shortable Stocks List (quote_shortable_stocks)       |
 | Get Stock Trading Information (get_trade_metas)          |
 | Get Managed Accounts (get_managed_accounts)              |
