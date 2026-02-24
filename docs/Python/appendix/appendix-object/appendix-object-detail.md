@@ -403,27 +403,27 @@ Account position information. Includes contract, position quantity, cost, profit
 
 **Object Properties**
 
-| Property Name                           | Type                                     | Description                                                                                                                  |
-| --------------------------------------- | ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| account                                 | str                                      | Corresponding account ID                                                                                                     |
-| contract                                | tigeropen.trade.domain.contract.Contract | Contract object                                                                                                              |
-| position_qty                            | float                                    | Position quantity                                                                                                            |
-| quantity                                | int                                      | Position quantity (deprecated). When the actual position has decimals, need to combine with position_scale                   |
-| position_scale                          | int                                      | Position quantity decimal offset (deprecated). If position=11123, positionScale=2, then actual position=11123*10^(-2)=111.23 |
-| average_cost                            | float                                    | Average cost including commission                                                                                            |
-| market_value                            | float                                    | Market value                                                                                                                 |
-| salable_qty                             | float                                    | Sellable quantity                                                                                                            |
-| average_cost_of_carry                   | float                                    | Cumulative position cost (A-share calculation method)                                                                        |
-| market_price                            | float                                    | Market price                                                                                                                 |
-| is_level0_price                         | boolean                                  | Whether it is lv0 (delayed) quotes                                                                                           |
-| realized_pnl                            | float                                    | Realized P&L under FIFO mode                                                                                                 |
-| unrealized_pnl                          | float                                    | Unrealized P&L                                                                                                               |
-| unrealized_pnl_by_cost_of_carry         | float                                    | Unrealized P&L (A-share calculation method)                                                                                  |
-| unrealized_pnl_percent_by_cost_of_carry | float                                    | Unrealized P&L percentage (A-share calculation method)                                                                       |
-| today_pnl                               | float                                    | Today's P&L amount                                                                                                           |
-| today_pnl_percent                       | float                                    | Today's P&L percentage                                                                                                       |
-| yesterday_pnl                           | float                                    | Fund yesterday's P&L                                                                                                         |
-| last_close_price                        | float                                    | Last intraday close price (forward adjusted), for US stocks intraday it's previous trading day's close price                 |
+| Property Name                           | Type                                     | Description                                                                                                                        |
+| --------------------------------------- | ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| account                                 | str                                      | Corresponding account ID                                                                                                           |
+| contract                                | tigeropen.trade.domain.contract.Contract | Contract object                                                                                                                    |
+| position_qty                            | float                                    | Position quantity                                                                                                                  |
+| quantity                                | int                                      | **_(Deprecated)_** Position quantity. When the actual position has decimals, need to combine with position_scale                   |
+| position_scale                          | int                                      | _**(Deprecated)**_ Position quantity decimal offset. If position=11123, positionScale=2, then actual position=11123*10^(-2)=111.23 |
+| average_cost                            | float                                    | Average cost including commission                                                                                                  |
+| market_value                            | float                                    | Market value                                                                                                                       |
+| salable_qty                             | float                                    | Sellable quantity                                                                                                                  |
+| average_cost_of_carry                   | float                                    | Cumulative position cost (A-share calculation method)                                                                              |
+| market_price                            | float                                    | Market price                                                                                                                       |
+| is_level0_price                         | boolean                                  | Whether it is lv0 (delayed) quotes                                                                                                 |
+| realized_pnl                            | float                                    | Realized P&L under FIFO mode                                                                                                       |
+| unrealized_pnl                          | float                                    | Unrealized P&L                                                                                                                     |
+| unrealized_pnl_by_cost_of_carry         | float                                    | Unrealized P&L (A-share calculation method)                                                                                        |
+| unrealized_pnl_percent_by_cost_of_carry | float                                    | Unrealized P&L percentage (A-share calculation method)                                                                             |
+| today_pnl                               | float                                    | Today's P&L amount                                                                                                                 |
+| today_pnl_percent                       | float                                    | Today's P&L percentage                                                                                                             |
+| yesterday_pnl                           | float                                    | Fund yesterday's P&L                                                                                                               |
+| last_close_price                        | float                                    | Last intraday close price (forward adjusted), for US stocks intraday it's previous trading day's close price                       |
 
 <br />
 
