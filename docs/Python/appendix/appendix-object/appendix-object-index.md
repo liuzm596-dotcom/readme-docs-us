@@ -1,5 +1,5 @@
 ---
-title: Object List ✓
+title: Object List
 deprecated: false
 hidden: false
 link:
