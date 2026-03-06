@@ -1,5 +1,5 @@
 ---
-title: Data Permissions and Limitations ✓
+title: Data Permissions and Limitations
 deprecated: false
 hidden: false
 link:
