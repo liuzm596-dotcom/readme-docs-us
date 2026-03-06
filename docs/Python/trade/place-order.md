@@ -1,5 +1,5 @@
 ---
-title: Place Order ✓
+title: Place Order
 deprecated: false
 hidden: false
 link:
