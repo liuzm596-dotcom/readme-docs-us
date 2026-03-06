@@ -1,5 +1,5 @@
 ---
-title: Other Examples ✓
+title: Other Examples
 deprecated: false
 hidden: false
 link:
