@@ -1,5 +1,5 @@
 ---
-title: Other Subscription Events ✓
+title: Other Subscription Events
 deprecated: false
 hidden: false
 link:
