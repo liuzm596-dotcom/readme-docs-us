@@ -1,5 +1,5 @@
 ---
-title: Account Change Push Notifications ✓
+title: Account Change Push Notifications
 excerpt: >-
   Learn how to subscribe to real-time account change notifications including
   assets, positions, orders, and order transactions using Java SDK.
