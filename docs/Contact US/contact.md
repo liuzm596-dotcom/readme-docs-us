@@ -1,5 +1,5 @@
 ---
-title: Contact Us ✔
+title: Contact Us
 deprecated: false
 hidden: false
 link:
