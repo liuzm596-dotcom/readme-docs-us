@@ -1,5 +1,5 @@
 ---
-title: Preparation ✓
+title: Preparation
 deprecated: false
 hidden: false
 link:
