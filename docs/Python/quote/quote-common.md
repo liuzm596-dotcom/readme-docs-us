@@ -1,5 +1,5 @@
 ---
-title: General ✓
+title: General
 deprecated: false
 hidden: false
 link:
