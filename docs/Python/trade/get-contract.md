@@ -1,5 +1,5 @@
 ---
-title: Get Contracts ✓
+title: Get Contracts
 deprecated: false
 hidden: false
 link:
