@@ -1,5 +1,5 @@
 ---
-title: Complete Usage Example ✔
+title: Complete Usage Example
 deprecated: false
 hidden: false
 link:
