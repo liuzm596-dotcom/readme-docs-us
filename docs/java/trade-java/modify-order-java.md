@@ -1,5 +1,5 @@
 ---
-title: Cancel or Modify Orders ✓
+title: Cancel or Modify Orders
 deprecated: false
 hidden: false
 link:
