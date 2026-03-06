@@ -1,5 +1,5 @@
 ---
-title: 'Quotation Subscription Push ✓ '
+title: Quotation Subscription Push
 deprecated: false
 hidden: false
 link:
