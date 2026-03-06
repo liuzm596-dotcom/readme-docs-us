@@ -1,5 +1,5 @@
 ---
-title: Stocks ✓
+title: Stocks
 deprecated: false
 hidden: false
 link:
