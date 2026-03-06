@@ -1,5 +1,5 @@
 ---
-title: Options ✓
+title: Options
 deprecated: false
 hidden: false
 link:
