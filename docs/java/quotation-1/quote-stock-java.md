@@ -729,7 +729,7 @@ if (response.isSuccess()) {
 
 Supports getting US stock K-line data, including: daily, weekly, monthly, yearly, as well as minute, 5-minute, 15-minute, 30-minute, 60-minute and other levels. Each request returns a maximum of 1200 records. It's recommended to use loop calls to obtain historical data for longer time ranges to ensure interface performance and stability. The interface supports querying by date range or specified date.
 
-* Minute-level K-lines (1/5/15/30/60 minutes): Supports historical data from the past 10 years
+* Minute-level K-lines (1/5/15/30/60 minutes): Supports historical data from the past month.
 * Daily K-lines and above (daily/weekly/monthly/yearly): Provides complete historical data
 * US stock pre-market and after-hours only support 60-minute and below K-line data after April 2024
 
@@ -851,7 +851,7 @@ Note that there may be limits on the number of K-lines that can be requested. Fo
       <td>
         Date, use this parameter (format: yyyyMMdd) to get minute-level K-line data for a specified date.
 
-        1. Supports querying minute-level K-line data from the past 10 years
+        1. Supports querying minute-level K-line data from the past month
 
         2. period parameter supports 1min, 5min, 15min, 30min, 60min
 
