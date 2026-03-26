@@ -121,7 +121,7 @@ Note: After meeting the tier requirements, you will have access to historical da
 | ----------------------------------------- | -------------------------------------------------------------- | --------------------------------------- | ------------------------------------------------------- |
 | Daily K                                   | Complete                                                       | Timestamp, OHLC, volume, turnover       | Daily K has both non-adjusted and forward-adjusted data |
 | Weekly K and Monthly K                    | Complete                                                       | Timestamp, OHLC, volume, turnover       | Non-adjusted data only                                  |
-| 1min K, 5min K, 15min K, 30min K, 60min K | Last 10 years                                                  | Timestamp, OHLC, volume, turnover       |                                                         |
+| 1min K, 5min K, 15min K, 30min K, 60min K | Last 1 month                                                   | Timestamp, OHLC, volume, turnover       |                                                         |
 | Historical Intraday                       | Jan 2015 ~ Present                                             | Timestamp, volume, price, average price |                                                         |
 | Tick-by-tick                              | Real-time: Last 5000 records<br />Historical: Last trading day |                                         | Expired data is deleted 30 minutes before market open   |
 
