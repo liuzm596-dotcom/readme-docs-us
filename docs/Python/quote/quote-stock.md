@@ -508,7 +508,7 @@ ticks = quote_client.get_trade_ticks(['00700'], trade_session=TradingSession.Aft
 
 Supports getting K-line data for US stocks, including: daily, weekly, monthly, yearly, as well as minute, 5-minute, 15-minute, 30-minute, 60-minute and other levels. Each request returns a maximum of 1200 records. It's recommended to use loop calls to obtain longer historical data ranges to ensure interface performance and stability. The interface supports querying by date range or specific date.
 
-* Minute-level K-lines (1/5/15/30/60 minutes): Supports nearly 10 years of historical data
+* Minute-level K-lines (1/5/15/30/60 minutes): Supports up to one month of historical data
 * Daily K-lines and above (daily/weekly/monthly/yearly): Provides complete historical data
 
 US pre-market and after-hours only support 60-minute and below K-line data after April 2024
@@ -629,7 +629,7 @@ For frequency limits, please refer to: [Interface Request Limits](/docs/ratelimi
       <td>
         Use this parameter (format: yyyyMMdd) to get minute-level K-line data for a specific date.
 
-        1. Supports querying minute-level K-line data for nearly 10 years
+        1. Supports querying minute-level K-line data for the past one month
         2. period parameter supports 1min, 5min, 15min, 30min, 60min
         3. symbols parameter can only accept a single stock code
         4. Pagination and time filtering parameters like limit, pageToken, begin_time, end_time will automatically become invalid and don't need to be passed
