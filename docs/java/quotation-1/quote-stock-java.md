@@ -821,7 +821,7 @@ Note that there may be limits on the number of K-lines that can be requested. Fo
       </td>
 
       <td>
-        Start time for range query, parameter restrictions: 1-minute and 5-minute K-lines only support data from the past 1 month, 15/30/60 minute K-lines support data from the past 1 year, for earlier minute-level K-lines, please use specified date query. Parameter default: -1, unit: milliseconds (ms), closed-open interval, query results will include start time data, for weekly/monthly/yearly K-line queries, will return data including the current period (e.g., if start time is Wednesday, will return K-line from Monday of this week)
+        Start time for range query, parameter restrictions: 1-minute and 5-minute K-lines only support data from the past 1 month, 15/30/60 minute K-lines support data from the past 1 month, for earlier minute-level K-lines, please use specified date query. Parameter default: -1, unit: milliseconds (ms), closed-open interval, query results will include start time data, for weekly/monthly/yearly K-line queries, will return data including the current period (e.g., if start time is Wednesday, will return K-line from Monday of this week)
       </td>
     </tr>
 
