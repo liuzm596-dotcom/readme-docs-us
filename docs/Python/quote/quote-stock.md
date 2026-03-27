@@ -609,7 +609,7 @@ For frequency limits, please refer to: [Interface Request Limits](/docs/ratelimi
       </td>
 
       <td>
-        End time for range query, parameter restrictions: 1-minute and 5-minute K-lines only support data from the last month, 15/30/60-minute K-lines support data from the last year. For earlier minute-level K-lines, please use specific date query. Supports millisecond-level timestamps or date strings, such as 1639371600000 or '2019-06-07 23:00:00' or '2019-06-07'. If passing date strings, will be processed as Beijing time; if time is omitted in date string, defaults to 0 o'clock. Recommend using timestamps to avoid timezone issues in different markets
+        End time for range query, parameter restrictions: 1-minute and 5-minute K-lines only support data from the last month, 15/30/60-minute K-lines support data from the last month. For earlier minute-level K-lines, please use specific date query. Supports millisecond-level timestamps or date strings, such as 1639371600000 or '2019-06-07 23:00:00' or '2019-06-07'. If passing date strings, will be processed as Beijing time; if time is omitted in date string, defaults to 0 o'clock. Recommend using timestamps to avoid timezone issues in different markets
       </td>
     </tr>
 
