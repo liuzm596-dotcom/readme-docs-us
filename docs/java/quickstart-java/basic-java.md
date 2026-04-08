@@ -36,7 +36,7 @@ public class QuoteDemo {
 
   static {
     ClientConfig clientConfig = ClientConfig.DEFAULT_CONFIG;
-    // Storage path for the configuration file tiger_openapi_config.properties exported from the developer platform. The tiger_openapi_token.properties file for TBHK license is also in this directory
+    // Storage path for the configuration file tiger_openapi_config.properties exported from the developer platform. The tiger_openapi_token.properties file is also in this directory
     clientConfig.configFilePath = "./src/main/resources";
     // clientConfig.secretKey = "xxxxxx"; // Required field secret key for institutional account traders
     client = TigerHttpClient.getInstance().clientConfig(clientConfig);
