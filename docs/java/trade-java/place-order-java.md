@@ -191,7 +191,7 @@ System.out.println(JSONObject.toJSONString(response));
 // Options can use additional stop loss limit orders
 ContractItem optionContract = ContractItem.buildOptionContract("XYZX", "20211231", 175.0D, "CALL");
 request = TradeOrderRequest.buildLimitOrder("402901", optionContract, ActionType.BUY, 1, 2.0d);
-// Add additional stop loss limit order, where the first price 1.7 is the trigger price, and the second price 1.69 is the limit price for the additional stop loss order (currently only supports prime accounts)
+// Add additional stop loss limit order, where the first price 1.7 is the trigger price, and the second price 1.69 is the limit price for the additional stop loss order (currently only supports live accounts)
 TradeOrderRequest.addStopLossLimitOrder(request, 1.7D, 1.69D, TimeInForce.DAY);
 response = client.execute(request);
 System.out.println(JSONObject.toJSONString(response));
