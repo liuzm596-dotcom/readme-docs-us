@@ -27,10 +27,10 @@ The specific data is saved in the returned data field, with the following meanin
 
 | Field       | Example                                                             | Description                                                                                       |
 | ----------- | ------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| account     | Prime: 50129912, Global: U5755619, Paper trading: 20191221901212121 | Trading capital account. Prime account is 5 to 10 digits, Paper trading account is 17 digits      |
+| account     | Prime: 50129912, Global: U5755619, Paper trading: 20191221901212121 | Trading capital account. Live account is 5 to 10 digits, Paper trading account is 17 digits       |
 | capability  | RegTMargin                                                          | Account type (CASH: cash account, RegTMargin: Reg T margin account)                               |
 | status      | Funded                                                              | Account status, "Funded" for most cases. Status includes: Funded, Open, Pending, Rejected, Closed |
-| accountType | STANDARD                                                            | Account classification (STANDARD: prime account, PAPER: paper trading account)                    |
+| accountType | STANDARD                                                            | Account classification (STANDARD: live account, PAPER: paper trading account)                     |
 
 **Example**
 
@@ -101,12 +101,11 @@ Query account positions
 | expiry           | string | No       | Expiration date (for options, bull-bear). Format 'yyyyMMdd', e.g. '20230818'                                                                                                                                               |
 | strike           | double | No       | Strike price (for options, bull-bear), e.g. 100.5                                                                                                                                                                          |
 | right            | string | No       | Call or put (for options, bull-bear). 'PUT' or 'CALL'                                                                                                                                                                      |
-| asset_quote_type | string | No       | Asset quote mode (only for prime account), see [Asset Quote Type Enum](/docs/appendix-enum-java#asset-quote-type)                                                                                                          |
+| asset_quote_type | string | No       | Asset quote mode (only for live account), see [Asset Quote Type Enum](/docs/appendix-enum-java#asset-quote-type)                                                                                                           |
 
 **Return**
 
-com.tigerbrokers.stock.openapi.client.https.response.trade.PositionsResponse
-Positions list can be obtained with `List<PositionDetail> items = response.getItem().getPositions()`. See example code for details
+com.tigerbrokers.stock.openapi.client.https.response.trade.PositionsResponse Positions list can be obtained with `List<PositionDetail> items = response.getItem().getPositions()`. See example code for details
 
 **PositionDetail Description:**
 
@@ -120,7 +119,7 @@ Positions list can be obtained with `List<PositionDetail> items = response.getIt
 | averageCost                       | double         | Average FIFO cost                                                                                       |
 | averageCostByAverage              | double         | Average price cost                                                                                      |
 | averageCostOfCarry                | double         | Diluted position cost (A-shares mode calculation)                                                       |
-| latestPrice                       | double         | Market price (during trading session), for US stocks non-trading, prime account is after-market close   |
+| latestPrice                       | double         | Market price (during trading session), for US stocks non-trading, live account is after-market close    |
 | isLevel0Price                     | boolean        | Whether is lv0 (delayed) market data                                                                    |
 | marketValue                       | double         | Market value                                                                                            |
 | realizedPnl                       | double         | Realized P&L in pattern mode                                                                            |
@@ -370,8 +369,7 @@ Query prime/paper trading account assets
 
 com.tigerbrokers.stock.openapi.client.https.response.trade.PrimeAssetResponse
 
-PrimeAssetItem.Segment segment can be obtained with `PrimeAssetItem.Segment segment = primeAssetResponse.getSegment(Category.S)` to get assets by transaction type;
-For each type of asset, PrimeAssetItem.CurrencyAssets assetByCurrency = segment.getAssetByCurrency(Currency.USD)` can be used to get assets in corresponding currency. See example code for details
+PrimeAssetItem.Segment segment can be obtained with `PrimeAssetItem.Segment segment = primeAssetResponse.getSegment(Category.S)` to get assets by transaction type; For each type of asset, PrimeAssetItem.CurrencyAssets assetByCurrency = segment.getAssetByCurrency(Currency.USD)` can be used to get assets in corresponding currency. See example code for details
 
 **PrimeAssetItem.Segment Description:**
 
@@ -541,8 +539,7 @@ Retrieve historical asset analysis for prime/paper trading accounts
 
 com.tigerbrokers.stock.openapi.client.https.response.trade.PrimeAnalyticsAssetResponse
 
-PrimeAnalyticsAssetItem.Summary summary can be obtained with `PrimeAnalyticsAssetItem.Summary summary = primeAssetResponse.getSummary()` to get asset analysis summary data;
-Use `List<PrimeAnalyticsAssetItem.HistoryItem> historyItems = primeAssetResponse.getHistory()` to get historical asset list. See example code for details
+PrimeAnalyticsAssetItem.Summary summary can be obtained with `PrimeAnalyticsAssetItem.Summary summary = primeAssetResponse.getSummary()` to get asset analysis summary data; Use `List<PrimeAnalyticsAssetItem.HistoryItem> historyItems = primeAssetResponse.getHistory()` to get historical asset list. See example code for details
 
 **PrimeAnalyticsAssetItem.Summary Description:**
 
@@ -671,8 +668,7 @@ Retrieve transferable funds for the account in the corresponding Segment
 
 com.tigerbrokers.stock.openapi.client.https.response.trade.SegmentFundAvailableResponse
 
-SegmentFundAvailableItem items can be obtained with `List<SegmentFundAvailableItem> items = response.getSegmentFundAvailableItems()` to get the list of transferable funds for each Segment.
-See example code for details
+SegmentFundAvailableItem items can be obtained with `List<SegmentFundAvailableItem> items = response.getSegmentFundAvailableItems()` to get the list of transferable funds for each Segment. See example code for details
 
 **SegmentFundAvailableItem Description:**
 
@@ -742,8 +738,7 @@ Cancel the submitted funds transfer. If the transfer has been successful, it can
 
 com.tigerbrokers.stock.openapi.client.https.response.trade.SegmentFundResponse
 
-SegmentFundItem item can be obtained with `SegmentFundItem item = response.getSegmentFundItem()` to get the cancellation transfer result object.
-See example code for details
+SegmentFundItem item can be obtained with `SegmentFundItem item = response.getSegmentFundItem()` to get the cancellation transfer result object. See example code for details
 
 **SegmentFundItem Description:**
 
