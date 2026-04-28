@@ -35,12 +35,9 @@ Note that if no account is specified during subscription, the callback will push
 
 You need to use `PushClient.asset_changed` to respond to return results. The return result is a tigeropen.push.pb.AssetData_pb2.AssetData object [Object Description](/docs/appendix-object-detail#assetchange)
 
-Field meanings can be referenced against asset retrieval interfaces
-<Anchor label="get_prime_assets" target="_blank" href="/docs/accounts#get_prime_assets">get_prime_assets</Anchor>,
-<Anchor label="get_assets" target="_blank" href="/docs/accounts#get_assets">get_assets</Anchor>
+Field meanings can be referenced against asset retrieval interfaces <Anchor label="get_prime_assets" target="_blank" href="/docs/accounts#get_prime_assets">get_prime_assets</Anchor>, <Anchor label="get_assets" target="_blank" href="/docs/accounts#get_assets">get_assets</Anchor>
 
-Detailed field explanations refer to objects:
-[ PortfolioAccount Assets (Prime/Paper Trading Account)](/docs/appendix-object-detail#portfolioaccount)
+Detailed field explanations refer to objects: [ PortfolioAccount Assets (Prime/Paper Trading Account)](/docs/appendix-object-detail#portfolioaccount)
 
 **Callback Data Field Meanings**
 
@@ -290,7 +287,7 @@ You need to use `PushClient.order_changed` to respond to return results. Data ty
 | avgFillPrice        | float     | Average fill price                                                                                                                                                                                                                                                                                                                                                               |
 | limitPrice          | float     | Limit order price                                                                                                                                                                                                                                                                                                                                                                |
 | stopPrice           | float     | Stop price                                                                                                                                                                                                                                                                                                                                                                       |
-| realizedPnl         | float     | Realized profit/loss (only for prime accounts)                                                                                                                                                                                                                                                                                                                                   |
+| realizedPnl         | float     | Realized profit/loss (only for live accounts)                                                                                                                                                                                                                                                                                                                                    |
 | status              | str       | [Order status](/docs/appendix-enum#orderstatus). Note: status value is OrderStatus enum name, can use `OrderStatus[value]` to convert to enum type                                                                                                                                                                                                                               |
 | replaceStatus       | str       | [Order replace status](/docs/appendix-enum#orderreplacestatus)                                                                                                                                                                                                                                                                                                                   |
 | cancelStatus        | str       | [Order cancel status](/docs/appendix-enum#ordercancelstatus)                                                                                                                                                                                                                                                                                                                     |
