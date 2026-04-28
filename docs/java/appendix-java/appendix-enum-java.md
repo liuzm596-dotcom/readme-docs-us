@@ -169,8 +169,7 @@ The status of partially filled orders is complex. When the order status is not F
 
 ### Subscription Subject
 
-Trading subscription subjects: `com.tigerbrokers.stock.openapi.client.struct.enums.Subject`
-Quote subscription subjects: `com.tigerbrokers.stock.openapi.client.struct.enums.QuoteSubject`
+Trading subscription subjects: `com.tigerbrokers.stock.openapi.client.struct.enums.Subject` Quote subscription subjects: `com.tigerbrokers.stock.openapi.client.struct.enums.QuoteSubject`
 
 | Subject     | Description               |
 | ----------- | ------------------------- |
@@ -229,7 +228,7 @@ Quote subscription subjects: `com.tigerbrokers.stock.openapi.client.struct.enums
 | avgFillPrice        | Average fill price                                                                                                  |
 | limitPrice          | Limit order price                                                                                                   |
 | stopPrice           | Stop price                                                                                                          |
-| realizedPnl         | Realized P&L (only available for prime accounts)                                                                    |
+| realizedPnl         | Realized P&L (only available for live accounts)                                                                     |
 | status              | [Order Status](/docs/appendix-enum-java#order-status)                                                               |
 | replaceStatus       | [Order Replace Status](/docs/appendix-enum-java#order-replace-status)                                               |
 | cancelStatus        | [Order Cancel Status](/docs/appendix-enum-java#order-cancel-status)                                                 |
