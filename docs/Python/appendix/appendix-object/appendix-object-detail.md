@@ -119,8 +119,7 @@ Assets are divided by stock trading instruments, with each part being a Segment.
       </td>
 
       <td>
-        Available funds.
-        Used to check whether opening positions or IPO subscriptions are possible. Calculated using total assets, option position market value, frozen funds, and initial margin.
+        Available funds. Used to check whether opening positions or IPO subscriptions are possible. Calculated using total assets, option position market value, frozen funds, and initial margin.
       </td>
     </tr>
 
@@ -179,12 +178,9 @@ Assets are divided by stock trading instruments, with each part being a Segment.
       <td>
         Total equity with loan value (ELV). ELV is used to calculate opening and closing positions.
 
-        Cash accounts:
-        ELV = Cash balance
+        Cash accounts: ELV = Cash balance
 
-        Margin accounts:
-        ELV = Cash balance + Total securities market value – US stock options market value
-        (equivalently: ELV = Total assets – US stock options)
+        Margin accounts: ELV = Cash balance + Total securities market value – US stock options market value (equivalently: ELV = Total assets – US stock options)
       </td>
     </tr>
 
@@ -226,7 +222,7 @@ Assets are divided by stock trading instruments, with each part being a Segment.
       </td>
 
       <td>
-        Maintenance margin. The sum of maintenance margin requirements for all current position contracts. When holding positions, forced liquidation will be triggered when equity with a loan is less than the maintenance margin. 
+        Maintenance margin. The sum of maintenance margin requirements for all current position contracts. When holding positions, forced liquidation will be triggered when equity with a loan is less than the maintenance margin.
       </td>
     </tr>
 
@@ -306,8 +302,7 @@ Assets are divided by stock trading instruments, with each part being a Segment.
       </td>
 
       <td>
-        Overnight excess liquidity.
-        Hhow much liquidity your account has after meeting overnight margin requirements. It helps indicate whether your positions are safe to hold after the market closes.
+        Overnight excess liquidity. Hhow much liquidity your account has after meeting overnight margin requirements. It helps indicate whether your positions are safe to hold after the market closes.
       </td>
     </tr>
 
@@ -489,8 +484,7 @@ Order object. Order queries will return this object, and placing/modifying order
 
 **Construction Method**:
 
-Generate order objects locally through [tigeropen.common.util.order_utils](https://github.com/tigerfintech/openapi-python-sdk/blob/master/tigeropen/common/util/order_utils.py) in the SDK:
-order_utils only provides commonly used parameters. If additional parameters are needed, you can generate the order object first and then modify its properties.
+Generate order objects locally through [tigeropen.common.util.order_utils](https://github.com/tigerfintech/openapi-python-sdk/blob/master/tigeropen/common/util/order_utils.py) in the SDK: order_utils only provides commonly used parameters. If additional parameters are needed, you can generate the order object first and then modify its properties.
 
 ```python
 from tigeropen.common.util.contract_utils import stock_contract
@@ -519,10 +513,10 @@ market_order(account, contract, action, quantity)
 
 **Parameters**
 
-| Parameter | Type                                     | Description                                             |
-| --------- | ---------------------------------------- | ------------------------------------------------------- |
-| account   | str                                      | Trading account, can use prime account or paper account |
-| contract  | tigeropen.trade.domain.contract.Contract | Contract to trade                                       |
+| Parameter | Type                                     | Description                                            |
+| --------- | ---------------------------------------- | ------------------------------------------------------ |
+| account   | str                                      | Trading account, can use live account or paper account |
+| contract  | tigeropen.trade.domain.contract.Contract | Contract to trade                                      |
 
 **Returns**
 
@@ -538,10 +532,10 @@ market_order(account, contract, action, quantity)
 
 **Parameters**
 
-| Parameter | Type                                     | Description                                             |
-| --------- | ---------------------------------------- | ------------------------------------------------------- |
-| account   | str                                      | Trading account, can use prime account or paper account |
-| contract  | tigeropen.trade.domain.contract.Contract | Contract to trade                                       |
+| Parameter | Type                                     | Description                                            |
+| --------- | ---------------------------------------- | ------------------------------------------------------ |
+| account   | str                                      | Trading account, can use live account or paper account |
+| contract  | tigeropen.trade.domain.contract.Contract | Contract to trade                                      |
 
 **Returns**
 
@@ -557,10 +551,10 @@ market_order(account, contract, action, quantity)
 
 **Parameters**
 
-| Parameter | Type                                     | Description                                             |
-| --------- | ---------------------------------------- | ------------------------------------------------------- |
-| account   | str                                      | Trading account, can use prime account or paper account |
-| contract  | tigeropen.trade.domain.contract.Contract | Contract to trade                                       |
+| Parameter | Type                                     | Description                                            |
+| --------- | ---------------------------------------- | ------------------------------------------------------ |
+| account   | str                                      | Trading account, can use live account or paper account |
+| contract  | tigeropen.trade.domain.contract.Contract | Contract to trade                                      |
 
 **Returns**
 
@@ -576,10 +570,10 @@ market_order(account, contract, action, quantity)
 
 **Parameters**
 
-| Parameter | Type                                     | Description                                             |
-| --------- | ---------------------------------------- | ------------------------------------------------------- |
-| account   | str                                      | Trading account, can use prime account or paper account |
-| contract  | tigeropen.trade.domain.contract.Contract | Contract to trade                                       |
+| Parameter | Type                                     | Description                                            |
+| --------- | ---------------------------------------- | ------------------------------------------------------ |
+| account   | str                                      | Trading account, can use live account or paper account |
+| contract  | tigeropen.trade.domain.contract.Contract | Contract to trade                                      |
 
 **Returns**
 
@@ -614,10 +608,10 @@ market_order(account, contract, action, quantity)
 
 **Parameters**
 
-| Parameter Name | Type                                     | Description                                                     |
-| -------------- | ---------------------------------------- | --------------------------------------------------------------- |
-| account        | str                                      | Trading account, can use prime account or paper trading account |
-| contract       | tigeropen.trade.domain.contract.Contract | Contract to trade                                               |
+| Parameter Name | Type                                     | Description                                                    |
+| -------------- | ---------------------------------------- | -------------------------------------------------------------- |
+| account        | str                                      | Trading account, can use live account or paper trading account |
+| contract       | tigeropen.trade.domain.contract.Contract | Contract to trade                                              |
 
 **Returns**
 
@@ -633,10 +627,10 @@ market_order(account, contract, action, quantity)
 
 **Parameters**
 
-| Parameter Name | Type                                     | Description                                                     |
-| -------------- | ---------------------------------------- | --------------------------------------------------------------- |
-| account        | str                                      | Trading account, can use prime account or paper trading account |
-| contract       | tigeropen.trade.domain.contract.Contract | Contract to trade                                               |
+| Parameter Name | Type                                     | Description                                                    |
+| -------------- | ---------------------------------------- | -------------------------------------------------------------- |
+| account        | str                                      | Trading account, can use live account or paper trading account |
+| contract       | tigeropen.trade.domain.contract.Contract | Contract to trade                                              |
 
 **Returns**
 
@@ -802,7 +796,7 @@ Option filter parameter object
 | avgFillPrice        | Average fill price                                                                                               |
 | limitPrice          | Limit order price                                                                                                |
 | stopPrice           | Stop price                                                                                                       |
-| realizedPnl         | Realized P&L (only prime accounts have this field)                                                               |
+| realizedPnl         | Realized P&L (only live accounts have this field)                                                                |
 | status              | [Order Status](/docs/appendix-enum#orderstatus)                                                                  |
 | replaceStatus       | [Order Replace Status](/docs/appendix-enum#orderreplacestatus)                                                   |
 | cancelStatus        | [Order Cancel Status](/docs/appendix-enum#ordercancelstatus)                                                     |
