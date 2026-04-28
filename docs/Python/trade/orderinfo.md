@@ -30,8 +30,7 @@ TradeClient.get_orders(
 
 **Description**
 
-Retrieve account order records, including all order statuses and multiple security types.
-This interface supports flexible filtering by security type, market, symbol, time range, order status, and sorting rules. Results can be returned either as a simple list or as a paginated response.
+Retrieve account order records, including all order statuses and multiple security types. This interface supports flexible filtering by security type, market, symbol, time range, order status, and sorting rules. Results can be returned either as a simple list or as a paginated response.
 
 **Parameters**
 
@@ -187,8 +186,7 @@ This interface supports flexible filtering by security type, market, symbol, tim
 
       <td>
         Number of orders to return per request.  
-        Default: 100
-        Maximum: 300
+        Default: 100 Maximum: 300
       </td>
     </tr>
 
@@ -246,11 +244,9 @@ This interface supports flexible filtering by security type, market, symbol, tim
 
       <td>
         Sorting rule and time reference. Supported values:  
-        `LATEST_CREATED`
-        `LATEST_STATUS_UPDATED`
+        `LATEST_CREATED` `LATEST_STATUS_UPDATED`
 
         Default: `LATEST_CREATED`  
-        <span style={{color:'#969696'}}>Prime accounts only</span>
       </td>
     </tr>
 
@@ -775,8 +771,7 @@ Pending orders include:
 
       <td>
         Sorting rule and time reference for start_time and end_time. Supported values include:  
-        `LATEST_CREATED`
-        `LATEST_STATUS_UPDATED`
+        `LATEST_CREATED` `LATEST_STATUS_UPDATED`
       </td>
     </tr>
 
@@ -1007,9 +1002,7 @@ The response may also include partially filled orders in which the remaining unf
 
       <td>
         Sorting rule and time reference for start_time and end_time. Accepts values from `tigeropen.common.consts`  
-        Supported values include:
-        `LATEST_CREATED`
-        `LATEST_STATUS_UPDATED`
+        Supported values include: `LATEST_CREATED` `LATEST_STATUS_UPDATED`
       </td>
     </tr>
 
@@ -1235,9 +1228,7 @@ Orders may be partially filled. In this case the order status may be `HELD`, `CA
 
       <td>
         Sorting rule and time reference for start_time and end_time. Accepts values from `tigeropen.common.consts`  
-        Supported values include:
-        `LATEST_CREATED`
-        `LATEST_STATUS_UPDATED`
+        Supported values include: `LATEST_CREATED` `LATEST_STATUS_UPDATED`
       </td>
     </tr>
 
@@ -1268,8 +1259,7 @@ Orders may be partially filled. In this case the order status may be `HELD`, `CA
 
 **Note**: The interval between start_time and end_time cannot exceed 90 days
 
-**Returns**
-`list`
+**Returns** `list`
 
 Each element in the list is an Order object. For detailed field descriptions, see [Order Object](/docs/appendix-object-detail#order)
 
@@ -1311,8 +1301,7 @@ TradeClient.get_transactions(
 )
 ```
 
-**Description**
-Get detailed transaction records of filled orders (only applicable to prime/paper trading accounts).
+**Description** Get detailed transaction records of filled orders (only applicable to prime/paper trading accounts).
 
 **Parameters**
 
@@ -1411,8 +1400,7 @@ Get detailed transaction records of filled orders (only applicable to prime/pape
       </td>
 
       <td>
-        Underlying type. When querying by symbol, `sec_type` is required.
-        Can use constants from `tigeropen.common.consts.SecurityType`
+        Underlying type. When querying by symbol, `sec_type` is required. Can use constants from `tigeropen.common.consts.SecurityType`
       </td>
     </tr>
 
@@ -1551,8 +1539,7 @@ Get detailed transaction records of filled orders (only applicable to prime/pape
   </tbody>
 </Table>
 
-**Returns**
-`list` or `TransactionsResponse` object
+**Returns** `list` or `TransactionsResponse` object
 
 If `page_token` is provided (including an empty string), this method returns a `TransactionsResponse` object
 
