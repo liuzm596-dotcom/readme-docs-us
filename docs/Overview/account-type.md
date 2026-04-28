@@ -149,12 +149,12 @@ During the OpenAPI registration process, you will be asked to sign an API author
 
 **TigerID:** A unique Developer ID assigned by the OpenAPI platform. Used to identify each developer; you must input your TigerID when implementing OpenAPI in order to access OpenAPI services.
 
-**Account:** Account number, you must pass in your account number when calling trade-related APIs. There are 2 types of accounts: Prime Account and Paper Account.
+**Account:** Account number, you must pass in your account number when calling trade-related APIs. There are 2 types of accounts: Live Account and Paper Account.
 
-* **Prime Account:** 5 - 10 digit number (e.g. 51230321)
+* **Live Account:** 5 - 10 digit number (e.g. 51230321)
 * **Paper Account:** 17 digit number (e.g. 20191106192858300)
 
-Only active accounts with a balance will be displayed in your Developer Platform or Institutional Hub OpenAPI Authority. If a user has both an active Prime Account and a Paper Account, they will both be shown on the OpenAPI Dashboard.
+Only active accounts with a balance will be displayed in your Developer Platform or Institutional Hub OpenAPI Authority. If a user has both an active Live Account and a Paper Account, they will both be shown on the OpenAPI Dashboard.
 
 ## RSA Keys**
 
