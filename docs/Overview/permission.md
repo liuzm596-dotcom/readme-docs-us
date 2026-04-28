@@ -22,15 +22,13 @@ metadata:
 | ------------- | --------------------------------------------------------------------------------------------------- |
 | US Options L1 | Provides real-time quotes, best bid/ask quotes from 16 exchanges, and tick-by-tick transaction data |
 
-> Query market data permissions via API
-> [Query Market Data Permissions get_quote_permission](/docs/quote-common#get_quote_permission)
+> Query market data permissions via API [Query Market Data Permissions get_quote_permission](/docs/quote-common#get_quote_permission)
 
 <a id="history_quote_permission" />
 
 ## Historical Market Data Limitations & Subscription Limits
 
-Clients who meet certain trading volume or total asset requirements can obtain corresponding historical market data permissions.
-Note: After meeting the tier requirements, you will have access to historical data (such as K-line data) and subscription quota for symbols. Real-time market data permissions (such as real-time quotes, tick data, etc.) need to be purchased separately.
+Clients who meet certain trading volume or total asset requirements can obtain corresponding historical market data permissions. Note: After meeting the tier requirements, you will have access to historical data (such as K-line data) and subscription quota for symbols. Real-time market data permissions (such as real-time quotes, tick data, etc.) need to be purchased separately.
 
 <table>
   <tr>
@@ -125,9 +123,7 @@ Note: After meeting the tier requirements, you will have access to historical da
 | Historical Intraday                       | Jan 2015 ~ Present                                             | Timestamp, volume, price, average price |                                                         |
 | Tick-by-tick                              | Real-time: Last 5000 records<br />Historical: Last trading day |                                         | Expired data is deleted 30 minutes before market open   |
 
-> Corresponding APIs:
-> [get_bars](/docs/quote-stock#get_bars) (Python)
-> [QuoteKlineRequest](/docs/quote-stock-java#kine_request) (Java)
+> Corresponding APIs: [get_bars](/docs/quote-stock#get_bars) (Python) [QuoteKlineRequest](/docs/quote-stock-java#kine_request) (Java)
 
 <br />
 
@@ -139,6 +135,15 @@ Note: After meeting the tier requirements, you will have access to historical da
 | 1 minute     | Complete         | Timestamp, OHLC, volume                                |
 | Tick-by-tick | Last trading day |                                                        |
 
-> Corresponding APIs:
-> [get_option_bars](/docs/quote-option#get_option_bars) (Python)
-> [OptionKlineQueryV2Request](/docs/quote-option-java#option_kline_request) (Java)
+> Corresponding APIs: [get_option_bars](/docs/quote-option#get_option_bars) (Python) [OptionKlineQueryV2Request](/docs/quote-option-java#option_kline_request) (Java)
+
+1. Enabling OpenAPI will automatically grant access to Level 1 stock and options market data (including pre-market, market, and post-market hours). 
+2. Users may subscribe to NASDAQ TotalView Level 2 stock market data. The pricing details are listed below.
+
+| Subscription Plan   | Total Price (USD) | Estimated Monthly Cost |
+| ------------------- | ----------------- | ---------------------- |
+| Monthly (30 days)   | $24.99            | $24.99/month           |
+| Quarterly (90 days) | $74.99            | $25.00/month           |
+| Annual (365 days)   | $299.99           | $24.66/month           |
+
+3. If you would like to subscribe to any other market data, or should you have any additional questions, please feel free to contact us by emailing [service@tradeup.com](mailto:service@tradeup.com) or using the Live Chat window on our website [https://www.tradeup.com/](https://www.tradeup.com/).
