@@ -14,9 +14,7 @@ metadata:
 
 **Description**
 
-The Trading API provides trading-related interfaces and also offers subscription interfaces to receive real-time information about changes in account assets, positions, orders, and order execution details.
-The trading push interface is an asynchronous interface. By implementing the ApiComposeCallback interface, you can obtain asynchronous request results.
-The callback interface return value types can be referenced in this documentation.
+The Trading API provides trading-related interfaces and also offers subscription interfaces to receive real-time information about changes in account assets, positions, orders, and order execution details. The trading push interface is an asynchronous interface. By implementing the ApiComposeCallback interface, you can obtain asynchronous request results. The callback interface return value types can be referenced in this documentation.
 
 **Input Parameters (Subscription Topics)**
 
@@ -119,7 +117,7 @@ Order Change Callback
 | avgFillPrice        | double         | Average fill price                                                                                                                                                                                                                                                                                                                                      |
 | limitPrice          | double         | Limit order price                                                                                                                                                                                                                                                                                                                                       |
 | stopPrice           | double         | Stop price                                                                                                                                                                                                                                                                                                                                              |
-| realizedPnl         | double         | Realized P&L (only for prime accounts)                                                                                                                                                                                                                                                                                                                  |
+| realizedPnl         | double         | Realized P&L (only for live accounts)                                                                                                                                                                                                                                                                                                                   |
 | status              | String         | [Order status](/docs/appendix-enum-java#order-status)                                                                                                                                                                                                                                                                                                   |
 | replaceStatus       | String         | [Order modify status](/docs/appendix-enum-java#order-replace-status)                                                                                                                                                                                                                                                                                    |
 | cancelStatus        | String         | [Order cancel status](/docs/appendix-enum-java#order-cancel-status)                                                                                                                                                                                                                                                                                     |
@@ -443,8 +441,7 @@ Cancel subscription to account change push notifications
 | --------- | ---------------------------------------------------------- | -------- | ------------------ |
 | subject   | com.tigerbrokers.stock.openapi.client.struct.enums.Subject | Yes      | Subscription topic |
 
-Subject is the topic to cancel subscription for, which mainly includes four types: OrderStatus (orders), Asset (assets), Position (positions), OrderTransaction (order execution).
-The meanings are the same as subscription topics.
+Subject is the topic to cancel subscription for, which mainly includes four types: OrderStatus (orders), Asset (assets), Position (positions), OrderTransaction (order execution). The meanings are the same as subscription topics.
 
 <Callout icon="⚠️" theme="warn">
   **CAUTION**
