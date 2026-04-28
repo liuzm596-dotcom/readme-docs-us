@@ -69,8 +69,7 @@ contract.setMarket("US"); //Optional
 
 **Description**
 
-Get contract information required for trading.
-Note that prime accounts return different numbers of `ContractItem` field values. It's recommended to use the same account for getting contracts and placing orders.
+Get contract information required for trading. Note that live accounts return different numbers of `ContractItem` field values. It's recommended to use the same account for getting contracts and placing orders.
 
 **Input Parameters**
 
@@ -92,8 +91,7 @@ Note that prime accounts return different numbers of `ContractItem` field values
 
 `com.tigerbrokers.stock.openapi.client.https.response.contract.ContractResponse`
 
-The data item fields are as follows:
-`com.tigerbrokers.stock.openapi.client.https.domain.contract.item.ContractItem`
+The data item fields are as follows: `com.tigerbrokers.stock.openapi.client.https.domain.contract.item.ContractItem`
 
 <Table align={["left","left","left"]}>
   <thead>
@@ -316,8 +314,8 @@ The data item fields are as follows:
 
       <td>
         `[{"begin":"0","end":"1",
-                                                                                                                                                                                "tickSize":1.0E-4,"type":"CLOSED"},{"begin":"1","end":"Infinity",
-                                                                                                                                                                                "tickSize":0.01,"type":"OPEN"}]`
+                                                                                                                                                                                        "tickSize":1.0E-4,"type":"CLOSED"},{"begin":"1","end":"Infinity",
+                                                                                                                                                                                        "tickSize":0.01,"type":"OPEN"}]`
       </td>
 
       <td>
@@ -405,7 +403,7 @@ The data item fields are as follows:
       </td>
 
       <td>
-        Short maintenance margin ratio (has value for prime accounts)
+        Short maintenance margin ratio (has value for live accounts)
       </td>
     </tr>
 
@@ -598,12 +596,10 @@ System.out.println("return option contract:" + JSONObject.toJSONString(contractR
 
 **Description**
 
-Get contract information required for trading, only supports STK.
-Note that Prime accounts return different `ContractItem` fields. It's recommended to use the same account for getting contracts and placing orders.
+Get contract information required for trading, only supports STK. Note that live accounts return different `ContractItem` fields. It's recommended to use the same account for getting contracts and placing orders.
 
 <Callout icon="⚠️" theme="warn">
-  **CAUTION**
-  The batch contracts returned by prime accounts do not include **short quantity available** and **margin** fields
+  **CAUTION** The batch contracts returned by live accounts do not include **short quantity available** and **margin** fields
 </Callout>
 
 **Input Parameters**
@@ -622,8 +618,7 @@ Note that Prime accounts return different `ContractItem` fields. It's recommende
 
 `com.tigerbrokers.stock.openapi.client.https.response.contract.ContractsResponse`
 
-Data item fields:
-`com.tigerbrokers.stock.openapi.client.https.domain.contract.item.ContractItem`
+Data item fields: `com.tigerbrokers.stock.openapi.client.https.domain.contract.item.ContractItem`
 
 <Table align={["left","left","left"]}>
   <thead>
@@ -832,8 +827,8 @@ Data item fields:
 
       <td>
         `[{"begin":"0","end":"1",
-                                                                                                                                                                        "tickSize":1.0E-4,"type":"CLOSED"},{"begin":"1","end":"Infinity",
-                                                                                                                                                                        "tickSize":0.01,"type":"OPEN"}]`
+                                                                                                                                                                                "tickSize":1.0E-4,"type":"CLOSED"},{"begin":"1","end":"Infinity",
+                                                                                                                                                                                "tickSize":0.01,"type":"OPEN"}]`
       </td>
 
       <td>
@@ -921,7 +916,7 @@ Data item fields:
       </td>
 
       <td>
-        Short maintenance margin ratio (has value for prime accounts)
+        Short maintenance margin ratio (has value for live accounts)
       </td>
     </tr>
 
