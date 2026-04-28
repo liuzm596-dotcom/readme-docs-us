@@ -141,8 +141,7 @@ Get order list
 
 **Response**
 
-`com.tigerbrokers.stock.openapi.client.https.response.trade.SingleOrderResponse` or
-`com.tigerbrokers.stock.openapi.client.https.response.trade.BatchOrderResponse`
+`com.tigerbrokers.stock.openapi.client.https.response.trade.SingleOrderResponse` or `com.tigerbrokers.stock.openapi.client.https.response.trade.BatchOrderResponse`
 
 | Field         | Type   | Description                                    |
 | ------------- | ------ | ---------------------------------------------- |
@@ -745,7 +744,7 @@ Get transaction records of orders
 
 | Parameter  | Type   | Required                                    | Description                                                                                                                                                                    |
 | ---------- | ------ | ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| account    | String | Yes                                         | Account, currently only supports prime accounts                                                                                                                                |
+| account    | String | Yes                                         | Account, currently only supports live accounts                                                                                                                                 |
 | order_id   | long   | Yes                                         | Global order ID returned after successful order placement, not local order ID. Either order_id or symbol is required. When using orderId, symbol parameter doesn't take effect |
 | symbol     | String | Yes                                         | Stock symbol. Either order_id or symbol is required.                                                                                                                           |
 | sec_type   | String | No, required when querying by symbol        | STK:Stock/OPT:Options/IOPT:Bull/Bear Certificates, query all if not specified.                                                                                                 |
