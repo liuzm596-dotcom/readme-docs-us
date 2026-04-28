@@ -29,8 +29,7 @@ Get asset information, applicable to prime/paper trading accounts
 
 `list`
 
-Each element in the list is a [PortfolioAccount object](/docs/appendix-object-detail#portfolioaccount). If there is only one account, the list contains only one element.
-The structure of the PortfolioAccount object is as follows.
+Each element in the list is a [PortfolioAccount object](/docs/appendix-object-detail#portfolioaccount). If there is only one account, the list contains only one element. The structure of the PortfolioAccount object is as follows.
 
 **For detailed explanations of fields in PortfolioAccount and Segment, please refer to [Object Information](/docs/appendix-object-detail#portfolioaccount)**
 
@@ -161,23 +160,23 @@ Structure as follows:
 
 Each element is a [Position object](/docs/appendix-object-detail#position). Position(`tigeropen.trade.domain.position.Position`) object has the following attributes:
 
-| Parameter                         | Type     | Description                                                                                                                              |
-| --------------------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| account                           | str      | Account                                                                                                                                  |
-| contract                          | Contract | Contract object, [tigeropen.trade.domain.contract.Contract](/docs/appendix-object-detail#contract)                                       |
-| quantity                          | int      | Position quantity                                                                                                                        |
-| average_cost                      | float    | Position cost                                                                                                                            |
-| average_cost_by_average           | float    | Average price cost                                                                                                                       |
-| average_cost_of_carry             | float    | Average position cost calculated in A-share style (object)                                                                               |
-| market_price                      | float    | Latest price (during trading hours, market price. For US stocks during non-trading hours, prime account shows after-hours closing price) |
-| market_value                      | float    | Market value                                                                                                                             |
-| realized_pnl                      | float    | Realized P&L                                                                                                                             |
-| realized_pnl_by_average           | float    | Realized P&L by average cost                                                                                                             |
-| unrealized_pnl                    | float    | Unrealized P&L                                                                                                                           |
-| unrealized_pnl_by_average         | float    | Unrealized P&L by average cost                                                                                                           |
-| unrealized_pnl_percent            | float    | Unrealized P&L percentage                                                                                                                |
-| unrealized_pnl_percent_by_average | float    | Unrealized P&L percentage by average cost                                                                                                |
-| salable_qty                       | float    | Salable quantity                                                                                                                         |
+| Parameter                         | Type     | Description                                                                                                                             |
+| --------------------------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| account                           | str      | Account                                                                                                                                 |
+| contract                          | Contract | Contract object, [tigeropen.trade.domain.contract.Contract](/docs/appendix-object-detail#contract)                                      |
+| quantity                          | int      | Position quantity                                                                                                                       |
+| average_cost                      | float    | Position cost                                                                                                                           |
+| average_cost_by_average           | float    | Average price cost                                                                                                                      |
+| average_cost_of_carry             | float    | Average position cost calculated in A-share style (object)                                                                              |
+| market_price                      | float    | Latest price (during trading hours, market price. For US stocks during non-trading hours, live account shows after-hours closing price) |
+| market_value                      | float    | Market value                                                                                                                            |
+| realized_pnl                      | float    | Realized P&L                                                                                                                            |
+| realized_pnl_by_average           | float    | Realized P&L by average cost                                                                                                            |
+| unrealized_pnl                    | float    | Unrealized P&L                                                                                                                          |
+| unrealized_pnl_by_average         | float    | Unrealized P&L by average cost                                                                                                          |
+| unrealized_pnl_percent            | float    | Unrealized P&L percentage                                                                                                               |
+| unrealized_pnl_percent_by_average | float    | Unrealized P&L percentage by average cost                                                                                               |
+| salable_qty                       | float    | Salable quantity                                                                                                                        |
 
 **Example**
 
@@ -299,23 +298,23 @@ Structure as follows:
 
 Each element is a [Position object](/docs/appendix-object-detail#position). Position(`tigeropen.trade.domain.position.Position`) object has the following attributes:
 
-| Parameter                         | Type     | Description                                                                                                                              |
-| --------------------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| account                           | str      | Account                                                                                                                                  |
-| contract                          | Contract | Contract object, [tigeropen.trade.domain.contract.Contract](/docs/appendix-object-detail#contract)                                       |
-| quantity                          | int      | Position quantity                                                                                                                        |
-| average_cost                      | float    | Position cost                                                                                                                            |
-| average_cost_by_average           | float    | Average cost                                                                                                                             |
-| average_cost_of_carry             | float    | A-share method calculated average position cost (object)                                                                                 |
-| market_price                      | float    | Latest price (during trading hours, market price. For US stocks during non-trading hours, prime account shows after-hours closing price) |
-| market_value                      | float    | Market value                                                                                                                             |
-| realized_pnl                      | float    | Realized P&L                                                                                                                             |
-| realized_pnl_by_average           | float    | Average cost realized P&L                                                                                                                |
-| unrealized_pnl                    | float    | Unrealized P&L                                                                                                                           |
-| unrealized_pnl_by_average         | float    | Average cost unrealized P&L                                                                                                              |
-| unrealized_pnl_percent            | float    | Unrealized P&L percentage                                                                                                                |
-| unrealized_pnl_percent_by_average | float    | Average cost unrealized P&L percentage                                                                                                   |
-| salable_qty                       | float    | Sellable quantity                                                                                                                        |
+| Parameter                         | Type     | Description                                                                                                                             |
+| --------------------------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| account                           | str      | Account                                                                                                                                 |
+| contract                          | Contract | Contract object, [tigeropen.trade.domain.contract.Contract](/docs/appendix-object-detail#contract)                                      |
+| quantity                          | int      | Position quantity                                                                                                                       |
+| average_cost                      | float    | Position cost                                                                                                                           |
+| average_cost_by_average           | float    | Average cost                                                                                                                            |
+| average_cost_of_carry             | float    | A-share method calculated average position cost (object)                                                                                |
+| market_price                      | float    | Latest price (during trading hours, market price. For US stocks during non-trading hours, live account shows after-hours closing price) |
+| market_value                      | float    | Market value                                                                                                                            |
+| realized_pnl                      | float    | Realized P&L                                                                                                                            |
+| realized_pnl_by_average           | float    | Average cost realized P&L                                                                                                               |
+| unrealized_pnl                    | float    | Unrealized P&L                                                                                                                          |
+| unrealized_pnl_by_average         | float    | Average cost unrealized P&L                                                                                                             |
+| unrealized_pnl_percent            | float    | Unrealized P&L percentage                                                                                                               |
+| unrealized_pnl_percent_by_average | float    | Average cost unrealized P&L percentage                                                                                                  |
+| salable_qty                       | float    | Sellable quantity                                                                                                                       |
 
 **Example**
 
@@ -423,8 +422,7 @@ You can use utility functions from `tigeropen.common.util.order_utils`, such as 
 
 Only supports limit orders or stop orders
 
-**Returns**
-`tigeropen.trade.domain.position.TradableQuantityItem` object with the following attributes:
+**Returns** `tigeropen.trade.domain.position.TradableQuantityItem` object with the following attributes:
 
 | Field                      | Type  | Description                                                                                              |
 | -------------------------- | ----- | -------------------------------------------------------------------------------------------------------- |
@@ -472,8 +470,7 @@ Query the account's funding history.
 | --------- | ----------- | -------- | ------------ |
 | seg_type  | SegmentType | No       | Segment type |
 
-**Returns**
-pandas.DataFrame with the following fields:
+**Returns** pandas.DataFrame with the following fields:
 
 | Field            | Type   | Description                                                                                                                                |
 | ---------------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -527,7 +524,7 @@ Get fund details
 | Parameter  | Type                                     | Required | Description                                                                                                                                                                                                                            |
 | ---------- | ---------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | seg_types  | `list[str]`                              | Yes      | Account segment types, options: SegmentType.SEC for securities; can be imported from [tigeropen.common.consts.SegmentType](/docs/appendix-enum#segmenttype). Available values: 'SEC'                                                   |
-| account    | str                                      | No       | Account ID, if not provided, uses default account. Only supports prime accounts                                                                                                                                                        |
+| account    | str                                      | No       | Account ID, if not provided, uses default account. Only supports live accounts                                                                                                                                                         |
 | fund_type  | int                                      | No       | Fund type, including: ALL (all), DEPOSIT_WITHDRAW (deposits/withdrawals), TRADE (trading), FEE (fees), FUNDS_TRANSFER (fund transfers), CORPORATE_ACTION (corporate actions), ACTIVITY_AWARD (activities), OTHER (others). Default ALL |
 | currency   | Currency                                 | No       | Currency, including USD, can be imported from [tigeropen.common.consts.Currency](/docs/appendix-enum#currency)                                                                                                                         |
 | start      | int                                      | No       | Starting sequence number, starts from 0. For example, if each page has limit 50, and the first two pages returned 100 records, then for the 3rd page, start should be 100, continuing from the 101st record                            |
@@ -537,8 +534,7 @@ Get fund details
 | secret_key | str                                      | No       | Institutional secret key (individual developers don't need to fill this)                                                                                                                                                               |
 | lang       | [Language](/docs/appendix-enum#language) | No       | Supported language, can use enumeration constants provided in tigeropen.common.consts.Language, such as Language.zh_CN, **default is Language.en_US**, see enumeration parameter section                                               |
 
-**Returns**
-pandas.DataFrame with the following fields:
+**Returns** pandas.DataFrame with the following fields:
 
 | Field         | Type  | Description                                                                                                                             |
 | ------------- | ----- | --------------------------------------------------------------------------------------------------------------------------------------- |
