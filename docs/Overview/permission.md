@@ -26,6 +26,19 @@ metadata:
 
 <a id="history_quote_permission" />
 
+### Subscription
+
+* Enabling OpenAPI will automatically grant access to Level 1 stock and options market data (including pre-market, market, and post-market hours).
+* Users may subscribe to NASDAQ TotalView Level 2 stock market data. The pricing details are listed below.
+
+| Subscription Plan   | Total Price (USD) | Estimated Monthly Cost |
+| ------------------- | ----------------- | ---------------------- |
+| Monthly (30 days)   | $24.99            | $24.99/month           |
+| Quarterly (90 days) | $74.99            | $25.00/month           |
+| Annual (365 days)   | $299.99           | $24.66/month           |
+
+If you would like to subscribe to any other market data, or should you have any additional questions, please feel free to contact us by emailing [service@tradeup.com](mailto:service@tradeup.com) or using the Live Chat window on our website [https://www.tradeup.com/](https://www.tradeup.com/).
+
 ## Historical Market Data Limitations & Subscription Limits
 
 Clients who meet certain trading volume or total asset requirements can obtain corresponding historical market data permissions. Note: After meeting the tier requirements, you will have access to historical data (such as K-line data) and subscription quota for symbols. Real-time market data permissions (such as real-time quotes, tick data, etc.) need to be purchased separately.
@@ -109,8 +122,6 @@ Clients who meet certain trading volume or total asset requirements can obtain c
   * Example: If you have 20 standard market data quotas and 10 Level 2 market data quotas, when subscribing to XYZX's basic market quotes and real-time tick-by-tick transaction data, 1 quota is deducted from each standard market data type, leaving 19 quotas for basic quotes and 19 quotas for tick-by-tick data. If you subsequently add a Level 2 market data subscription for XYZX, it consumes 1 Level 2 quota, leaving 9 remaining.
 * Changes in tier level do not invalidate existing market data subscriptions.
 
-<br />
-
 ## Historical Data Specifications
 
 ### Stocks
@@ -136,14 +147,3 @@ Clients who meet certain trading volume or total asset requirements can obtain c
 | Tick-by-tick | Last trading day |                                                        |
 
 > Corresponding APIs: [get_option_bars](/docs/quote-option#get_option_bars) (Python) [OptionKlineQueryV2Request](/docs/quote-option-java#option_kline_request) (Java)
-
-1. Enabling OpenAPI will automatically grant access to Level 1 stock and options market data (including pre-market, market, and post-market hours). 
-2. Users may subscribe to NASDAQ TotalView Level 2 stock market data. The pricing details are listed below.
-
-| Subscription Plan   | Total Price (USD) | Estimated Monthly Cost |
-| ------------------- | ----------------- | ---------------------- |
-| Monthly (30 days)   | $24.99            | $24.99/month           |
-| Quarterly (90 days) | $74.99            | $25.00/month           |
-| Annual (365 days)   | $299.99           | $24.66/month           |
-
-3. If you would like to subscribe to any other market data, or should you have any additional questions, please feel free to contact us by emailing [service@tradeup.com](mailto:service@tradeup.com) or using the Live Chat window on our website [https://www.tradeup.com/](https://www.tradeup.com/).
